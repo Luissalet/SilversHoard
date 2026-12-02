@@ -35,7 +35,7 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - Host a live room for turn-based or real-time battles with another player. Friends on the same network can join by link. Set a public room URL in Settings to provide a link for friends outside the network.
 
 ### Real time
-- Play singles, doubles and Frontier multi battles on a top-down arena. In Frontier multi battles, each side has two trainers with one Pokémon on the field per trainer. Moves have wind-ups and individual cooldowns and normally cost no PP. The Battle Castle spends PP and carries them between battles. You can aim or dodge strikes, dashes, projectiles, beams, cones and area attacks. Ground-targeted blasts can land where the target stood. Eligible teams can use Mega Evolution, Dynamax, Gigantamax, Z-Moves and Ultra Burst.
+- Play singles, doubles and Frontier multi battles on a top-down arena. In Frontier multi battles, each side has two trainers with one Pokémon on the field per trainer. Moves have individual cooldowns and, except priority moves in their normal profile, a wind-up; they normally cost no PP. The Battle Castle spends PP and carries them between battles. You can aim or dodge strikes, dashes, projectiles, beams, cones and area attacks. Ground-targeted blasts can land where the target stood. Eligible teams can use Mega Evolution, Dynamax, Gigantamax, Z-Moves and Ultra Burst.
 - Presentation with VS screen, thrown Poké Balls, callouts, impact frames, camera effects, a crowd watching, and speech bubbles for trainer lines.
 - Arena designer for your own arenas (rocks, floors, symmetry, templates and starting weather) and floors taken from the games.
 - Pixel-art move effects (`pixelfx`) and an effects explorer.
