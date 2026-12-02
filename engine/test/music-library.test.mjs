@@ -55,6 +55,9 @@ test("the listening player preserves navigation state, serializes queue edits an
   const response = (data) => ({ ok: true, status: 200, text: async () => JSON.stringify(data) });
   globalThis.fetch = async (_, options) => {
     if (options.body instanceof FormData) {
+      if (options.body.get("file").name === "large.mp3") {
+        return { ok: false, status: 413, json: async () => ({ code: "too_large", error: "Backend size limit" }) };
+      }
       const track = { id: "local-" + "b".repeat(64), title: "Imported", source: "local" };
       server.tracks.push(track);
       return { ok: true, json: async () => ({ track }) };
@@ -97,6 +100,11 @@ test("the listening player preserves navigation state, serializes queue edits an
     heldRead();
     await Promise.all([beforeImport, importing]);
     assert.equal(p.getLibrary().tracks.length, 1, "a read started before import cannot hide the imported song");
+    const oversized = [new File(["mp3"], "large.mp3")];
+    const es = await p.importFiles(oversized, undefined, "es");
+    const en = await p.importFiles(oversized, undefined, "en");
+    assert.deepEqual(es.failures, ["large.mp3: El MP3 supera el límite de 20 MiB."]);
+    assert.deepEqual(en.failures, ["large.mp3: The MP3 file exceeds the 20 MiB limit."]);
     assert.equal(created.length, 1, "refreshing metadata keeps the same audio element");
     win.dispatchEvent(new Event("silver-battle-music"));
     assert.equal(p.getLibrary().playing, false, "battle music pauses personal listening");

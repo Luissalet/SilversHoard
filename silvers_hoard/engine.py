@@ -119,13 +119,14 @@ class Engine:
                 log.warning("engine said: %s", line[:300])
                 continue
             slot = self._pending.get(msg.get("id"))
-            if slot is not None:
+            if slot is not None and slot["proc"] is proc:
                 slot["msg"] = msg
                 slot["event"].set()
-        # the process ended: wake everyone waiting
+        # A replaced process may reach EOF after the new process starts taking calls.
         for slot in list(self._pending.values()):
-            slot.setdefault("msg", {"ok": False, "error": {"code": "engine_unavailable", "message": "The engine stopped."}})
-            slot["event"].set()
+            if slot["proc"] is proc:
+                slot.setdefault("msg", {"ok": False, "error": {"code": "engine_unavailable", "message": "The engine stopped."}})
+                slot["event"].set()
 
     def _drain_err(self, proc: subprocess.Popen) -> None:
         assert proc.stderr is not None
@@ -161,13 +162,14 @@ class Engine:
         self.ensure()
         rid = next(self._ids)
         slot: dict[str, Any] = {"event": threading.Event()}
-        self._pending[rid] = slot
         try:
             line = json.dumps({"id": rid, "cmd": cmd, "args": args or {}}, ensure_ascii=False)
             with self._write_lock:
                 proc = self._proc
                 if not proc or not proc.stdin:
                     raise SilverError("engine_unavailable", "The engine is not running.")
+                slot["proc"] = proc
+                self._pending[rid] = slot
                 try:
                     proc.stdin.write(line + "\n")
                     proc.stdin.flush()

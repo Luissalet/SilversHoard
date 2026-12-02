@@ -6,6 +6,7 @@ import binascii
 from pydantic import BaseModel, Field
 from typing import Literal
 
+from . import music_library
 from .errors import SilverError
 from .hoard_link.agentkit import Empty, Tool, ann
 
@@ -43,6 +44,8 @@ class QueueArgs(BaseModel):
 def import_track(s, a):
     if a.path:
         return s.sounds.library.import_file(a.path, a.title)
+    if len(a.base64) > 4 * ((music_library.MAX_MUSIC_BYTES + 2) // 3):
+        raise SilverError("too_large", music_library.MUSIC_TOO_LARGE)
     try:
         body = base64.b64decode(a.base64, validate=True)
     except (ValueError, binascii.Error):

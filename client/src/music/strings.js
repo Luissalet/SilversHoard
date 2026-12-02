@@ -1,6 +1,7 @@
 const WORDS = {
   title: ["Música", "Music"], add: ["Añadir MP3", "Add MP3s"], importing: ["Importando", "Importing"],
   help: ["Añade varios MP3 o arrástralos aquí. Se guardan en Silver para volver a escucharlos.", "Add several MP3s or drop them here. Silver keeps them for your next visit."],
+  tooLarge: ["El MP3 supera el límite de 20 MiB.", "The MP3 file exceeds the 20 MiB limit."],
   library: ["Biblioteca", "Library"], own: ["Mis canciones", "My songs"], all: ["Todas las canciones", "All songs"],
   search: ["Buscar canciones", "Search songs"], empty: ["Todavía no has añadido canciones. Elige tus MP3 para empezar.", "No personal songs yet. Choose your MP3s to get started."],
   noResults: ["No hay canciones que coincidan.", "No matching songs."], play: ["Reproducir", "Play"], pause: ["Pausar", "Pause"],

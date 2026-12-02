@@ -14,6 +14,8 @@ from .errors import SilverError
 from .hoard_link.atomic import write_bytes_atomic, write_json_atomic
 from .sounds import PR_TRACKS, TRACKS
 
+MAX_MUSIC_BYTES = 20 * 1024 * 1024
+MUSIC_TOO_LARGE = "The MP3 file exceeds the 20 MiB limit."
 LOCAL_ID = re.compile(r"^local-[a-f0-9]{64}$")
 BUILTIN_IDS = set(TRACKS) | {f"pr-{name}" for name in PR_TRACKS}
 
@@ -74,9 +76,13 @@ class MusicLibrary:
         source = Path(path).expanduser()
         if not source.is_file():
             raise SilverError("not_found", "MP3 file not found.")
-        return self.import_bytes(source.name, source.read_bytes(), title)
+        with source.open("rb") as stream:
+            body = stream.read(MAX_MUSIC_BYTES + 1)
+        return self.import_bytes(source.name, body, title)
 
     def import_bytes(self, filename: str, body: bytes, title: str = ""):
+        if len(body) > MAX_MUSIC_BYTES:
+            raise SilverError("too_large", MUSIC_TOO_LARGE)
         filename = filename.replace("\\", "/").rsplit("/", 1)[-1]
         if Path(filename).suffix.lower() != ".mp3":
             raise SilverError("invalid", "Choose an .mp3 file.")

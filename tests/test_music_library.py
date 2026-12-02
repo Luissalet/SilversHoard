@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from silvers_hoard import music_library
 from silvers_hoard.agent_tools import TOOLS_BY_NAME, call_tool
 from silvers_hoard.errors import SilverError
 from silvers_hoard.music_library import MusicLibrary, validate_mp3
@@ -39,6 +40,23 @@ def test_rejects_invalid_upload_without_touching_library(client, call, name, bod
     before = call("music_library")
     assert client.post("/api/music/upload", files={"file": (name, body, "audio/mpeg")}).status_code == 400
     assert call("music_library") == before
+
+
+@pytest.mark.parametrize("source", ["multipart", "path", "base64"])
+def test_oversized_music_import_returns_413_without_creating_files(source, client, call, services, tmp_path, monkeypatch):
+    monkeypatch.setattr(music_library, "MAX_MUSIC_BYTES", len(MP3) - 1, raising=False)
+    if source == "multipart":
+        response = client.post("/api/music/upload", files={"file": ("large.mp3", MP3, "audio/mpeg")})
+    else:
+        path = tmp_path / "large.mp3"
+        path.write_bytes(MP3)
+        args = {"path": str(path)} if source == "path" else {"filename": path.name, "base64": base64.b64encode(MP3).decode()}
+        response = client.post("/api/ui/call", json={"name": "music_import", "arguments": args})
+
+    assert response.status_code == 413, response.text
+    assert response.json()["code"] == "too_large"
+    assert call("music_library")["tracks"] == []
+    assert not list(services.sounds.library.root.glob("*"))
 
 
 def test_id3_and_mpeg_versions():

@@ -182,11 +182,13 @@ class Services:
         for k in list(self._cancel):
             self._cancel[k] = True
         self.cups.stopped = True
-        self.pool.shutdown(wait=False, cancel_futures=True)
-        self.engine.stop()
-        self.neural.stop()   # only the server this app started; it frees the GPU
-        self.pvp.stop()
-        self.store.close()
+        # Run every cleanup step even if one of the components fails to stop.
+        with contextlib.ExitStack() as cleanup:
+            cleanup.callback(self.store.close)
+            cleanup.callback(self.pvp.stop)
+            cleanup.callback(self.neural.stop)
+            cleanup.callback(self.engine.stop)
+            self.pool.shutdown(wait=False, cancel_futures=True)
 
     def emit(self, kind: str, data: dict[str, Any]) -> None:
         self.events.append({"t": _now(), "type": kind, **data})

@@ -16,7 +16,7 @@ from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
-from .. import names_i18n
+from .. import music_library, names_i18n
 from ..agent_tools import TOOLS_BY_NAME, tool_catalog
 from ..errors import SilverError
 from ..hoard_link import family
@@ -147,7 +147,7 @@ def battle_music(request: Request, track: str):
 @router.post("/music/upload")
 async def upload_music(request: Request, file: UploadFile = File(...)):
     """Binary transport into the same personal MP3 importer used by music_import."""
-    return services(request).sounds.library.import_bytes(file.filename or "", await file.read())
+    return services(request).sounds.library.import_bytes(file.filename or "", await file.read(music_library.MAX_MUSIC_BYTES + 1))
 
 
 @router.get("/reborn/{kind}/{name}")

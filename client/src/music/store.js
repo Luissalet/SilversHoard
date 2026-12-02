@@ -2,6 +2,7 @@ import { api } from "../api.js";
 import { getSettings, setSettings, music as battleMusic, subscribe as subscribeSound, unlock } from "../audio.js";
 import { MUSIC_OPTIONS } from "../sound-strings.js";
 import { moveEntry, nextIndex, removeEntry } from "./queue.js";
+import { musicT } from "./strings.js";
 
 let state = { loaded: false, tracks: [], playlists: [], queue: { tracks: [], index: 0, repeat: "off", shuffle: false },
   playing: false, time: 0, duration: 0, error: "", saving: false };
@@ -133,7 +134,7 @@ export function updateTrack(id, patch) {
     syncAudio();
   });
 }
-export async function importFiles(files, progress) {
+export async function importFiles(files, progress, lang) {
   const failures = [];
   const imported = [];
   const batch = Array.from(files);
@@ -144,7 +145,10 @@ export async function importFiles(files, progress) {
       form.append("file", file);
       const response = await fetch("/api/music/upload", { method: "POST", body: form });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || data.detail || response.statusText);
+      if (!response.ok) {
+        const message = data.code === "too_large" ? musicT(lang)("tooLarge") : data.error || data.detail || response.statusText;
+        throw new Error(message);
+      }
       revision += 1;
       imported.push(data.track.id);
     } catch (e) { failures.push(`${file.name}: ${e.message}`); }

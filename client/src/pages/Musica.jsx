@@ -38,7 +38,7 @@ export default function Musica() {
     setFailures([]);
     setProgress(t("importing"));
     try {
-      const result = await player.importFiles(files, (i, n) => setProgress(`${t("importing")} ${i}/${n}`));
+      const result = await player.importFiles(files, (i, n) => setProgress(`${t("importing")} ${i}/${n}`), lang);
       setFailures(result.failures);
       if (result.imported.length) { notify(`${t("imported")}: ${result.imported.length}`); setView("own"); }
     } finally { setProgress(""); }
