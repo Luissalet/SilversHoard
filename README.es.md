@@ -28,14 +28,14 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 
 ### Combates
 - Juega contra la IA, entre dos personas en un ordenador o deja que dos IA combatan en segundo plano. La pantalla por turnos muestra sprites, PS, estados, cambios de estadísticas, teracristalización, clima, terreno y trampas, con registro en castellano o inglés, animaciones de movimientos y sonido.
-- Siete niveles de IA, entre ellos el maestro, que usa búsqueda de árbol Monte Carlo con poke-engine opcional, y el neuronal, disponible para combates individuales de las generaciones 1 a 4 y 9 si se configura. La opción de información oculta limita a la IA a lo que se ha revelado en el combate.
+- Los siete niveles de IA incluyen el aleatorio, el maestro (búsqueda de árbol Monte Carlo con poke-engine opcional) y el neuronal (para individuales de las generaciones 1 a 4 y 9 si se configura). La opción de información oculta limita a la IA a lo que se ha revelado en el combate.
 - Series de N combates con porcentajes de victoria, KO y MVP; torneos de hasta 64 entrenadores (eliminatoria o liguilla); bancos de pruebas de variantes de equipo; copas con cuadro en vivo donde juegas tus partidos y la IA juega el resto.
 - Combates masivos de hasta 1.100 Pokémon en un mismo campo: todos contra todos, ejércitos o muchos contra unos pocos gigantes. Puedes mirar, controlar a un Pokémon o exportar una página jugable.
 - Repeticiones con navegación por turnos, avisos de habilidades, estadísticas y un periódico del combate que se puede imprimir. Prueba otro movimiento desde una repetición terminada o guarda una posición sugerida como ejercicio. El reto diario con equipos de alquiler y el cuestionario de tipos son modos de práctica independientes.
 - Abre una sala para jugar con otra persona por turnos o en tiempo real. Los amigos de la misma red pueden entrar por enlace. Configura una URL pública en Ajustes para dar un enlace a quienes estén fuera de la red.
 
 ### Tiempo real
-- Combates individuales y dobles en una arena vista desde arriba, con recargas, tiempos de preparación y ataques que puedes apuntar o esquivar. El Castillo Batalla conserva los PP entre combates. Los equipos que cumplen las condiciones pueden usar megaevolución, dinamax, gigamax, movimientos Z y ultraexplosión.
+- Juega combates individuales, dobles y múltiples de la Frontera en una arena vista desde arriba. En los combates múltiples de la Frontera hay dos entrenadores por lado, con un Pokémon en el campo por entrenador. Los movimientos tienen un tiempo de preparación y otro de recarga propio, y por lo general no gastan PP. En el Castillo Batalla se gastan PP y se conservan entre combates. Puedes apuntar o esquivar golpes, embestidas, proyectiles, rayos, conos y ataques de área. Las explosiones dirigidas al suelo pueden caer donde estaba el objetivo. Los equipos que cumplen las condiciones pueden usar megaevolución, dinamax, gigamax, movimientos Z y ultraexplosión.
 - Presentación con pantalla VS, Poké Balls lanzadas, rótulos, fotogramas de impacto, efectos de cámara, público y bocadillos con las frases de los entrenadores.
 - Diseñador de arenas propias (rocas, suelos, simetría, plantillas y clima inicial) y suelos tomados de los juegos.
 - Efectos de movimiento en pixel art (`pixelfx`) y un explorador de efectos.
@@ -51,15 +51,15 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 - Exportación de combates en vídeo (WebM o MP4 si está disponible la conversión), carteles de entrenador, concursos y bases secretas.
 
 ### Compartir con amigos
-- Exporta entrenadores, gimnasios y ligas como archivos `.hoardtrainer`, `.hoardgym` y `.hoardleague`. Los entrenadores también se exportan como códigos para compartir o texto de Showdown. Los entrenadores y gimnasios se pueden compartir como **página HTML jugable** con el motor, la IA y los retratos que estén instalados.
-- Los amigos pueden devolver un código de resultado. La aplicación reproduce los resultados actuales a partir de las acciones registradas y concede una medalla al ganar un gimnasio. Los códigos antiguos por turnos sin un registro de acciones se importan como resultados declarados. Los códigos van sin firma. La liga de amigos sigue los resultados por temporada y una votación permite elegir la regla del reto semanal.
+- Exporta entrenadores, gimnasios y ligas como archivos `.hoardtrainer`, `.hoardgym` y `.hoardleague`. Los entrenadores también se exportan como códigos para compartir o texto de Showdown. Los entrenadores y gimnasios se pueden compartir como **página HTML jugable** con el motor, la IA y los retratos que estén instalados. Al exportar, elige combates por turnos, en tiempo real o deja que tu amigo decida en cada combate. Los retos semanales se juegan siempre por turnos.
+- Los amigos pueden devolver un código de resultado. La aplicación reproduce las acciones registradas para comprobar que el resultado coincide con el código. Una partida automatizada también puede superar esa comprobación. Los códigos antiguos por turnos sin un registro de acciones se importan como resultados declarados. Los códigos van sin firma. Ganar un gimnasio da una medalla. La liga de amigos sigue los resultados por temporada y una votación permite elegir la regla del reto semanal.
 - Comparte un ejercicio o un paquete de ejercicios como archivo `.silverexercise`.
 
 ## Límites
 - Los sprites y el audio de Showdown que falten se pueden descargar bajo demanda a la caché. Si falta un sprite, el Pokémon puede aparecer con sus iniciales. Las páginas jugables llevan los recursos que se incrustaron al exportarlas.
-- En los equipos de personajes tomados de tablas públicas, si faltan los IV o los EV se usan 31 IV y 0 EV. Los combates usan objetos equipados.
-- La teracristalización y algunos movimientos de copia o dirigidos a aliados requieren un formato compatible por turnos.
-- La búsqueda del nivel maestro está disponible en individuales de la novena generación. Cuando no está disponible, el nivel maestro usa el experto, que juega en individuales y dobles.
+- En los equipos de personajes tomados de tablas públicas, si faltan los IV o los EV se usan 31 IV y 0 EV. Durante el combate solo se usan objetos equipados.
+- En tiempo real, los formatos triples se juegan como individuales. La teracristalización y algunos movimientos de copia o dirigidos a aliados requieren un formato compatible por turnos.
+- El nivel maestro busca jugadas en individuales de la novena generación y usa el nivel experto cuando la búsqueda no está disponible. En combates por turnos, el experto evalúa posibles jugadas en individuales y combina las opciones de ambos Pokémon en dobles.
 - Los jefes de la Frontera como Espinal y Azucena componen sus equipos a partir de un catálogo de sets.
 
 ## Cómo arrancarlo

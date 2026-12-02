@@ -28,14 +28,14 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 
 ### Battles
 - Play against the AI, two people on one computer, or two AIs in the background. The turn-based screen shows sprites, HP, status, boosts, Terastallization, weather, terrain and hazards, with a log in Spanish or English, move animations and sound.
-- Seven AI levels, including a master level that uses Monte Carlo tree search with the optional poke-engine and a neural level for singles in generations 1–4 and 9 when configured. The hidden-information option limits the AI to what the battle has revealed.
+- The seven AI levels include random, master (Monte Carlo tree search with the optional poke-engine) and neural (for singles in generations 1–4 and 9 when configured). The hidden-information option limits the AI to what the battle has revealed.
 - Series of N battles with win rates, KOs and MVPs; tournaments up to 64 trainers (knockout or round robin); team-variant benchmarks; cups with a live bracket where you play your matches and the AI plays the rest.
 - Mass battles with up to 1,100 Pokémon on one field: battle royale, armies, or many against a few giants. You can watch, control one Pokémon or export a playable page.
 - Replays with turn-by-turn seeking, ability banners, statistics and a printable battle journal. Try a different move from a finished replay or save a suggested position as an exercise. The daily rental challenge and the type matchup quiz offer separate practice modes.
 - Host a live room for turn-based or real-time battles with another player. Friends on the same network can join by link. Set a public room URL in Settings to provide a link for friends outside the network.
 
 ### Real time
-- Singles and doubles on a top-down arena, with cooldowns, wind-ups and attacks you can aim or dodge. The Battle Castle carries remaining PP between battles. Eligible teams can use Mega Evolution, Dynamax, Gigantamax, Z-Moves and Ultra Burst.
+- Play singles, doubles and Frontier multi battles on a top-down arena. In Frontier multi battles, each side has two trainers with one Pokémon on the field per trainer. Moves have wind-ups and individual cooldowns and normally cost no PP. The Battle Castle spends PP and carries them between battles. You can aim or dodge strikes, dashes, projectiles, beams, cones and area attacks. Ground-targeted blasts can land where the target stood. Eligible teams can use Mega Evolution, Dynamax, Gigantamax, Z-Moves and Ultra Burst.
 - Presentation with VS screen, thrown Poké Balls, callouts, impact frames, camera effects, a crowd watching, and speech bubbles for trainer lines.
 - Arena designer for your own arenas (rocks, floors, symmetry, templates and starting weather) and floors taken from the games.
 - Pixel-art move effects (`pixelfx`) and an effects explorer.
@@ -51,15 +51,15 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - Battle video export (WebM, or MP4 when conversion is available), trainer posters, contests and secret bases.
 
 ### Sharing with friends
-- Export trainers, gyms and leagues as `.hoardtrainer`, `.hoardgym` and `.hoardleague` files. Trainers also export as share codes or Showdown text. Trainers and gyms can be shared as a **playable HTML page** with the engine, AI and any installed portraits inside.
-- Friends can return a result code. The app replays current results from their recorded inputs and awards a badge for a gym win. Older turn-based codes without inputs are imported as reported results. Codes are unsigned. The friends league tracks results by season, and a poll can choose the weekly challenge rule.
+- Export trainers, gyms and leagues as `.hoardtrainer`, `.hoardgym` and `.hoardleague` files. Trainers also export as share codes or Showdown text. Trainers and gyms can be shared as a **playable HTML page** with the engine, AI and any installed portraits inside. At export, set the page to turn-based or real-time play, or let your friend choose for each battle. Weekly challenges always use turn-based battles.
+- Friends can return a result code. The app replays any recorded inputs to check that the outcome matches the code. A scripted run can also pass that check. Older turn-based codes without inputs are imported as reported results. Codes are unsigned. A gym win earns a badge. The friends league tracks results by season, and a poll can choose the weekly challenge rule.
 - Share one exercise or a pack of exercises as a `.silverexercise` file.
 
 ## Limits
 - Missing Showdown sprites and audio can be downloaded on demand to the cache. A Pokémon may be shown by its initials if the sprite is unavailable. Playable pages carry the assets embedded at export time.
-- For character teams from public tables, missing IVs and EVs default to 31 IVs and 0 EVs. Battles use held items.
-- Terastallization and some copying and ally-targeting moves require a supported turn-based format.
-- Master search is available in generation 9 singles. Without it, the master setting falls back to expert, which plays singles and doubles.
+- For character teams from public tables, missing IVs and EVs default to 31 IVs and 0 EVs. Only held items are available during battle.
+- Triple battle formats play as singles in real time. Terastallization and some copying and ally-targeting moves require a supported turn-based format.
+- The master level searches in generation 9 singles and uses the expert level when its search is unavailable. In turn-based battles, the expert level searches candidate plays in singles and combinations of plays from both slots in doubles.
 - Frontier bosses such as Thorton and Argenta draw their teams from pools of sets.
 
 ## How to run it
