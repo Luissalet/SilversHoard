@@ -6,11 +6,11 @@ A Pokémon battle simulator built on Pokémon Showdown's engine, with trainers, 
 
 ## What it is
 
-Silver's Hoard runs every generation of Pokémon battles, singles and doubles, on the `@pkmn` simulator. You build trainers (a team, an AI level and style, an avatar, battle lines), play them against the AI or another person, or let two AIs fight and watch the replay. Around that it adds series, tournaments, cups, gyms, leagues, the in-game characters of every main-series game, battle facilities and mini-games.
+Silver's Hoard runs Pokémon battles from generations 1–9 on the `@pkmn` simulator, with singles and doubles formats. You build trainers (a team, an AI level and style, an avatar, battle lines), play them against the AI or another person, or let two AIs fight and watch the replay. Around that it adds series, tournaments, cups, gyms, leagues, characters from the games, battle facilities and mini-games.
 
-Every battle can also be played in real time: the same teams on a 2D arena seen from above, with move cooldowns instead of turns. Anything you build can be exported as a single HTML page that a friend opens in a browser, with the engine and the AI inside.
+In real time, trainers fight with the same teams in a top-down 2D arena, with move cooldowns instead of turns. You can export a trainer or gym as a single playable HTML page with the engine and AI inside.
 
-It runs locally (default port 5230), keeps its data in a SQLite file, and is also driven by assistants through an MCP server.
+It runs locally (default port 5230), stores its data in SQLite and exposes tools through an MCP server. The interface is available in English and Spanish, with English selected by default.
 
 ## What it does
 
@@ -19,25 +19,25 @@ It runs locally (default port 5230), keeps its data in a SQLite file, and is als
 - Optional change of tactics, as for game bosses: when the team falls to half HP or sends out its last Pokémon, the AI switches level or style and the trainer says a line.
 - Battle lines can be written by the family's language model (through Hoard Hub) from a team and a personality, and the AI can comment its own moves in character.
 - Avatars: any Showdown trainer sprite, your own picture, the games' official artwork of characters and trainer classes, pixel art made from a photo, or art drawn by Prospero's Hoard.
-- Damage calculator, popular sets, Pokémon Champions stat points and regulations, and equalised levels (50 or 100) for any battle.
+- Damage calculator, team analysis, popular sets, Pokémon Champions stat points and regulations, and options to equalise battle levels to 50 or 100.
 
 ### Characters and leagues of the games
-- 214 gym leaders, Elite Four members, champions, rivals, villains, Frontier Brains and facility bosses from Red/Blue to Scarlet/Violet, with their teams battle by battle (first fights, rematches, tournaments, facilities, multi battles).
+- Over 200 gym leaders, Elite Four members, champions, rivals, villains, Frontier Brains and other trainers, from Red/Blue through generation 9, with teams for individual encounters, rematches, tournaments, facilities and multi battles.
 - Whole in-game leagues ready to install: gyms with badges, Elite Four and champion. Crystal, FireRed/LeafGreen, Emerald and HeartGold/SoulSilver use teams read from the games' code; the rest are built from the characters' teams.
 - Battle facilities with win streaks (Battle Towers, Subway, Maison, Tree, HeartGold/SoulSilver Battle Frontier) and the ten Pokéathlon events.
 
 ### Battles
-- Play against the AI, two people on one computer, or two AIs in the background. The screen shows sprites, HP, status, boosts, Terastal, weather, terrain and hazards, with a log in Spanish or English, per-move animations and sound.
-- Seven AI levels from random to master (Monte Carlo tree search with the optional poke-engine); an AI mode that only knows what the battle has revealed; a neural level for singles of generations 1–4 and 9.
+- Play against the AI, two people on one computer, or two AIs in the background. The turn-based screen shows sprites, HP, status, boosts, Terastallization, weather, terrain and hazards, with a log in Spanish or English, move animations and sound.
+- Seven AI levels, including a master level that uses Monte Carlo tree search with the optional poke-engine and a neural level for singles in generations 1–4 and 9 when configured. The hidden-information option limits the AI to what the battle has revealed.
 - Series of N battles with win rates, KOs and MVPs; tournaments up to 64 trainers (knockout or round robin); team-variant benchmarks; cups with a live bracket where you play your matches and the AI plays the rest.
-- Mass battles with up to 1,100 Pokémon on one field: battle royale, armies, or many against a few giants.
-- Replays with turn-by-turn seeking, ability banners, suggested practice positions from a finished replay, saved exercises and a "try another move" branch.
-- Live battles with a friend on another computer through a room link (turn by turn or real time).
+- Mass battles with up to 1,100 Pokémon on one field: battle royale, armies, or many against a few giants. You can watch, control one Pokémon or export a playable page.
+- Replays with turn-by-turn seeking, ability banners, statistics and a printable battle journal. Try a different move from a finished replay or save a suggested position as an exercise. The daily rental challenge and the type matchup quiz offer separate practice modes.
+- Host a live room for turn-based or real-time battles with another player. Friends on the same network can join by link. Set a public room URL in Settings to provide a link for friends outside the network.
 
 ### Real time
-- A second way to play every battle: no turns, no PP, per-move cooldowns, wind-ups, and move shapes (strikes, dashes, projectiles, beams, cones, areas) that land where the target stood.
+- Singles and doubles on a top-down arena, with cooldowns, wind-ups and attacks you can aim or dodge. The Battle Castle carries remaining PP between battles. Eligible teams can use Mega Evolution, Dynamax, Gigantamax, Z-Moves and Ultra Burst.
 - Presentation with VS screen, thrown Poké Balls, callouts, impact frames, camera effects, a crowd watching, and speech bubbles for trainer lines.
-- Arena designer for your own arenas (rocks, floors, symmetry, templates) and floors taken from the games.
+- Arena designer for your own arenas (rocks, floors, symmetry, templates and starting weather) and floors taken from the games.
 - Pixel-art move effects (`pixelfx`) and an effects explorer.
 
 ### Gyms, leagues and cups
@@ -46,21 +46,21 @@ It runs locally (default port 5230), keeps its data in a SQLite file, and is als
 - Progress per trainer: records, streaks, KOs, badges, achievements and a Pokédex of species used, seen and knocked out.
 
 ### Portraits, sprites and media
-- A PMD portrait library: 16 expressions in normal and shiny palettes for every form, shown in the VS intro, bars and reactions, and embedded in exported pages.
-- Showdown sprites, cries and music cached on first use; Showdown's animation of every move and its battle backdrops.
-- MP4 export of battles, trainer posters, contests, secret bases and other leisure features.
+- The installed PMD portrait library provides up to 16 expressions per form and palette (normal and shiny), shown in the VS intro, bars and reactions. Playable exports embed the installed library when available.
+- Showdown sprites, cries and music cached on first use, with Showdown move animations and battle backdrops. You can also import your own music and organise it into playlists.
+- Battle video export (WebM, or MP4 when conversion is available), trainer posters, contests and secret bases.
 
 ### Sharing with friends
-- Export trainers, gyms and leagues as files (`.hoardtrainer`, `.hoardgym`, `.hoardleague`), share codes to paste in a chat, Showdown text, or one **playable HTML page** with the engine, AI and installed portraits inside.
-- The friend plays your gym or trainer turn by turn or in real time and sends back a result code; importing it replays the battle to check it and records the badge. Codes are not signed: the replay check catches edited codes, not scripted play.
-- Exercises can be shared as `.silverexercise` files.
+- Export trainers, gyms and leagues as `.hoardtrainer`, `.hoardgym` and `.hoardleague` files. Trainers also export as share codes or Showdown text. Trainers and gyms can be shared as a **playable HTML page** with the engine, AI and any installed portraits inside.
+- Friends can return a result code. The app replays current results from their recorded inputs and awards a badge for a gym win. Older turn-based codes without inputs are imported as reported results. Codes are unsigned. The friends league tracks results by season, and a poll can choose the weekly challenge rule.
+- Share one exercise or a pack of exercises as a `.silverexercise` file.
 
-## What it does not do
-- No Pokémon art ships in the repository: sprites, cries and music are downloaded from the Showdown servers on first use and cached under `data/cache`. Offline, the field shows initials until they are cached.
-- Characters other than Crystal, FireRed/LeafGreen, Emerald and HeartGold/SoulSilver come from public tables, so their IVs and EVs are unknown (31 IVs, no EVs). Battles use held items only, no bag items.
-- Real time plays singles and doubles only and leaves out Terastallization and some copying and ally-targeting moves.
-- The master AI searches only in 9th-generation singles; the expert searches singles and doubles.
-- Noland, Thorton and Argenta have no fixed team in their games and are not among the characters.
+## Limits
+- Missing Showdown sprites and audio can be downloaded on demand to the cache. A Pokémon may be shown by its initials if the sprite is unavailable. Playable pages carry the assets embedded at export time.
+- For character teams from public tables, missing IVs and EVs default to 31 IVs and 0 EVs. Battles use held items.
+- Terastallization and some copying and ally-targeting moves require a supported turn-based format.
+- Master search is available in generation 9 singles. Without it, the master setting falls back to expert, which plays singles and doubles.
+- Frontier bosses such as Thorton and Argenta draw their teams from pools of sets.
 
 ## How to run it
 
@@ -73,14 +73,17 @@ python -m venv venv && venv/Scripts/pip install -r requirements.txt   # venv/bin
 venv/Scripts/python -m silvers_hoard    # http://127.0.0.1:5230
 ```
 
-Optional extras: `requirements-master.txt` (poke-engine, master AI), `requirements-video.txt` (Playwright, MP4 export), `requirements-icon.txt`.
+Optional extras: `requirements-master.txt` (master AI, with the generation 9 build described in the file), `requirements-video.txt` (video and poster capture with Playwright and a supported browser), and `requirements-icon.txt` (icon generation). Set `neural_ai_python` in Settings to enable the neural AI with a separate Python environment. See `neural_ai` in the tool catalogue for setup details.
 
-Data lives in `data/` (or `SILVER_DATA_DIR`): `silver.db`, avatars, exports and the sprite, audio and credits caches.
+The server binds to `127.0.0.1` and uses port `5230` by default. Change the port with `--port` or `SILVER_PORT` and the bind address with `--host`. Use `--browser` to open the interface on launch. `PORT_STRICT=1` requires the requested port. `SILVER_ALLOWED_HOSTS` adds allowed hostnames and `SILVER_NODE` selects a Node executable when Settings has no valid override.
+
+Data lives in `data/` by default (`--data-dir` or `SILVER_DATA_DIR`): `silver.db`, `settings.json`, avatars, exports and caches. `SILVER_PVP_HOST` sets the separate room server's bind address (default `0.0.0.0`). Its default port is 5240 and can be changed in Settings. `SILVER_BROWSER_EXECUTABLE` selects the browser executable for capture.
 
 ## Connection with Faustus and Hoard Hub
 
-- Hoard Hub finds the app through `faustus-plugin.json` (id `silver`, port 5230). Faustus's copilot is available on every page, and the app publishes events on the family bus.
-- `python mcp_server.py` is a stdio MCP bridge to the running app (it starts the app when needed). The roughly 190 tools cover the whole app, grouped as: battles (`battle_start`, `battle_choose`, `battle_practice`, `battle_compare`), series, tournaments, cups and benchmarks, characters and leagues, facilities, trainers and teams (`damage_calc`, `stat_points`), avatars, real-time arenas and rules, export and import, progress, and credits. The bridge lists them from `GET /api/agent/tools`.
+- Hoard Hub discovers the app through `faustus-plugin.json` (id `silver`, port 5230). Silver publishes family events and includes the Faustus copilot in the app. Set `HOARD_COPILOT=0` to disable the launcher. HTTP clients can check `GET /api/health` and read `GET /api/overview`.
+- Run `python mcp_server.py` for the local stdio MCP bridge. A tool call can start the app if needed. Set `SILVER_BRIDGE_AUTOSTART=0` to use an already running instance only. `SILVER_URL` selects the local URL and `SILVER_TOKEN_FILE` or `SILVER_TOKEN` supplies the app's credential. HTTP integrations discover the catalogue at `GET /api/agent/tools` and call a tool at `POST /api/agent/call` with its name, arguments and a Bearer token.
+- The catalogue lists over 200 tools for the app's workflows, including classic battles (`battle_start`, `battle_choose`, `battle_practice`, `battle_compare`), real-time rules and replays (`rt_rules`, `battle_rt_inspect`), teams (`damage_calc`, `stat_points`), rooms (`pvp_open`), practice (`daily_challenge`, `exercise_pack_export`), assets (`pmd_library_status`, `music_library`) and sharing (`export`, `import`). The `trash` tool can restore trainers, gyms and leagues moved to the trash.
 
 ## Project layout
 
@@ -104,7 +107,7 @@ npm run client         # Vite dev server
 python scripts/parity_poke_engine.py   # compare poke-engine with @pkmn/sim (needs the master extra)
 ```
 
-Planned work is in [OBJETIVOS.md](OBJETIVOS.md) and open items in [PENDIENTES.md](PENDIENTES.md). More detail per feature is in [docs/](docs/); the PMD library is described in [docs/PMD_LIBRARY.md](docs/PMD_LIBRARY.md).
+Install the Python test extras with `python -m pip install -e ".[dev]"` in the virtual environment before running `npm test`. See [docs/](docs/) for feature notes and [docs/PMD_LIBRARY.md](docs/PMD_LIBRARY.md) for the portrait library.
 
 ## Screens
 
@@ -121,7 +124,7 @@ Planned work is in [OBJETIVOS.md](OBJETIVOS.md) and open items in [PENDIENTES.md
 
 ## Credits and licence
 
-The app's Credits page lists every source with its licence and the artists of the sprites. Battle engine: Pokémon Showdown through the `@pkmn` packages (MIT). In-game teams from the pret disassemblies; the other characters' teams from Bulbapedia (CC BY-NC-SA 2.5). Spanish names and descriptions from PokeAPI. Sprites, cries and music are served by the Showdown servers and belong to their authors and studios.
+The Credits page lists sources, licence notices and sprite artists. The battle engine uses Pokémon Showdown through the `@pkmn` packages (MIT). In-game teams use the pret disassemblies and public tables such as Bulbapedia (CC BY-NC-SA 2.5). Spanish names and descriptions come from PokeAPI. Showdown serves sprites, cries and music that belong to their authors and studios.
 
 This is a fan project and is not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon and related names are trademarks of their owners.
 
