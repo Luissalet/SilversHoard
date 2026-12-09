@@ -59,6 +59,13 @@
       "data_env": "SILVER_DATA_DIR",
       "port_env": "SILVER_PORT"
     },
+    "open": [
+      {"uri": "hoard://silver/battle/{id}", "path": "/#/combate/{id}"},
+      {"uri": "hoard://silver/trainer/{id}", "path": "/#/entrenador/{id}"},
+      {"uri": "hoard://silver/gym/{id}", "path": "/#/gimnasio/{id}"},
+      {"uri": "hoard://silver/league/{id}", "path": "/#/liga/{id}"},
+      {"uri": "hoard://silver/cup/{id}", "path": "/#/copa/{id}"}
+    ],
     "copilot": true
   },
   "placeholders": [
