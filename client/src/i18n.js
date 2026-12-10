@@ -12,6 +12,14 @@ import LEISURE_STRINGS from "./pages/leisure-strings.js";
 import DAILY_STRINGS from "./pages/daily-strings.js";
 
 const D = {
+  family_arrived: ["Abierto desde la familia: {title}", "Opened from the family: {title}"],
+  family_missing: ["Este elemento ya no está", "This item is no longer available"],
+  family_back: ["Volver a la lista", "Back to the list"],
+  family_related_count: ["Relacionado ({count})", "Related ({count})"],
+  family_private: ["Elemento privado: no se consulta la memoria.", "Private item: the memory is not asked."],
+  family_slow: ["Sigue buscando…", "Still looking…"],
+  family_stopped: ["La memoria central no está en marcha.", "The central memory is not running."],
+  family_error: ["La memoria central no ha podido contestar.", "The central memory could not answer."],
   ta_title: ["Análisis del equipo", "Team analysis"],
   ta_help: ["Revisa las debilidades compartidas, los tipos que cubren tus ataques y la velocidad de cada Pokémon. Se calcula en tu equipo, sin Internet y sin guardar cambios.", "Check shared weaknesses, the types your attacks cover and each Pokémon's Speed. Computed locally, without Internet or saved changes."],
   ta_analyse: ["Analizar equipo", "Analyse team"],

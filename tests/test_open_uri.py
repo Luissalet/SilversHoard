@@ -1,6 +1,4 @@
-"""x-family.open: the Hub's own resolver turns the URI of a saved battle, trainer, gym, league or cup into the page
-this app serves for it. Silver mounts neither «related across the family» nor «family links»: it publishes nothing to
-the central memory and its pages show no text written elsewhere."""
+"""Family addresses and privacy for the related-items lookup."""
 
 from __future__ import annotations
 
@@ -8,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -23,13 +22,18 @@ KINDS = {
     "gym": ("gimnasio", "gym_get", "Gimnasio.jsx"),
     "league": ("liga", "league_get", "Liga.jsx"),
     "cup": ("copa", "cup_get", "Copa.jsx"),
+    "arena": ("arena", "arena_get", "Arenas.jsx"),
+    "job": ("trabajo", "job_get", "Trabajo.jsx"),
+    "character": ("personaje", "character_get", "Personaje.jsx"),
+    "run": ("reto", "challenge_get", "Reto.jsx"),
+    "mass": ("campal", "mass_get", "Campal.jsx"),
 }
 # (uri, path expected under the app's address)
-CASES = [(f"hoard://silver/{kind}/x_7f3a", f"/#/{page}/x_7f3a") for kind, (page, _, _) in KINDS.items()] + [
-    ("hoard://silver/battle/b%20x", "/#/combate/b%20x"),
-    ("hoard://silver/trainer/t_1#turn:4", "/#/entrenador/t_1"),
+CASES = [(f"hoard://silver/{kind}/x_7f3a", f"/#/{page}/x_7f3a?from=family") for kind, (page, _, _) in KINDS.items()] + [
+    ("hoard://silver/battle/b%20x", "/#/combate/b%20x?from=family"),
+    ("hoard://silver/trainer/t_1#turn:4", "/#/entrenador/t_1?from=family"),
 ]
-NOT_LINKED = ["hoard://silver/job/j_1", "hoard://silver/arena/a_1", "hoard://silver/battle/b_1/extra"]
+NOT_LINKED = ["hoard://silver/unknown/x_1", "hoard://silver/battle/b_1/extra"]
 
 RESOLVER = r'''
 import json, sys
@@ -50,13 +54,11 @@ def _manifest() -> dict:
 
 
 def _hub_resolve(tmp_path: Path, cases: list) -> dict:
-    python = next((HUB / rel for rel in (".venv/Scripts/python.exe", ".venv/bin/python", "venv/Scripts/python.exe",
-                                         "venv/bin/python") if (HUB / rel).is_file()), None)
-    if python is None or not (HUB / "hoard_link" / "hub" / "open_uri.py").is_file():
-        pytest.skip("the Hub repository (with its venv) is not next to this one; set HOARD_HUB_DIR")
+    if not (HUB / "hoard_link" / "hub" / "open_uri.py").is_file():
+        pytest.skip("set HOARD_HUB_DIR to test the Hub's resolver")
     script = tmp_path / "resolve_with_hub.py"
     script.write_text(RESOLVER, encoding="utf-8")
-    out = subprocess.run([str(python), str(script), str(HUB)], input=json.dumps({"manifest": _manifest(), "cases": cases}),
+    out = subprocess.run([sys.executable, str(script), str(HUB)], input=json.dumps({"manifest": _manifest(), "cases": cases}),
                          capture_output=True, text=True, timeout=120, cwd=str(tmp_path))
     assert out.returncode == 0, out.stderr
     return json.loads(out.stdout)
@@ -85,7 +87,7 @@ def test_the_pages_exist_in_the_interface_and_read_the_id():
     for kind, (page, tool, source) in KINDS.items():
         assert re.search(r'\{ path: "%s", ' % page, app), kind
         text = (SRC / "pages" / source).read_text(encoding="utf-8")
-        assert re.search(r'api\.call\("%s", \{ id: param\b' % tool, text), kind
+        assert re.search(r'api\.call\("%s", \{ (?:id|key):? (?:param|id)\b' % tool, text) or f'api.call("{tool}", {{ id }}' in text, kind
 
 
 def test_the_shipped_interface_has_those_pages(client):
@@ -96,10 +98,67 @@ def test_the_shipped_interface_has_those_pages(client):
         assert f'"{page_name}"' in bundle and tool in bundle, kind
 
 
-def test_no_family_question_leaves_this_app(client):
-    # neither «related across the family» nor «family links» is mounted: no route, no script, nothing to ask
-    for path in ("/api/family/related", "/api/family/related.js", "/api/family/open", "/api/family/uri-links.js"):
-        r = client.get(path, params={"uri": "hoard://silver/battle/b_1", "title": "Invented"})
-        assert r.status_code == 404 or "text/html" in r.headers.get("content-type", ""), path
-    source = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "silvers_hoard").glob("*.py"))
-    assert "fam_related" not in source and "fam_open" not in source
+def test_family_assets_are_served(client):
+    for path in ("/api/family/related.js", "/api/family/uri-links.js"):
+        response = client.get(path)
+        assert response.status_code == 200 and "javascript" in response.headers["content-type"]
+
+
+def test_related_reads_only_the_saved_name(client, services, monkeypatch):
+    from silvers_hoard.hoard_link import fam_related
+
+    monkeypatch.setattr(services.store, "gym", lambda item_id: {
+        "id": item_id, "name": "Amber Observatory", "description": "Hidden description",
+    })
+    queries = []
+
+    def recall(**query):
+        queries.append(query)
+        return {
+            "ok": True, "items": [
+                {"uri": "hoard://example/document/1", "locator": "page:3"},
+                {"uri": "https://example.test/"},
+            ],
+            "apps": [
+                {"app": "example", "url": "https://example.test/"},
+                {"app": "local", "url": "http://localhost:9000"},
+            ],
+        }
+
+    monkeypatch.setattr(fam_related, "related", recall)
+    uri = "hoard://silver/gym/invented"
+    response = client.get("/api/family/related", params={
+        "uri": uri, "title": "Browser title", "text": "Browser text", "scope": "all", "limit": 20,
+    })
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    assert queries == [{"uri": uri, "title": "Amber Observatory", "exclude_app": "silver", "limit": 6, "timeout_s": 4.0}]
+    answer = response.json()
+    assert [app["url"] for app in answer["apps"]] == [None, "http://localhost:9000"]
+    assert [item["uri"] for item in answer["items"]] == ["hoard://example/document/1#page%3A3"]
+
+
+@pytest.mark.parametrize("uri", [
+    "hoard://silver/trainer/invented", "hoard://silver/gym/missing",
+    "hoard://silver/gym/new", "hoard://silver/league/private",
+    "hoard://silver/gym/invented#fragment", "hoard://other/gym/invented",
+])
+def test_unavailable_or_personal_records_do_not_query_memory(client, monkeypatch, uri):
+    from silvers_hoard.hoard_link import fam_related
+
+    def unexpected(**_):
+        pytest.fail("the central memory must not be queried")
+
+    monkeypatch.setattr(fam_related, "related", unexpected)
+    response = client.get("/api/family/related", params={"uri": uri, "title": "Invented title"})
+    assert response.json()["reason"] == "declined"
+
+
+@pytest.mark.parametrize("url", [
+    "/elsewhere", "//localhost", "http://localhost@example.test",
+    "https://localhost.example.test", "file:///local", "https://localhost\\\\@example.test/",
+])
+def test_foreign_or_ambiguous_destinations_are_not_linked(url):
+    from silvers_hoard.family_items import _local_url
+
+    assert not _local_url(url)

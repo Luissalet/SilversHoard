@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // The result of a series, tournament or team benchmark: win rates and MVPs, bracket / league table, or variant deltas, with every battle to replay.
 import React from "react";
 import { api } from "../api.js";
@@ -263,7 +264,7 @@ export default function Trabajo({ param }) {
   const { data: job, error, reload, setData } = useLoad(() => api.call("job_get", { id: param }), [param]);
   usePoll(async () => setData(await api.call("job_get", { id: param })), 1500, !!job && ["queued", "running"].includes(job.status));
   const [busy, run] = useBusy();
-  if (error && !job) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !job) return <FamilyLoadError error={error} onRetry={reload} back="#/combatir" />;
   if (!job) return <Spinner />;
   const r = job.result || {};
   const meta = job.kind === "benchmark" && (job.args?.rival_source === "metagame" || r.rival_source === "metagame");

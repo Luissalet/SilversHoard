@@ -60,11 +60,16 @@
       "port_env": "SILVER_PORT"
     },
     "open": [
-      {"uri": "hoard://silver/battle/{id}", "path": "/#/combate/{id}"},
-      {"uri": "hoard://silver/trainer/{id}", "path": "/#/entrenador/{id}"},
-      {"uri": "hoard://silver/gym/{id}", "path": "/#/gimnasio/{id}"},
-      {"uri": "hoard://silver/league/{id}", "path": "/#/liga/{id}"},
-      {"uri": "hoard://silver/cup/{id}", "path": "/#/copa/{id}"}
+      {"uri": "hoard://silver/battle/{id}", "path": "/#/combate/{id}?from=family"},
+      {"uri": "hoard://silver/trainer/{id}", "path": "/#/entrenador/{id}?from=family"},
+      {"uri": "hoard://silver/gym/{id}", "path": "/#/gimnasio/{id}?from=family"},
+      {"uri": "hoard://silver/league/{id}", "path": "/#/liga/{id}?from=family"},
+      {"uri": "hoard://silver/cup/{id}", "path": "/#/copa/{id}?from=family"},
+      {"uri": "hoard://silver/arena/{id}", "path": "/#/arena/{id}?from=family"},
+      {"uri": "hoard://silver/job/{id}", "path": "/#/trabajo/{id}?from=family"},
+      {"uri": "hoard://silver/character/{id}", "path": "/#/personaje/{id}?from=family"},
+      {"uri": "hoard://silver/run/{id}", "path": "/#/reto/{id}?from=family"},
+      {"uri": "hoard://silver/mass/{id}", "path": "/#/campal/{id}?from=family"}
     ],
     "copilot": true
   },

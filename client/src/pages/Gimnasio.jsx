@@ -1,3 +1,4 @@
+import { FamilyLoadError, FamilyRelated, FamilyText } from "../components/family.jsx";
 // One gym: who you face (gym trainers, then the leader), its rules and who has its badge. Challenge it, edit it, send it.
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
@@ -211,7 +212,7 @@ export default function Gimnasio({ param, query }) {
   const [dialog, setDialog] = useState("");
   const [busy, run] = useBusy();
   if (isNew) return <div className="space-y-4"><h1>{t("new_gym")}</h1><GymEditor onSaved={(x) => go(`#/gimnasio/${x.id}`)} onCancel={() => go("#/gimnasios")} /></div>;
-  if (error && !g) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !g) return <FamilyLoadError error={error} onRetry={reload} back="#/gimnasios" />;
   if (!g) return <Spinner />;
   const del = async () => {
     if (!(await confirm({ title: t("to_trash"), message: t("gym_trash_msg", { name: g.name }), confirmLabel: t("to_trash") }))) return;
@@ -238,7 +239,7 @@ export default function Gimnasio({ param, query }) {
           <Busy busy={busy.del} className="btn btn-danger" onClick={del}><Icon d={ICONS.trash} size={14} /></Busy>
         </div>
       </div>
-      {g.description && <p className="help max-w-3xl">{loc(g, lang, "description")}</p>}
+      {loc(g, lang, "description") && <p className="help max-w-3xl family-text"><FamilyText>{loc(g, lang, "description")}</FamilyText></p>}
       {edit ? <GymEditor gym={g} onSaved={() => { setEdit(false); reload(); }} onCancel={() => setEdit(false)} /> : (
         <Section title={t("gym_order")} count={stages.length}>
           <div className="stage-list">
@@ -266,6 +267,7 @@ export default function Gimnasio({ param, query }) {
           </div>
         )}
       </Section>
+      <FamilyRelated kind="gym" id={g.id} editing={edit} />
       {dialog === "challenge" && <ChallengeDialog kind="gym" target={g} onClose={() => setDialog("")} />}
       {dialog === "export" && <ExportDialog kind="gym" id={g.id} name={g.name} onClose={() => setDialog("")} />}
     </div>

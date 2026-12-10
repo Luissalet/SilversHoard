@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // One battle: live (a person chooses), watched (two AIs, played back), or a finished one replayed from its log.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
@@ -222,7 +223,7 @@ export default function Combate({ param, query }) {
   useContextProvider(() => battle ? ({ kind: "battle", object_id: battle.id, title: battleTitle({ ...battle, title: "" }, lang),
     fields: { status: battle.status, turn: player.state.turn, format: battle.format, me, ai_notes: battle.ai_notes_count || 0 } }) : null);
 
-  if (error && !battle) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !battle) return <FamilyLoadError error={error} onRetry={reload} back="#/historial" />;
   if (!battle) return <div className="flex items-center gap-2"><Spinner /> {t("loading")}</div>;
   if (battle.mode === "realtime") {
     return (

@@ -398,3 +398,8 @@ body.video-mode .b-fx-toggle, body.video-mode .snd-btn { display: none !importan
 .trainer-choice b, .trainer-choice small { display: block; }
 .trainer-choice small { font-size: .75rem; }
 .trainer-variant { padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+
+[data-hoard-arrived] { outline: 2px solid var(--accent); outline-offset: 4px; }
+.family-text { overflow-wrap: anywhere; }
+.family-related:not([hidden]) { display: block; min-width: 0; padding-bottom: 72px; }
+.family-related hoard-related { display: block; min-width: min(320px, 100%); }

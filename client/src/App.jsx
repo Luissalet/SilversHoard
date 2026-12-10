@@ -4,6 +4,7 @@ import { initialLang, makeT, saveLang } from "./i18n.js";
 import { AppContext } from "./context.js";
 import { createSerialPoll } from "./polling.js";
 import { ConfirmDialog, Icon, ICONS } from "./components/ui.jsx";
+import { FamilyPage } from "./components/family.jsx";
 import { useCopilotRefresh } from "./components/hooks.js";
 import { makeSprites } from "./battle/dex.js";
 import Inicio from "./pages/Inicio.jsx";
@@ -25,6 +26,7 @@ import Trabajo from "./pages/Trabajo.jsx";
 import Copa from "./pages/Copa.jsx";
 import Arenas, { ArenaEditor } from "./pages/Arenas.jsx";
 import Recorrido from "./pages/Recorrido.jsx";
+import Reto from "./pages/Reto.jsx";
 import Medallas from "./pages/Medallas.jsx";
 import Progreso from "./pages/Progreso.jsx";
 import Creditos from "./pages/Creditos.jsx";
@@ -75,6 +77,7 @@ const PAGES = [
   { path: "gimnasio", key: "nav_gyms", component: Gimnasio, hidden: true, parent: "gimnasios" },
   { path: "arenas", key: "nav_arenas", icon: I.arena, component: Arenas },
   { path: "arena", key: "nav_arenas", component: ArenaEditor, hidden: true, parent: "arenas" },
+  { path: "reto", key: "nav_battle", component: Reto, hidden: true, parent: "combatir" },
   { path: "recorrido", key: "nav_gyms", component: Recorrido, hidden: true, parent: "gimnasios" },
   { path: "ligas", key: "nav_leagues", icon: I.trophy, component: Ligas },
   { path: "liga", key: "nav_leagues", component: Liga, hidden: true, parent: "ligas" },
@@ -231,7 +234,11 @@ export default function App() {
 
   return (
     <AppContext.Provider value={value}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 skip-link focus:p-2">{t("skip")}</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 skip-link focus:p-2"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main").focus();
+        }}>{t("skip")}</a>
       <div className="silver-shell min-h-dvh md:grid md:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="sticky top-0 z-30 border-b md:flex md:h-dvh md:flex-col md:self-start md:border-b-0 md:border-r">
           <div className="brand">
@@ -266,13 +273,16 @@ export default function App() {
             </div>
           </div>
         </aside>
-        <main id="main" className="min-w-0 px-4 py-4 md:px-7 md:py-6">
+        <main id="main" tabIndex={-1} className="min-w-0 px-4 py-4 md:px-7 md:py-6">
           {ovError && !ov && (
             <div className="banner banner-danger mb-4" role="alert">
               {t("unreachable")}: {ovError.message}. <button type="button" className="btn-link" onClick={refreshOv}>{t("retry")}</button>
             </div>
           )}
-          <div className="silver-page" key={`${page.path}/${route.param || ""}`}><Component param={route.param} query={route.query} /></div>
+          <FamilyPage key={page.path + "/" + (route.param || "")}
+            arrival={Boolean(route.param && route.query.get("from") === "family")}>
+            <Component param={route.param} query={route.query} />
+          </FamilyPage>
         </main>
       </div>
       <Toasts toasts={toasts} onClose={closeToast} />

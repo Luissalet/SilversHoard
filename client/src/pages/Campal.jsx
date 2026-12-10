@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // Mass battles ("batalla campal", silvers_hoard/mass.py): ready-made battles like the battle royale videos (a whole Pokédex, the
 // starters, every legendary, the generations in teams, a giant against a crowd), a builder for your own (everybody against
 // everybody, teams, or many against a few, with whole generations, the strongest of each, groups, names or your trainers' teams)
@@ -45,7 +46,7 @@ function Watch({ id, query }) {
     setReplay(null);
     api.call("mass_play_get", { id, play_id: view.play }).then(setReplay).catch((e) => { toastError(e); setView({ kind: "watch" }); });
   }, [view.kind, view.play]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (error) return <div className="banner banner-warn">{String(error.message || error)}</div>;
+  if (error) return <FamilyLoadError error={error} onRetry={reload} back="#/campal" />;
   if (!data) return <Spinner label={t("mass_loading")} />;
   const again = () => run("again", async () => {
     try {

@@ -1,3 +1,4 @@
+import { FamilyLoadError, FamilyRelated } from "../components/family.jsx";
 // One character: choose its look (every Showdown sprite it has, game by game) and one of the teams it used in each game and
 // battle (first battle, rematches, tournaments…), then make a trainer from them, or start an own team for the character.
 import React, { useMemo, useState } from "react";
@@ -95,7 +96,7 @@ export default function Personaje({ param, query }) {
     return out;
   }, [c, gen, game, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (error) return <ErrorBox error={error} onRetry={reload} />;
+  if (error) return <FamilyLoadError error={error} onRetry={reload} back="#/personajes" />;
   if (!c) return <Spinner />;
   const name = lang === "en" ? c.name : c.name_es;
   const gens = [...new Set(c.variants.map((v) => v.gen))].sort((a, b) => a - b);
@@ -208,6 +209,7 @@ export default function Personaje({ param, query }) {
         <Busy busy={busy.c} className="btn" onClick={() => install(true)} title={t("char_custom_help")}>{t("char_custom")}</Busy>
         <Busy busy={busy.e} className="btn btn-ghost" onClick={() => install(true, true)}>{t("char_custom_empty")}</Busy>
       </div>
+      <FamilyRelated kind="character" id={c.key} />
       {viewer && (
         <ImageViewer items={looks} index={viewer.index} onClose={() => setViewer(null)}
           actions={(item) => <button type="button" className="btn btn-primary" onClick={() => { pickLook(item); setViewer(null); }}>{t("char_pick_look")}</button>} />

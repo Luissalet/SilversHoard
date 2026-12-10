@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // One trainer: team (cards and Showdown text), AI and details, battle lines, record. Fight it, send it to a friend, copy it.
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
@@ -193,7 +194,7 @@ export default function Entrenador({ param, query }) {
   useEffect(() => { if (query?.get("builder") === "1") setTab("team"); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const [dialog, setDialog] = useState("");
   const [busy, run] = useBusy();
-  if (error && !tr) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !tr) return <FamilyLoadError error={error} onRetry={reload} back="#/entrenadores" />;
   if (!tr) return <Spinner />;
   const duplicate = () => run("dup", async () => { const x = await api.call("trainer_duplicate", { id: tr.id }); changed(); go(`#/entrenador/${x.id}`); });
   const fav = () => run("fav", async () => { await api.call("trainer_update", { id: tr.id, favorite: !tr.favorite }); reload(); });

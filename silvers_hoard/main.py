@@ -14,6 +14,7 @@ from . import APP_ID, SERVICE, __version__
 from .api import ROUTERS
 from .config import Config
 from .errors import SilverError
+from .family_items import install_family_items
 from .hoard_link import fam_agenda, family
 from .hoard_link.agentkit import format_issues, issues_of
 from .hoard_link.guard import install_guard
@@ -52,6 +53,7 @@ def create_app(config: Config | None = None, services: Services | None = None) -
         return svc.pvp.agenda()
 
     fam_agenda.install_fastapi(app, agenda, token_file=str(config.token_path))
+    install_family_items(app)
     install_error_handlers(app)
 
     @app.exception_handler(SilverError)

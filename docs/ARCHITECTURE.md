@@ -1,3 +1,9 @@
+# Direcciones de la familia
+
+El Hub resuelve las direcciones declaradas en `x-family.open`. El parámetro `from=family` activa el foco y la marca en la ficha. `run` abre el reto guardado y utiliza la pantalla del mapa, la racha o la Fábrica cuando corresponde.
+
+`family_items.py` consulta la memoria central usando el nombre guardado del gimnasio, la liga o el personaje, y conserva los estados de respuesta de la biblioteca común. El elemento común abre los resultados a través del flujo de enlaces de la familia.
+
 # Complete PMD battle portrait library (2026-11-11)
 
 All 1,469 forms have the 16 PMD expressions in normal and shiny palettes, for 47,008 portrait assignments. The final 324 cells were retouched at the original 40×40 resolution. Pikachu's outfits and Mega Chesnaught's full-frame armour retain their published shapes. Uncostumed Cosplay Pikachu reuses the original facial art with the dark tail marking where it is visible. Newly exported standalone HTML embeds this library.

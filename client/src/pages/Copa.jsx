@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // A cup's bracket, drawn as a tree that fills in while the matches are played: the AI's in the background one after another, yours
 // when you play them (or send them to the simulator). Every game links to its battle; finished ones replay.
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -167,7 +168,7 @@ export default function Copa({ param }) {
   const me = cup?.human_id ? names[cup.human_id] : null;
   const mm = cup?.my_match;
   const playedOf = useMemo(() => (cup ? t("cup_played", { n: cup.played, total: cup.total }) : ""), [cup, t]);
-  if (error && !cup) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !cup) return <FamilyLoadError error={error} onRetry={reload} back="#/combatir" />;
   if (!cup) return <Spinner />;
   const abandon = async () => {
     if (!(await confirm({ title: t("cup_abandon"), message: t("cup_abandon_q"), confirmLabel: t("cup_abandon"), danger: true }))) return;

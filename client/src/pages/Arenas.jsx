@@ -1,3 +1,4 @@
+import { FamilyLoadError } from "../components/family.jsx";
 // The arena designer: real-time arenas drawn by hand (rocks on the 28 x 17 m field and a floor), their list, and a quick AI-vs-AI
 // battle to try one. The battle engine applies the same limits as the editor (sim.mjs customRocks; silvers_hoard/arenas.py).
 import React, { useMemo, useRef, useState } from "react";
@@ -61,7 +62,7 @@ export function ArenaEditor({ param }) {
   const { t, go, notify, confirm, changed } = useApp();
   const isNew = param === "nueva";
   const { data, error, reload } = useLoad(() => (isNew ? Promise.resolve(null) : api.call("arena_get", { id: param })), [param]);
-  if (error && !data) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !data) return <FamilyLoadError error={error} onRetry={reload} back="#/arenas" />;
   if (!isNew && !data) return <Spinner />;
   return <EditorBody key={data?.id || "new"} arena={data} isNew={isNew} t={t} go={go} notify={notify} confirm={confirm} changed={changed} />;
 }

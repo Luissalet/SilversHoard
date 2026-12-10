@@ -1,3 +1,4 @@
+import { FamilyLoadError, FamilyRelated, FamilyText } from "../components/family.jsx";
 // One league: its gyms, the Elite Four and the champion, the hall of fame. Challenge it with a trainer that has the badges.
 import React, { useState } from "react";
 import { api } from "../api.js";
@@ -70,7 +71,7 @@ export default function Liga({ param }) {
   const [dialog, setDialog] = useState("");
   const [busy, run] = useBusy();
   if (isNew) return <div className="space-y-4"><h1>{t("new_league")}</h1><LeagueEditor onSaved={(x) => go(`#/liga/${x.id}`)} onCancel={() => go("#/ligas")} /></div>;
-  if (error && !lg) return <ErrorBox error={error} onRetry={reload} />;
+  if (error && !lg) return <FamilyLoadError error={error} onRetry={reload} back="#/ligas" />;
   if (!lg) return <Spinner />;
   const del = async () => {
     if (!(await confirm({ title: t("to_trash"), message: t("league_trash_msg", { name: lg.name }), confirmLabel: t("to_trash") }))) return;
@@ -79,7 +80,7 @@ export default function Liga({ param }) {
   return (
     <div className="space-y-5">
       <div className="page-head">
-        <div className="min-w-0"><h1>{loc(lg, lang)}</h1><p className="help">{loc(lg, lang, "description")}</p>
+        <div className="min-w-0"><h1>{loc(lg, lang)}</h1><p className="help family-text"><FamilyText>{loc(lg, lang, "description")}</FamilyText></p>
           <div className="mt-1 flex flex-wrap gap-1.5"><span className="chip">{lg.format}</span><span className="chip">{t("badges_needed", { n: lg.badges_required })}</span></div></div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={() => setDialog("challenge")}><Icon d={ICONS.play} size={14} /> {t("challenge_league")}</button>
@@ -110,6 +111,7 @@ export default function Liga({ param }) {
           </div>
         )}
       </Section>
+      <FamilyRelated kind="league" id={lg.id} editing={edit} />
       {dialog === "challenge" && <ChallengeDialog kind="league" target={lg} onClose={() => setDialog("")} />}
       {dialog === "export" && <ExportDialog kind="league" id={lg.id} name={lg.name} onClose={() => setDialog("")} />}
     </div>

@@ -12,7 +12,15 @@ import PosterArt from "./components/PosterArt.jsx";
 
 const poster = location.hash.split("?")[0] === "#/poster-render" && window.__SILVER_POSTER_DATA__?.schema === 1 ? window.__SILVER_POSTER_DATA__ : null;
 if (poster) document.body.classList.add("poster-rendering");
-else installCopilot();
+else {
+  for (const url of ["/api/family/uri-links.js", "/api/family/related.js"]) {
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = url;
+    document.head.appendChild(script);
+  }
+  installCopilot();
+}
 installSmoothArt();
 
 createRoot(document.getElementById("root")).render(
