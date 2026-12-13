@@ -9,7 +9,19 @@ import { Busy, Field, useBusy } from "../components/ui.jsx";
 import { Avatar } from "../components/silver.jsx";
 import { MPW_PROPS, MPW_TILES } from "../battle/overworld/mpw-tiles.gen.js";
 import { PROPS } from "../battle/overworld/Overworld.jsx";
+import { ANIMATED_PROPS, animatedPropFrame } from "../battle/overworld/animated-props.js";
 import { PIXEL_MAX } from "../smooth-art.js";
+
+// the decoration moves in the editor too: a clock that ticks a few times a second while some is on the map
+function useTick(on, ms = 110) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!on || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = setInterval(() => setT((v) => v + ms), ms);
+    return () => clearInterval(id);
+  }, [on, ms]);
+  return t;
+}
 
 // which of these pictures are not pixel art (drawings, photos, official art): those are smoothed when scaled
 function useSmoothUrls(urls) {
@@ -66,6 +78,7 @@ export default function GymMapEditor({ gymId, trainerIds, people, value, onChang
   const map = value && value.w ? value : null;
   const placed = useMemo(() => new Set((map?.trainers || []).map((x) => x.id)), [map]);
   const smooth = useSmoothUrls(Object.values(people || {}).map((p) => p?.avatarUrl));
+  const tick = useTick((value?.props || []).some((p) => ANIMATED_PROPS[p.kind]));
   const auto = () => run("gen", async () => {
     const out = await api.call("gym_map_generate", { trainer_ids: trainerIds, seed: String(Date.now()), puzzle });
     onChange(out.map);
@@ -132,7 +145,8 @@ export default function GymMapEditor({ gymId, trainerIds, people, value, onChang
         <span className="help">{t("gmap_buildings")}:</span>
         {Object.keys(PROPS).map((k) => (
           <button key={k} type="button" className={`gmap-tool ${prop === k ? "is-on" : ""}`} onClick={() => { setWho(""); setProp(prop === k ? "" : k); }}>
-            {MPW_PROPS[k] && <img src={MPW_PROPS[k]} alt="" className="gmap-swatch" />}{t(`gmap_prop_${k}`)}
+            {MPW_PROPS[k] ? <img src={MPW_PROPS[k]} alt="" className="gmap-swatch" />
+              : ANIMATED_PROPS[k] ? <img src={animatedPropFrame(k, 0)} alt="" className="gmap-swatch" style={{ imageRendering: "pixelated" }} /> : null}{t(`gmap_prop_${k}`)}
           </button>
         ))}
       </div>
@@ -188,6 +202,7 @@ export default function GymMapEditor({ gymId, trainerIds, people, value, onChang
             return (
               <g key={`p${i}`} pointerEvents="none">
                 {MPW_PROPS[p.kind] ? <image href={MPW_PROPS[p.kind]} x={p.x} y={p.y} width={pw} height={ph} style={{ imageRendering: "pixelated" }} />
+                  : ANIMATED_PROPS[p.kind] ? <image href={animatedPropFrame(p.kind, tick)} x={p.x} y={p.y} width={pw} height={ph} data-prop={p.kind} style={{ imageRendering: "pixelated" }} />
                   : <rect x={p.x} y={p.y} width={pw} height={ph} fill="rgba(120,80,60,.6)" />}
                 <rect x={p.x} y={p.y} width={pw} height={ph} fill="none" stroke="rgba(255,255,255,.6)" strokeWidth={0.06} strokeDasharray="0.3 0.2" />
               </g>

@@ -3,19 +3,21 @@
 // from the gym's type and the people as their trainer sprites. The same component runs in the app and on the friends' playable page.
 // Puzzles move you as in the games (the app checks maps with the same rules, gymmap.py _move): on ice you slide until something
 // stops you, arrow tiles carry you the way they point, a switch opens every door. Some trainers turn on the spot, looking each way
-// in turn. Buildings (Pokémon Center, shop, houses, gyms) stand on the map as solid props.
+// in turn. Buildings (Pokémon Center, shop, houses, gyms) and animated decoration (torch, fountain, flowers, banner) stand on the
+// map as solid props.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./overworld.css";
 import { MPW_PROPS, MPW_TILES } from "./mpw-tiles.gen.js";
+import { ANIMATED_PROPS, drawAnimatedProp } from "./animated-props.js";
 
 const STEP = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const WALKABLE = new Set([".", "=", ","]);
 const PASSABLE = new Set([".", "=", ",", "_", "^", "v", "<", ">", "s"]);
 const ARROWS = { "^": "up", v: "down", "<": "left", ">": "right" };
 const TURN = { up: "right", right: "down", down: "left", left: "up" };
-// buildings: size in tiles (the same as gymmap.PROPS)
+// buildings and animated decoration: size in tiles (the same as gymmap.PROPS)
 export const PROPS = { center: [6, 6], shop: [5, 5], gym: [7, 7], gym_fire: [7, 7], gym_water: [7, 7], house: [5, 5], house_purple: [5, 5],
-  bighouse: [7, 7], bighouse_green: [7, 7] };
+  bighouse: [7, 7], bighouse_green: [7, 7], ...ANIMATED_PROPS };
 const PROP_ROOF = { center: "#d9443b", shop: "#2f74d0", gym: "#3d4a5c", gym_fire: "#3d4a5c", gym_water: "#3d4a5c", house: "#3f8f4a",
   house_purple: "#6b4fa0", bighouse: "#6b4fa0", bighouse_green: "#3f8f4a" };
 const MOVE_MS = 150;
@@ -348,8 +350,10 @@ export default function Overworld({ map, people = {}, player = {}, beaten = [], 
           }
         }
       }
-      // buildings: the tileset's own pictures, or a roof, a wall and a door in plain shapes
+      // buildings: the tileset's own pictures, or a roof, a wall and a door in plain shapes; decoration animates in both looks
+      const now = performance.now();
       for (const p of map.props || []) {
+        if (ANIMATED_PROPS[p.kind]) { drawAnimatedProp(x, p.kind, p.x * ts, p.y * ts, ts, now, pal.accent); continue; }
         const [pw, ph] = PROPS[p.kind] || [1, 1];
         const im = pixel && MPW_PROPS[p.kind] ? imgOf(imgs.current, MPW_PROPS[p.kind]) : null;
         const px = p.x * ts, py = p.y * ts, bw = pw * ts, bh = ph * ts;
@@ -364,7 +368,6 @@ export default function Overworld({ map, people = {}, player = {}, beaten = [], 
       // the entrance
       x.fillStyle = "rgba(255,255,255,.25)";
       x.fillRect(map.start[0] * ts + ts * 0.15, map.start[1] * ts + ts * 0.15, ts * 0.7, ts * 0.7);
-      const now = performance.now();
       const at = (p) => {
         if (!p.from) return [p.x, p.y];
         const k = Math.min(1, (now - p.t0) / (p.stepMs || MOVE_MS));

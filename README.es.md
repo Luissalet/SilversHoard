@@ -43,6 +43,7 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 ### Gimnasios, ligas y copas
 - Gimnasios con líder, entrenadores, medalla y reglas de nivel; ligas con gimnasios, Alto Mando, campeón y salón de la fama.
 - Mapas de gimnasio andables pintados casilla a casilla, con línea de visión de los entrenadores, hielo, flechas, interruptores y edificios de pixel art; los entrenadores que te ven te retan.
+- Decoración animada en los mapas de gimnasio: antorcha, fuente, macizo de flores y estandarte con el color del tipo del gimnasio. Se colocan en el editor del mapa como los edificios, o con `gym_save` (`map.props`, hasta 48 piezas). Se mueven en el editor, al recorrer el gimnasio y en la página jugable, no se pueden atravesar y se quedan quietas si el sistema pide reducir el movimiento.
 - Progreso por entrenador: récords, rachas, KO, medallas, logros y una Pokédex de especies usadas, vistas y derrotadas.
 
 ### Retratos, sprites y medios

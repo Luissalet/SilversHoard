@@ -3,7 +3,8 @@ grass), the entrance, the leader and the gym's trainers standing where the desig
 
 Puzzles of the games can be painted in: ice you slide over until something stops you, arrow tiles that carry you the way they point,
 and switches that open every door of the map once stepped on. Trainers may also turn on the spot, looking each way in turn. Outside the
-gym itself, buildings (a Pokémon Center, a shop, houses, gym buildings) can stand on the map as solid props.
+gym itself, buildings (a Pokémon Center, a shop, houses, gym buildings) can stand on the map as solid props, and so can animated
+decoration (a torch, a fountain, a flower bed, a banner in the gym's colour) that the client draws moving.
 
 Walking in front of a trainer starts their battle; talking to the leader only works once every trainer of the gym is beaten, so a
 challenge on a map still fights every stage, in the order you meet them (the leader always last). Saved in ``gyms.map_json``; ``{}``
@@ -28,10 +29,14 @@ STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 MIN_W, MIN_H, MAX_W, MAX_H = 7, 7, 32, 24
 LOOKS = ("colors", "pixel")   # how the map is drawn: shapes in the gym's type colours, or pixel-art tiles
 # buildings that can stand on a map (solid), by kind: size in tiles (width, height)
-PROPS = {"center": (6, 6), "shop": (5, 5), "gym": (7, 7), "gym_fire": (7, 7), "gym_water": (7, 7), "house": (5, 5), "house_purple": (5, 5),
-         "bighouse": (7, 7), "bighouse_green": (7, 7)}
+BUILDINGS = {"center": (6, 6), "shop": (5, 5), "gym": (7, 7), "gym_fire": (7, 7), "gym_water": (7, 7), "house": (5, 5), "house_purple": (5, 5),
+             "bighouse": (7, 7), "bighouse_green": (7, 7)}
+# animated decoration, drawn and animated by the client (client/src/battle/overworld/animated-props.js); solid like the buildings.
+# The banner takes the gym's type colour.
+DECOR = {"torch": (1, 1), "fountain": (2, 2), "flowers": (1, 1), "banner": (1, 2)}
+PROPS = {**BUILDINGS, **DECOR}
 PUZZLES = ("", "ice", "arrows", "switches")
-MAX_PROPS = 12
+MAX_PROPS = 48
 
 
 def _pos(v: Any, what: str, w: int, h: int) -> tuple[int, int]:
@@ -161,7 +166,7 @@ def clean(m: Any, trainer_ids: list[str]) -> dict[str, Any]:
     props: list[dict[str, Any]] = []
     raw_props = m.get("props") or []
     if not isinstance(raw_props, list) or len(raw_props) > MAX_PROPS:
-        raise SilverError("invalid", f"map: props is a list of up to {MAX_PROPS} buildings {{kind, x, y}}.")
+        raise SilverError("invalid", f"map: props is a list of up to {MAX_PROPS} buildings or decorations {{kind, x, y}}.")
     cells: dict[tuple[int, int], str] = {}
     for p in raw_props:
         if not isinstance(p, dict) or p.get("kind") not in PROPS:

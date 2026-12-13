@@ -179,6 +179,25 @@ def test_buildings_stand_on_the_map_and_block_the_way():
     assert "stands on the entrance" in _err({**m, "props": [{"kind": "house", "x": 6, "y": 6}]}, [])
 
 
+def test_animated_decoration_stands_on_the_map_and_blocks_the_way():
+    rows = ["#" * 16] + ["#" + "." * 14 + "#" for _ in range(10)] + ["#" * 16]
+    decor = [{"kind": "torch", "x": 1, "y": 1}, {"kind": "fountain", "x": 3, "y": 3}, {"kind": "flowers", "x": 12, "y": 2},
+             {"kind": "banner", "x": 13, "y": 5}]
+    m = _room(rows, (8, 10), (8, 1), props=decor)
+    out = gymmap.clean(m, [])
+    assert [p["kind"] for p in out["props"]] == ["torch", "fountain", "flowers", "banner"]
+    seen = gymmap.stops(out)
+    assert (4, 4) not in seen and (13, 6) not in seen and (1, 1) not in seen, "decoration is solid like a building"
+    assert (5, 5) in seen
+    assert "overlap" in _err({**m, "props": decor + [{"kind": "torch", "x": 4, "y": 4}]}, [])
+    assert "does not fit" in _err({**m, "props": [{"kind": "banner", "x": 13, "y": 11}]}, [])
+    # a room lined with torches: more pieces than buildings alone ever needed
+    torches = [{"kind": "torch", "x": x, "y": y} for y in (1, 9) for x in range(1, 15) if x != 8]
+    assert len(gymmap.clean({**m, "props": torches}, [])["props"]) == len(torches)
+    assert len(torches) > 12
+    assert "up to 48" in _err({**m, "props": [{"kind": "torch", "x": 1, "y": 1}] * 49}, [])
+
+
 def test_trainers_can_turn_and_generated_puzzles_are_solvable():
     ids = [f"t{i}" for i in range(6)]
     m = gymmap.generate(ids, seed="p")

@@ -43,6 +43,7 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 ### Gyms, leagues and cups
 - Gyms with a leader, gym trainers, a badge and level rules; leagues with gyms, Elite Four, champion and a hall of fame.
 - Walkable gym maps painted tile by tile, with trainers' lines of sight, ice, arrows, switches and pixel-art buildings; trainers who see you challenge you.
+- Animated decoration on gym maps: a torch, a fountain, a flower bed and a banner in the gym's type colour. Place them in the map editor like buildings, or through `gym_save` (`map.props`, up to 48 pieces). They move in the editor, while walking the gym and on the playable page, are solid, and keep one frame when the system asks for reduced motion.
 - Progress per trainer: records, streaks, KOs, badges, achievements and a Pokédex of species used, seen and knocked out.
 
 ### Portraits, sprites and media
