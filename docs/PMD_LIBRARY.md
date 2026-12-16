@@ -1,3 +1,7 @@
+# Checking the installed portraits
+
+`python scripts/review_portraits.py` (numpy and Pillow) checks every installed picture and writes `presets/portraits/review.json` with the expressions that look alike. Run it after each library install: `portrait_coverage` and the Portraits page ignore a review made on another library. Missing expressions are worked out from the sprite roster, without the review.
+
 # Complete PMD battle portrait library (2026-11-11)
 
 All 1,469 forms have the 16 PMD expressions in normal and shiny palettes, for 47,008 portrait assignments. The final 324 cells were retouched at the original 40×40 resolution. Pikachu's outfits and Mega Chesnaught's full-frame armour retain their published shapes. Uncostumed Cosplay Pikachu reuses the original facial art with the dark tail marking where it is visible. Newly exported standalone HTML embeds this library.
