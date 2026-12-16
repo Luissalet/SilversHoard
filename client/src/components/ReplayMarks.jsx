@@ -50,7 +50,7 @@ export function BattleMarks({ battle, turn = 0 }) {
       <h2 className="m-0">{t("rm_moments")}</h2>
       <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); save(); }}>
         {realtime && <Field label={t("rm_second")} className="w-44"><input className="field" type="number" min="0" step="0.5" value={second} onChange={(e) => setSecond(e.target.value)} /></Field>}
-        <Field label={t("rm_name")} className="min-w-0 flex-1"><input className="field" maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
+        <Field label={t("rm_name")} className="w-full sm:w-auto sm:flex-1"><input className="field" maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
         <Busy busy={busy.save} type="submit" className="btn">{realtime ? t("rm_save_moment") : t("rm_save_turn", { n: turn })}</Busy>
         <button type="button" className="btn" onClick={() => copyTurn(uri, t, notify)}>{t("rm_copy")}</button>
       </form>

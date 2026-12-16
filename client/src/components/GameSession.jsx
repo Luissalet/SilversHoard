@@ -1,5 +1,5 @@
 // The game session a battle belongs to: prepared from a reservation of another app, played here and saved back there.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
 import { Avatar } from "./silver.jsx";
@@ -10,9 +10,20 @@ import { loc } from "../loc.js";
 /** A button that opens an item of another app of the family, at its exact place. */
 export function FamilyButton({ item, children, className = "btn" }) {
   const { lang } = useApp();
+  const root = useRef(null);
   if (!item?.uri) return null;
-  const href = item.uri + (item.locator ? `#${encodeURIComponent(item.locator)}` : "");
-  return <hoard-links lang={lang} fallback="tab" key={href + lang}><a className={className} href={href}>{children}</a></hoard-links>;
+  const open = async (event) => {
+    const button = event.currentTarget;
+    const links = window.hoardLinks;
+    if (links) {
+      void links.enhance(root.current, { lang, observe: false, describe: false, fallback: "tab" }).open(button, { tab: event.ctrlKey || event.metaKey });
+      return;
+    }
+    const params = new URLSearchParams({ uri: item.uri, ...(item.locator ? { locator: item.locator } : {}) });
+    const target = await fetch(`/api/family/open?${params}`).then((r) => r.json()).catch(() => null);
+    if (target?.ok && target.url) window.open(target.url, "_blank", "noopener");
+  };
+  return <span ref={root} className="inline-flex"><button type="button" className={className} data-hoard-uri={item.uri} data-hoard-locator={item.locator || undefined} onClick={open}>{children}</button></span>;
 }
 
 export function whenText(iso, lang) {

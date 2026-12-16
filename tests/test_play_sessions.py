@@ -1,5 +1,3 @@
-import json
-
 from conftest import TEAM, needs_engine, wait_for
 from test_battles import first_choice
 
@@ -86,8 +84,7 @@ def test_formats_named_with_words(services):
     assert names[0] == ("gen9ou", "classic") and names[1][0].endswith("ou") and names[2][1] == "realtime"
 
 
-def test_long_replays_highlight_notes_and_knockouts():
-    turns = [{"turn": n, "index": n - 1, "locator": f"turn:{n}", "moves": [], "faints": [1] if n in (10, 20) else []} for n in range(1, 41)]
-    picked = [t["turn"] for t in ps.highlighted(turns, [{"position": 4}], "classic")]
-    assert picked == [1, 4, 10, 20, 40]
-    assert json.loads(json.dumps(picked))
+def test_session_turns_label_notes_and_knockouts():
+    turns = [{"turn": n, "index": n - 1, "locator": f"turn:{n}", "moves": [], "faints": [{"pokemon": "Rotom"}] if n == 10 else []} for n in range(1, 41)]
+    rows = ps.session_turns(turns, [{"position": 4, "title": "Apertura"}], "classic")
+    assert len(rows) == 40 and {t["turn"]: t["label"] for t in rows if t["label"]} == {4: "Apertura", 10: "K. O. Rotom"}

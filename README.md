@@ -32,6 +32,8 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - Series of N battles with win rates, KOs and MVPs; tournaments up to 64 trainers (knockout or round robin); team-variant benchmarks; cups with a live bracket where you play your matches and the AI plays the rest.
 - Mass battles with up to 1,100 Pokémon on one field: battle royale, armies, or many against a few giants. You can watch, control one Pokémon or export a playable page.
 - Replays with turn-by-turn seeking, ability banners, statistics and a printable battle journal. Try a different move from a finished replay or save a suggested position as an exercise. The daily rental challenge and the type matchup quiz offer separate practice modes.
+- Every turn of a replay has its own address: copy a link to it, save it in the replay notebook with a title, or watch just that turn. The history's filters and searches stay in the address, so going back or reloading returns to them.
+- Reserved games: a game library of the family reserves a time and this app leaves the battle ready with that format. It keeps the same address when the reservation moves, while it is played and as a replay. At the end, the minutes and the replay go back to the session, turn by turn. Any finished battle can also be attached to a session already logged. See [Game sessions](docs/GAME_SESSIONS.md).
 - Host a live room for turn-based or real-time battles with another player. Friends on the same network can join by link. Set a public room URL in Settings to provide a link for friends outside the network.
 
 ### Real time
@@ -48,6 +50,7 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 
 ### Portraits, sprites and media
 - The installed PMD portrait library provides up to 16 expressions per form and palette (normal and shiny), shown in the VS intro, bars and reactions. Playable exports embed the installed library when available.
+- **Portraits** (linked from the credits; `portrait_coverage`) shows every form's 16 expressions in both palettes, which ones are missing and which ones look almost the same.
 - Showdown sprites, cries and music cached on first use, with Showdown move animations and battle backdrops. You can also import your own music and organise it into playlists.
 - Battle video export (WebM, or MP4 when conversion is available), trainer posters, contests and secret bases.
 

@@ -70,7 +70,7 @@ CREATE INDEX replay_marks_battle ON replay_marks(battle_id, position)
 """
 
 GAME_APP = "gamerhoard"
-MAX_TURNS = 16
+MAX_TURNS = 400
 TICKS = 30
 REALTIME = re.compile(r"tiempo\s*real|real[\s-]*time|leyendas|legends|z-?a\b", re.I)
 STAMP = re.compile(r"^\[(\d+(?:\.\d+)?)\] (.*)$")
@@ -146,20 +146,19 @@ def _moments(battle: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def highlighted(turns: list[dict[str, Any]], marks: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
-    """The turns a session shows: all of a short battle; otherwise the noted ones, the first, the knockouts and the last."""
+def session_turns(turns: list[dict[str, Any]], marks: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
+    """The turns a session keeps: every one of them, each with its place, and a label on the noted ones and the knockouts."""
+    noted = {m["position"]: m["title"] for m in marks}
     if mode == "realtime":
-        noted = [{"tick": m["position"], "index": 0, "locator": f"tick:{m['position']}"} for m in marks]
-        rows = {t["tick"]: t for t in [*turns, *noted]}
-        return [{**rows[k], "index": i} for i, k in enumerate(sorted(rows)[:MAX_TURNS])]
-    if len(turns) <= MAX_TURNS:
-        return turns
-    noted = {m["position"] for m in marks}
-    wanted = [t for t in turns if t["turn"] in noted]
-    for t in [turns[0], turns[-1], *(t for t in turns if t["faints"])]:
-        if t not in wanted and len(wanted) < MAX_TURNS:
-            wanted.append(t)
-    return sorted(wanted, key=lambda t: t["turn"])
+        rows = {t["tick"]: {**t, "label": t["text"]} for t in turns}
+        for at, title in noted.items():
+            rows[at] = {"tick": at, "locator": f"tick:{at}", "label": title or rows.get(at, {}).get("label", "")}
+        return [{**rows[k], "index": n} for n, k in enumerate(sorted(rows)[:MAX_TURNS])]
+    out = []
+    for t in turns[:MAX_TURNS]:
+        label = noted.get(t["turn"]) or (("K. O. " + ", ".join(f["pokemon"] for f in t["faints"])) if t["faints"] else "")
+        out.append({**t, "label": label, "noted": t["turn"] in noted})
+    return out
 
 
 class PlaySessions:
@@ -464,9 +463,9 @@ class PlaySessions:
         uri = battle_uri(battle["id"])
         revision = _hash(battle.get("log_text") or "", battle.get("winner_side") or "")
         me = {"uri": uri, "revision": revision}
-        rows = highlighted(replay_turns(battle), self.marks(battle["id"]), battle.get("mode") or "classic")
-        turns = [{"index": t["index"], "source": {**me, "locator": t["locator"]}, **({"at_ms": int(t["tick"] * 1000 / TICKS)} if "tick" in t else {})}
-                 for t in rows]
+        rows = session_turns(replay_turns(battle), self.marks(battle["id"]), battle.get("mode") or "classic")
+        turns = [{"index": t["index"], "source": {**me, "locator": t["locator"]}, **({"at_ms": int(t["tick"] * 1000 / TICKS)} if "tick" in t else {}),
+                  **({"label": t["label"][:160]} if t.get("label") else {})} for t in rows]
         body = {"v": 1, "flow_id": (context or {}).get("flow_id") or f"silver-{battle['id']}", "origin": me,
                 "scope": (context or {}).get("scope") or {"sphere": "personal"}, "project": (context or {}).get("project") or me,
                 "payload": {"session": session, "replay": me, "turns": turns}}

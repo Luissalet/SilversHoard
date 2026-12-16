@@ -32,6 +32,8 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 - Series de N combates con porcentajes de victoria, KO y MVP; torneos de hasta 64 entrenadores (eliminatoria o liguilla); bancos de pruebas de variantes de equipo; copas con cuadro en vivo donde juegas tus partidos y la IA juega el resto.
 - Combates masivos de hasta 1.100 Pokémon en un mismo campo: todos contra todos, ejércitos o muchos contra unos pocos gigantes. Puedes mirar, controlar a un Pokémon o exportar una página jugable.
 - Repeticiones con navegación por turnos, avisos de habilidades, estadísticas y un periódico del combate que se puede imprimir. Prueba otro movimiento desde una repetición terminada o guarda una posición sugerida como ejercicio. El reto diario con equipos de alquiler y el cuestionario de tipos son modos de práctica independientes.
+- Cada turno de una repetición tiene su propia dirección: copia un enlace a él, guárdalo con un título en el cuaderno de repeticiones o reproduce solo ese turno. Los filtros y las búsquedas del historial quedan en la dirección, así que al volver o recargar siguen ahí.
+- Partidas reservadas: una biblioteca de juegos de la familia reserva una hora y esta aplicación deja el combate listo con ese formato. Conserva la misma dirección cuando la reserva se mueve, mientras se juega y como repetición. Al terminar, los minutos y la repetición vuelven a la sesión, turno a turno. También puedes vincular cualquier combate terminado a una sesión ya registrada. Consulta [Sesiones de juego](docs/GAME_SESSIONS.md).
 - Abre una sala para jugar con otra persona por turnos o en tiempo real. Los amigos de la misma red pueden entrar por enlace. Configura una URL pública en Ajustes para dar un enlace a quienes estén fuera de la red.
 
 ### Tiempo real
@@ -48,6 +50,7 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 
 ### Retratos, sprites y medios
 - La biblioteca instalada de retratos PMD ofrece hasta 16 expresiones por forma y paleta (normal y variocolor), visibles en la introducción VS, las barras y las reacciones. Las páginas jugables incorporan la biblioteca instalada cuando está disponible.
+- **Retratos** (se abre desde los créditos; `portrait_coverage`) enseña las 16 expresiones de cada forma en las dos paletas, las que faltan y las que casi no se distinguen.
 - Sprites, gritos y música de Showdown guardados en caché al primer uso, con animaciones de movimientos y fondos de combate de Showdown. También puedes importar tu propia música y organizarla en listas de reproducción.
 - Exportación de combates en vídeo (WebM o MP4 si está disponible la conversión), carteles de entrenador, concursos y bases secretas.
 
