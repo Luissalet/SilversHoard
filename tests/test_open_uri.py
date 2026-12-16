@@ -27,11 +27,14 @@ KINDS = {
     "character": ("personaje", "character_get", "Personaje.jsx"),
     "run": ("reto", "challenge_get", "Reto.jsx"),
     "mass": ("campal", "mass_get", "Campal.jsx"),
+    "moment": ("momento", "replay_mark_get", "Momento.jsx"),
 }
 # (uri, path expected under the app's address)
 CASES = [(f"hoard://silver/{kind}/x_7f3a", f"/#/{page}/x_7f3a?from=family") for kind, (page, _, _) in KINDS.items()] + [
     ("hoard://silver/battle/b%20x", "/#/combate/b%20x?from=family"),
     ("hoard://silver/trainer/t_1#turn:4", "/#/entrenador/t_1?from=family"),
+    ("hoard://silver/battle/b_1#turn:4", "/#/combate/b_1?turn=4&from=family"),
+    ("hoard://silver/battle/b_1#tick:300", "/#/combate/b_1?tick=300&from=family"),
 ]
 NOT_LINKED = ["hoard://silver/unknown/x_1", "hoard://silver/battle/b_1/extra"]
 
@@ -67,7 +70,7 @@ def _hub_resolve(tmp_path: Path, cases: list) -> dict:
 def test_open_patterns_are_valid_for_the_hub(tmp_path):
     declared = _manifest()["x-family"]["open"]
     answer = _hub_resolve(tmp_path, [])
-    assert answer["errors"] == [] and answer["patterns"] == len(declared) == len(KINDS)
+    assert answer["errors"] == [] and answer["patterns"] == len(declared) == len(KINDS) + 2   # a battle also opens at a turn or a tick
     assert {entry["uri"] for entry in declared} == {f"hoard://silver/{kind}/{{id}}" for kind in KINDS}
 
 

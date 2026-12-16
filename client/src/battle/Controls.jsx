@@ -236,6 +236,7 @@ export function ReplayBar({ player, lang = "es", speedMs, onSpeed }) {
           onChange={(e) => { const n = Number(e.target.value); player.seek(n === 0 ? 0 : marks[n - 1].index + 1, { play: false }); }} />
       )}
       <span className="help num">{t("turn_n", { n: player.state.turn })}</span>
+      {marks.length > 0 && player.state.turn > 0 && player.playTurn && <button type="button" className="btn btn-sm" onClick={() => player.playTurn()}>{t("play_turn")}</button>}
       {onSpeed && (
         <div className="seg" role="group" aria-label={t("speed")}>
           {speeds.map(([ms, label]) => <button key={ms} type="button" aria-pressed={Math.abs(speedMs - ms) < 60} onClick={() => onSpeed(ms)}>{label}</button>)}

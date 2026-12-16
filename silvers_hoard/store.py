@@ -14,6 +14,7 @@ from .hoard_link.ids import new_id
 from .hoard_link.sqlkit import Database, dumps, loads
 from .pokeathlon import SCHEMA as SCHEMA_V8   # the Pokéathlon's courses, rounds and medals
 from .leisure import SCHEMA as SCHEMA_V9
+from .play_sessions import SCHEMA as SCHEMA_V12   # sessions reserved by a game app, deliveries and replay notes
 
 SCHEMA_V1 = """
 CREATE TABLE trainers (
@@ -302,7 +303,7 @@ def _encode(values: dict[str, Any], json_cols: dict[str, str]) -> dict[str, Any]
 
 class Store:
     def __init__(self, path: Path):
-        self.db = Database(path, migrations=[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11])
+        self.db = Database(path, migrations=[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12])
 
     def close(self) -> None:
         self.db.close()
@@ -495,6 +496,9 @@ class Store:
                 "run_id, job_id, title, created_at, updated_at") if light else "*"
         rows = self.db.query(f"SELECT {cols} FROM battles WHERE {' AND '.join(where)} ORDER BY updated_at DESC LIMIT ? OFFSET ?", (*params, limit, offset))
         return [_decode(r, BATTLE_JSON) for r in rows]
+
+    def has_battle(self, id_: str) -> bool:
+        return self.db.one("SELECT 1 FROM battles WHERE id = ?", (id_,)) is not None
 
     def add_battle(self, values: dict[str, Any]) -> str:
         return self._insert("battles", "bt", values, BATTLE_JSON)

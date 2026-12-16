@@ -26,6 +26,7 @@ const S = {
   step: ["Paso", "Step"],
   to_end: ["Ir al final", "Skip to end"],
   restart: ["Desde el principio", "From the start"],
+  play_turn: ["Ver este turno", "Watch this turn"],
   speed: ["Velocidad", "Speed"],
   terastallize: ["Teracristalizar ({type})", "Terastallize ({type})"],
   mega: ["Megaevolucionar", "Mega Evolve"],

@@ -12,6 +12,8 @@ import VideoExport from "../components/VideoExport.jsx";
 import BattlePresentation from "../battle/portrait.jsx";
 import BattleJournal from "../components/BattleJournal.jsx";
 import RivalScout from "../components/RivalScout.jsx";
+import { AttachSession, SessionPanel } from "../components/GameSession.jsx";
+import { BattleMarks } from "../components/ReplayMarks.jsx";
 import { CupStrip } from "./Copa.jsx";
 import { replayPosition } from "../history-search.js";
 
@@ -100,7 +102,11 @@ export default function CombateRt({ battle, setData, query }) {
       </div>
       <RunStrip run={battle.run} />
       <CupStrip cup={battle.cup} battle={battle} />
-      <RivalScout key={`scout:${battle.id}`} battle={battle} />
+      <SessionPanel battle={battle} setData={setData} />
+      <div className="flex flex-wrap items-start gap-2">
+        <RivalScout key={`scout:${battle.id}`} battle={battle} />
+        <AttachSession key={`attach:${battle.id}`} battle={battle} setData={setData} />
+      </div>
       {remote && battle.status === "live" && net?.missing && <div className="banner banner-warn">{t("pvp_room_gone")}</div>}
       {battle.status === "cancelled" ? <p className="help">{t("status_cancelled")}</p> : remote && battle.status === "live" && !net ? null : (
         <BattlePresentation lang={lang}><RtScreen key={`${battle.id}:${seekTick ?? 'start'}`} battle={battle} seekTick={seekTick} lang={lang} sprites={sprites} seats={seats} onFinish={onFinish} onSave={onSave} musicSource={settings?.music_source}
@@ -108,6 +114,7 @@ export default function CombateRt({ battle, setData, query }) {
           net={net?.url ? net : null}
           onAgain={!battle.run && !battle.cup && battle.kind !== "friend" && battle.kind !== "pvp" ? again : null} /></BattlePresentation>
       )}
+      {battle.status === "ended" && battle.log_length > 0 && <BattleMarks key={`marks:${battle.id}`} battle={battle} />}
     </div>
   );
 }

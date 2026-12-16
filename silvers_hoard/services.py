@@ -45,6 +45,7 @@ from .pvp import Pvp
 from .mass import Mass
 from .friends import Friends
 from .daily import DailyChallenge
+from .play_sessions import PlaySessions
 from .smogon import Smogon
 from .sounds import Sounds
 from .sprites import Sprites, _http_get
@@ -138,6 +139,7 @@ class Services:
         self.mass = Mass(self)
         self.friends = Friends(self)
         self.daily = DailyChallenge(self)
+        self.play_sessions = PlaySessions(self)
         self.neural = NeuralAI(self.settings, config.sprites_dir.parent / "neural", config.data_dir / "logs")
         self._neural_env()
         self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="silver-job")
@@ -243,6 +245,7 @@ class Services:
             "live_battles": [self.battle_card(b) for b in live], "jobs": running,
             "recent": [self.battle_card(b) for b in self.store.battles(status="ended", limit=8)],
             "active_runs": [self.run_view(r, light=True) for r in self.store.runs(status="active", limit=10)],
+            "prepared": self.play_sessions.list("prepared", 10),
             "version": __version__, "type_colors": TYPE_COLORS,
         }
 
@@ -1451,10 +1454,10 @@ class Services:
     def battle_start(self, *, p1: dict[str, Any], p2: dict[str, Any], format_: str = "", rules: Optional[list[str]] = None,
                      level_rules: Optional[dict[str, Any]] = None, kind: str = "", run_id: str = "", title: str = "", seed: Any = None,
                      mode: str = "classic", time_limit: int = 0, rt_arena: str | dict[str, Any] = "rocks", start: Optional[dict[str, Any]] = None,
-                     silver_special: Optional[bool] = None, lang: str = "en") -> dict[str, Any]:
+                     silver_special: Optional[bool] = None, lang: str = "en", battle_id: str = "") -> dict[str, Any]:
         if mode == "realtime":
             return self._rt_start(p1=p1, p2=p2, format_=format_, level_rules=level_rules, kind=kind, run_id=run_id, title=title, seed=seed,
-                                  time_limit=time_limit, arena=rt_arena, start=start, silver_special=silver_special)
+                                  time_limit=time_limit, arena=rt_arena, start=start, silver_special=silver_special, battle_id=battle_id)
         if mode not in ("classic", ""):
             raise SilverError("invalid", "mode is classic or realtime")
         s1, s2 = self._seat(p1, "Jugador 1"), self._seat(p2, "Jugador 2")
@@ -1476,9 +1479,10 @@ class Services:
         if self.settings.get("pmd_sprites", True) and self.config.background:
             # the faces the screen shows for lines, knockouts and the result, fetched while the battle starts
             self.pool.submit(self.pmd.prefetch_portraits, [str(x.get("species") or "") for x in s1["sets"] + s2["sets"]])
-        bid = self.store.add_battle({"kind": kind, "status": "running" if watch else "live", "format": fmt, "rules": rules, "level_rules": level_rules,
-                                     "p1": s1, "p2": s2, "run_id": run_id, "title": title, "seed": json.dumps(seed) if seed else "",
-                                     "replay": {"lang": "es" if lang == "es" else "en", **({"start": start} if start else {})}})
+        bid = self.play_sessions.open_battle({"kind": kind, "mode": "classic", "status": "running" if watch else "live", "format": fmt, "rules": rules,
+                                              "level_rules": level_rules, "p1": s1, "p2": s2, "run_id": run_id, "title": title,
+                                              "seed": json.dumps(seed) if seed else "",
+                                              "replay": {"lang": "es" if lang == "es" else "en", **({"start": start} if start else {})}}, battle_id)
         spec["id"] = bid
         if watch:
             self._submit_watch(bid, spec)
@@ -1552,6 +1556,7 @@ class Services:
         summary = b.get("summary") or {}
         out.update({"rules": b.get("rules") or [], "level_rules": b.get("level_rules") or {},
                     "summary": {k: v for k, v in summary.items() if k != "ai_notes"}, "ai_notes_count": len(summary.get("ai_notes") or [])})
+        self._session_into(out, b)
         banter = self.banter_of(id_)
         if banter or id_ in self._banter_busy:
             out["banter"] = banter
@@ -1634,6 +1639,15 @@ class Services:
             self._finish(id_)
         return self._with_state(id_, state)
 
+    def _session_into(self, out: dict[str, Any], b: dict[str, Any]) -> None:
+        """The game session this battle belongs to: the one that reserved it, or the one its replay was attached to."""
+        session = self.play_sessions.view(b["id"])
+        if session:
+            out["session"] = session
+        attached = (b.get("replay") or {}).get("game_session")
+        if attached:
+            out["game_session"] = attached
+
     def battle_cancel(self, id_: str) -> dict[str, Any]:
         """Stop an unfinished battle without awarding a result or changing trainer records."""
         with self._lock_for(id_):
@@ -1655,6 +1669,7 @@ class Services:
                     "lines": state.get("lines") or [], "log_length": state.get("log_length") or 0, "turn": state.get("turn") or 0,
                     "requests": {} if b["status"] != "live" else state.get("requests") or {}, "format_info": state.get("format"),
                     "errors": state.get("errors") or []})
+        self._session_into(out, b)
         if b.get("run_id"):
             try:
                 out["run"] = self.run_view(self.store.run(b["run_id"]), light=True)
@@ -1978,6 +1993,7 @@ class Services:
             if tid and b["kind"] not in ("series", "tournament"):
                 self.store.record_result(tid, "tie" if not w else "win" if w == side else "loss")
         self.emit("battle.ended", {"id": id_, "winner": b.get("winner_name"), "kind": b["kind"]})
+        self.play_sessions.ended(id_)
         if (b.get("run_id") or "").startswith("cup_"):
             self.cups.on_battle_end(b["run_id"], b)
         elif b.get("run_id"):
@@ -2014,7 +2030,7 @@ class Services:
     def _rt_start(self, *, p1: dict[str, Any], p2: dict[str, Any], format_: str = "", level_rules: Optional[dict[str, Any]] = None,
                   kind: str = "", run_id: str = "", title: str = "", seed: Any = None, time_limit: int = 0, arena: str | dict[str, Any] = "rocks",
                   training: Optional[dict[str, Any]] = None, start: Optional[dict[str, Any]] = None,
-                  silver_special: Optional[bool] = None) -> dict[str, Any]:
+                  silver_special: Optional[bool] = None, battle_id: str = "") -> dict[str, Any]:
         arena = self.arenas.spec(arena if isinstance(arena, dict) else _rt_arena(arena))
         s1, s2 = self._seat(p1, "Jugador 1"), self._seat(p2, "Jugador 2")
         if training:
@@ -2030,11 +2046,11 @@ class Services:
         watch = not s1["human"] and not s2["human"]
         kind = kind or ("watch" if watch else "play")
         seed_text = str(seed) if seed else ""
-        bid = self.store.add_battle({"kind": kind, "mode": "realtime", "status": "running" if watch else "live", "format": fmt, "rules": [],
+        bid = self.play_sessions.open_battle({"kind": kind, "mode": "realtime", "status": "running" if watch else "live", "format": fmt, "rules": [],
                                      "level_rules": level_rules, "p1": s1, "p2": s2, "run_id": run_id, "title": title, "seed": seed_text,
                                      "replay": {"time_limit": limit, "inputs": [], "tick": 0, "version": RT_RULES_VERSION, "arena": arena,
                                                 "silver_special": bool(self.settings.get("rt_silver_special", False)) if silver_special is None else silver_special,
-                                                **({"training": training} if training else {}), **({"start": start} if start else {})}})
+                                                **({"training": training} if training else {}), **({"start": start} if start else {})}}, battle_id)
         if not seed_text:
             self.store.update_battle(bid, {"seed": bid})
         spec = self._rt_spec(self.store.battle(bid))
@@ -2203,7 +2219,9 @@ class Services:
         return [self.battle_card(b) for b in self.store.battles(kind=kind, status=status, trainer_id=trainer_id, limit=limit, offset=offset)]
 
     def battles_delete(self, ids: list[str]) -> dict[str, Any]:
-        return {"deleted": self.store.delete_battles(ids)}
+        deleted = self.store.delete_battles(ids)
+        self.play_sessions.forget([i for i in ids if not self.store.has_battle(i)])
+        return {"deleted": deleted}
 
     # ------------------------------------------------------------ gym and league challenges
     def run_view(self, r: dict[str, Any], *, light: bool = False) -> dict[str, Any]:

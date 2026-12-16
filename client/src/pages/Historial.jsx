@@ -2,11 +2,12 @@
 import React, { useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
-import { Busy, Empty, ErrorBox, Icon, ICONS, Rel, Spinner, useBusy, useLoad } from "../components/ui.jsx";
+import { Busy, Empty, ErrorBox, Icon, ICONS, Rel, Spinner, Tabs, useBusy, useLoad } from "../components/ui.jsx";
 import { Avatar } from "../components/silver.jsx";
 import { loc, winnerName } from "../loc.js";
 import BattleSearch from "../components/BattleSearch.jsx";
 import ReplayStatistics from "../components/ReplayStatistics.jsx";
+import Notebook from "../components/ReplayMarks.jsx";
 
 export function BattleRow({ b, onDelete }) {
   const { t, lang, changed, confirm } = useApp();
@@ -38,12 +39,21 @@ export function BattleRow({ b, onDelete }) {
 }
 
 const KINDS = ["", "play", "watch", "gym", "league", "series", "tournament", "cup", "friend"];
+const VIEWS = ["battles", "search", "notebook", "stats"];
 
-export default function Historial() {
-  const { t, confirm, notify, changed } = useApp();
-  const [kind, setKind] = useState("");
+/** What the history shows lives in its address (#/historial?ver=search&species=...), so Back, a reload or a shared link return to it. */
+export default function Historial({ query }) {
+  const { t, go, confirm, notify, changed } = useApp();
+  const view = VIEWS.includes(query?.get("ver")) ? query.get("ver") : "battles";
+  const kind = KINDS.includes(query?.get("kind")) ? query.get("kind") : "";
   const [limit, setLimit] = useState(60);
-  const [searchActive, setSearchActive] = useState(false);
+  const open = (changes) => {
+    const next = new URLSearchParams(query || "");
+    for (const [key, value] of Object.entries(changes)) value ? next.set(key, value) : next.delete(key);
+    next.delete("from");
+    const text = next.toString();
+    go(`#/historial${text ? `?${text}` : ""}`);
+  };
   const { data, error, loading, reload } = useLoad(() => api.call("battles_list", { kind, limit }, { timeoutMs: 15000 }), [kind, limit]);
   const [, run] = useBusy();
   const del = async (b) => {
@@ -54,19 +64,21 @@ export default function Historial() {
   return (
     <div className="space-y-4">
       <div className="page-head">
-        <div className="min-w-0"><h1>{t("nav_history")}</h1><p className="help">{t("history_help")}</p></div>
-        <select className="field max-w-[220px]" value={kind} onChange={(e) => setKind(e.target.value)} aria-label={t("kind")}>
+        <div className="min-w-0"><h1>{t("nav_history")}</h1><p className="help hide-sm">{t("history_help")}</p></div>
+        {view !== "notebook" && <select className="field max-w-[220px]" value={kind} onChange={(e) => open({ kind: e.target.value, offset: "" })} aria-label={t("kind")}>
           {KINDS.map((k) => <option key={k} value={k}>{k ? t(`kind_${k}`) : t("all_kinds")}</option>)}
-        </select>
+        </select>}
       </div>
-      <ReplayStatistics kind={kind} />
-      <BattleSearch kind={kind} onActive={setSearchActive} renderBattle={b=><BattleRow b={b} />} />
-      {!searchActive && <>
-      {error && <ErrorBox error={{ ...error, message: t("history_load_failed") }} onRetry={reload} />}
-      {loading && !data ? <Spinner /> : list.length === 0 ? <Empty icon={ICONS.list} title={t("no_battles")}>{t("no_battles_help")}</Empty> : (
-        <div className="panel divide-list p-0">{list.map((b) => <BattleRow key={b.id} b={b} onDelete={del} />)}</div>
-      )}
-      {list.length >= limit && <button type="button" className="btn" onClick={() => setLimit((l) => l + 60)}>{t("load_more")}</button>}
+      <Tabs value={view} onChange={(id) => open({ ver: id === "battles" ? "" : id })} tabs={VIEWS.map((id) => ({ id, label: t(`hv_${id}`) }))} />
+      {view === "stats" && <ReplayStatistics kind={kind} />}
+      {view === "search" && <BattleSearch kind={kind} query={query} onQuery={open} renderBattle={(b) => <BattleRow b={b} />} />}
+      {view === "notebook" && <Notebook />}
+      {view === "battles" && <>
+        {error ? <ErrorBox error={{ ...error, message: t("history_load_failed") }} onRetry={reload} />
+          : loading && !data ? <Spinner /> : list.length === 0 ? <Empty icon={ICONS.list} title={t("no_battles")}>{t("no_battles_help")}</Empty> : (
+            <div className="panel divide-list p-0">{list.map((b) => <BattleRow key={b.id} b={b} onDelete={del} />)}</div>
+          )}
+        {list.length >= limit && <button type="button" className="btn" onClick={() => setLimit((l) => l + 60)}>{t("load_more")}</button>}
       </>}
     </div>
   );

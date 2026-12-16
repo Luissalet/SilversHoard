@@ -19,6 +19,8 @@ import VideoExport from "../components/VideoExport.jsx";
 import BattlePresentation from "../battle/portrait.jsx";
 import BattleJournal from "../components/BattleJournal.jsx";
 import RivalScout from "../components/RivalScout.jsx";
+import { AttachSession, PreparedBattle, SessionPanel } from "../components/GameSession.jsx";
+import { BattleMarks } from "../components/ReplayMarks.jsx";
 import { CupStrip } from "./Copa.jsx";
 import { SaveExercise, ExerciseProgress, PracticeSuggestions } from "../components/Training.jsx";
 import { classicSeekIndex, replayPosition } from "../history-search.js";
@@ -102,7 +104,7 @@ export default function Combate({ param, query }) {
   // first load: a finished battle plays back from the start; a live one opens where it is (its first turn plays)
   useEffect(() => {
     if (!battle || loaded.current === battle.id + battle.status) return;
-    if (battle.status === "running") return;
+    if (battle.status === "running" || battle.status === "prepared") return;
     const lines = battle.lines || [];
     const fresh = battle.status === "live" && (battle.turn || 0) <= 1;
     const firstOpen = !loaded.current.startsWith(battle.id);
@@ -225,6 +227,7 @@ export default function Combate({ param, query }) {
 
   if (error && !battle) return <FamilyLoadError error={error} onRetry={reload} back="#/historial" />;
   if (!battle) return <div className="flex items-center gap-2"><Spinner /> {t("loading")}</div>;
+  if (battle.status === "prepared" || (battle.status === "cancelled" && battle.session && !battle.log_length)) return <PreparedBattle battle={battle} setData={setData} />;
   if (battle.mode === "realtime") {
     return (
       <BattleSoundContext.Provider value={battleSound}><React.Suspense fallback={<div className="flex items-center gap-2"><Spinner /> {t("rt_loading")}</div>}>
@@ -275,7 +278,11 @@ export default function Combate({ param, query }) {
       </div>
       <RunStrip run={battle.run} />
       <CupStrip cup={battle.cup} battle={battle} />
-      <RivalScout key={`scout:${battle.id}`} battle={battle} />
+      <SessionPanel battle={battle} setData={setData} />
+      <div className="flex flex-wrap items-start gap-2">
+        <RivalScout key={`scout:${battle.id}`} battle={battle} />
+        <AttachSession key={`attach:${battle.id}`} battle={battle} setData={setData} />
+      </div>
       {battle.practice && (
         <section className="panel space-y-2" aria-label={t("practice_title")}>
           <h2>{t("practice_title")}</h2>
@@ -311,6 +318,7 @@ export default function Combate({ param, query }) {
           {live && !request && player.caughtUp && <div className="b-controls"><div className="b-wait">{remote ? t("pvp_waiting_friend", { name: who(remote) }) : t("waiting_ai")}</div></div>}
         </Arena></BattlePresentation>
       )}
+      {battle.status === "ended" && battle.log_length > 0 && <BattleMarks key={`marks:${battle.id}`} battle={battle} turn={player.state.turn || 0} />}
       {battle.status === "ended" && player.state.ended && player.caughtUp && ["p2", "p1"].some((s) => seats[s]?.dialogue?.after) && (
         <div className="panel space-y-2">
           {["p2", "p1"].filter((s) => seats[s]?.dialogue?.after).map((s) => (

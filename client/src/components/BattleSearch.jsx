@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {api} from '../api.js';
 import {useApp} from '../context.js';
 import {ErrorBox, Field, Spinner, useLoad} from './ui.jsx';
@@ -7,11 +7,18 @@ import {nameOf} from '../battle/dex.js';
 
 const EMPTY = {species:'', move:'', trainer:'', format:'', result:'', mode:''};
 
-export default function BattleSearch({kind, renderBattle, onActive}) {
+const NONE = {...EMPTY, buscar:'', offset:''};
+
+/** `query` is the page's address and `onQuery` changes it: a search can be reloaded, shared and returned to from a replay. */
+export default function BattleSearch({kind, query, onQuery, renderBattle}) {
   const {t, lang} = useApp();
-  const [draft, setDraft] = useState(EMPTY);
-  const [submitted, setSubmitted] = useState(null);
-  const [offset, setOffset] = useState(0);
+  const saved = Object.fromEntries(Object.keys(EMPTY).map(key=>[key, query?.get(key) || '']));
+  const address = JSON.stringify(saved);
+  const [draft, setDraft] = useState(saved);
+  useEffect(() => { setDraft(JSON.parse(address)); }, [address]);
+  const submitted = query?.get('buscar') ? {...saved, move:canonicalMoveFilter(saved.move)} : null;
+  const offset = Math.max(0, Number(query?.get('offset')) || 0);
+  const setOffset = value => onQuery({offset:value ? String(value) : ''});
   const [searchRun, setSearchRun] = useState(0);
   const request = submitted ? {...submitted, kind, offset, limit:20} : null;
   const queryKey = JSON.stringify([request, searchRun]);
@@ -20,12 +27,10 @@ export default function BattleSearch({kind, renderBattle, onActive}) {
   const set = (key, value) => setDraft(old=>({...old,[key]:value,...(key==='trainer' && !value.trim() && ['won','lost'].includes(old.result) ? {result:''} : {})}));
   const search = e => {
     e.preventDefault();
-    setOffset(0);
-    setSubmitted({...draft, move:canonicalMoveFilter(draft.move)});
+    onQuery({...draft, buscar:'1', offset:''});
     setSearchRun(n=>n+1);
-    onActive(true);
   };
-  const clear = () => { setDraft(EMPTY); setSubmitted(null); setOffset(0); onActive(false); };
+  const clear = () => { setDraft(EMPTY); onQuery(NONE); };
   const moment = (battle, match, index) => <a className="btn btn-sm max-w-full whitespace-normal text-left" key={index} href={replaySearchHref(battle.id,battle.mode,match)}>
     {battle.mode==='realtime' ? t('hs_seconds',{n:match.seconds}) : t('hs_turn',{n:match.turn})}
     {match.species && ` · ${match.species}`}{match.move && ` · ${nameOf('move',match.move,lang)}`}

@@ -60,7 +60,8 @@ function SeatEditor({ label, seat, onChange, allowHuman = true }) {
   );
 }
 
-function SingleBattle() {
+/** `session` is the battle of a game session this one is played for: a prepared one starts there, a finished one gets another beside it. */
+function SingleBattle({ session }) {
   const { t, lang, go, changed, settings } = useApp();
   const [p1, setP1] = useStored("silver-seat-1", { trainer_id: "", human: true });
   const [p2, setP2] = useStored("silver-seat-2", { trainer_id: "", human: false });
@@ -75,11 +76,12 @@ function SingleBattle() {
   const [busy, run] = useBusy();
   const list = useTrainers();
   const t1 = list.find((x) => x.id === p1.trainer_id);
-  useEffect(() => { if (t1 && !format) setFormat(t1.format); }, [t1?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (session) { setFormat(session.format); setMode(session.mode || "classic"); } }, [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (t1 && !format && !session) setFormat(t1.format); }, [t1?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const start = () => run("start", async () => {
     const clean = (s) => ({ trainer_id: s.trainer_id, human: !!s.human, ...(s.team_indices ? { team_indices: s.team_indices } : {}), ...(s.ai_level ? { ai_level: s.ai_level } : {}), ...(s.ai_style ? { ai_style: s.ai_style } : {}) });
     const b = await api.call("battle_start", { p1: clean(p1), p2: clean(p2), format: format || "", rules, level_rules: withEqualLevel(levelRules, equal),
-      mode, ...(mode === "realtime" ? { time_limit: Number(timeLimit) || 0, rt_arena: arena } : {}) });
+      mode, ...(mode === "realtime" ? { time_limit: Number(timeLimit) || 0, rt_arena: arena } : {}), ...(session ? { battle_id: session.id } : {}) });
     changed();
     go(`#/combate/${b.id}`);
   });
@@ -320,7 +322,10 @@ function TrainingForm() {
 export default function Combatir({ query }) {
   const { t, ov, changed } = useApp();
   const [busy, run] = useBusy();
-  const [tab, setTab] = useStored("silver-battle-tab", "single");
+  const [storedTab, setTab] = useStored("silver-battle-tab", "single");
+  const reserved = query?.get("partida") || "";
+  const { data: session } = useLoad(() => (reserved ? api.call("battle_get", { id: reserved, since: 10 ** 9 }) : Promise.resolve(null)), [reserved]);
+  const tab = reserved ? "single" : storedTab;
   const jobs = ov?.jobs || [];
   return (
     <div className="space-y-5">
@@ -348,7 +353,8 @@ export default function Combatir({ query }) {
           </div>
         </Section>
       )}
-      <Tabs value={tab} onChange={setTab} tabs={[
+      {session && <div className="banner banner-info">{t("gs_battle_page", { title: session.session?.title || t("gs_title") })} <a className="btn-link" href={`#/combate/${session.id}`}>{t("open")}</a></div>}
+      <Tabs value={tab} onChange={(next) => { setTab(next); if (reserved) window.location.hash = "#/combatir"; }} tabs={[
         { id: "single", label: t("tab_single") },
         { id: "series", label: t("tab_series") },
         { id: "tournament", label: t("tab_tournament") },
@@ -356,7 +362,7 @@ export default function Combatir({ query }) {
         { id: "benchmark", label: t("tab_benchmark") },
         { id: "live", label: t("tab_live") },
       ]} />
-      {tab === "single" && <SingleBattle />}
+      {tab === "single" && (!reserved || session) && <SingleBattle key={reserved} session={reserved ? session : null} />}
       {tab === "series" && <SeriesForm />}
       {tab === "tournament" && <TournamentForm />}
       {tab === "tournament" && <CupList />}

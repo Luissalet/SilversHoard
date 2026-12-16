@@ -43,6 +43,7 @@ damage_calc measures one Pokémon's moves against another (rolls, crits, KOs) wi
 engine_parity_status reads the last differential test of the master AI's engine (poke-engine) against the simulator: turns compared, how many match, the divergences by kind, what is not covered and how to run it again.
 battle_video records a finished battle's replay as an MP4 clip with its sound (a job; lumiere=true sends it to the video editor).
 Move animations: the turn-based screen plays Pokémon Showdown's own animation of each move (934) or Silver's effects, as the viewer picks in Settings; fx_cache shows the cached effect pictures and prefetch=true downloads them all for battles without internet; pixelfx_map says which pixel-art effect (style "Pixel art (pixelfx)") a move, type, status, weather or terrain plays, pixelfx_effects lists all 244, pixelfx_pin / pixelfx_unpin fix one to a move by hand.
+Game sessions: another app of the family reserves a time to play and prepare_game_session leaves the battle ready with the reservation's format; game_sessions_list shows them, game_session_play starts one at once (or battle_start with battle_id and your own seats) and, when it ends, the minutes and the replay with its turns go back to the session by themselves (game_session_save retries or corrects the minutes). battle_attach_session joins any finished battle to a logged session (game_sessions_recent). battle_turns gives every turn its own address; replay_mark_save, replay_marks and replay_mark_remove keep a notebook of moments.
 battle_explain says why the AI chose each move (the options it weighed with expected damage and KOs, the threat it was under, the expert's play-outs) and, in a live battle, what the expert would do now on your side.
 Avatars: trainer_sprites_search (Showdown trainer sprites), official_art_search (the games' official artwork from the Pokémon Wiki), avatar_images (your own pictures), avatar_from_url (a picture on the internet, as it is), avatar_from_photo (a picture on this computer: as it is, or into pixel art here) or avatar_draw (Prospero's Hoard draws one from up to 4 photos and/or a description in the games' art style, with the references of avatar_style_get; a background job). avatar_poses_draw draws a trainer's own sprite again from behind (shown on the player's side of a battle) and in a victory pose (shown when it wins); avatar_pose_set picks another candidate."""
 
@@ -623,6 +624,7 @@ class BattleStartArgs(BaseModel):
     mode: Mode = ModeField
     time_limit: int = TimeLimitField
     rt_arena: Union[RtArena, dict[str, Any]] = Field("rocks", description="Real time: open, rocks, custom:<id>, or a saved arena snapshot {name, floor, rocks} for a rematch.")
+    battle_id: str = Field("", max_length=80, description="A battle prepared for a game session: it starts there, keeping its address. A finished one of a session adds another battle to it.")
 
 
 class RtFinishArgs(BaseModel):
@@ -1392,7 +1394,7 @@ TOOLS: list[Tool] = [
     Tool("battle_start", _d("Start a battle: two seats (trainer or team; person or AI). Two AIs = a watched battle. Empezar combate.",
                             synonyms="combatir, pelea, simular combate, npc contra npc, jugar"), BattleStartArgs, W,
          lambda s, a: s.battle_start(p1=_seat(a.p1), p2=_seat(a.p2), format_=a.format, rules=a.rules, level_rules=a.level_rules, seed=a.seed,
-                                     mode=a.mode, time_limit=a.time_limit, rt_arena=a.rt_arena, lang=a.lang), 180.0),
+                                     mode=a.mode, time_limit=a.time_limit, rt_arena=a.rt_arena, lang=a.lang, battle_id=a.battle_id), 180.0),
     Tool("battle_practice", _d("Play another move from a finished replay as a separate battle. Practicar otra jugada.",
                                "Requires a saved decision record (new played or individually watched turn-based battles). "
                                "The original and trainer records stay intact; the opponent uses revealed information.",
@@ -1889,6 +1891,10 @@ TOOLS: list[Tool] = [
 from .music_tools import TOOLS as MUSIC_TOOLS
 
 TOOLS.extend(MUSIC_TOOLS)
+
+from .session_tools import TOOLS as SESSION_TOOLS
+
+TOOLS.extend(SESSION_TOOLS)
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 

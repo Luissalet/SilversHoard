@@ -5,6 +5,7 @@ import { useApp } from "../context.js";
 import { Busy, Icon, ICONS, Section, useBusy } from "../components/ui.jsx";
 import { Avatar, JobProgress } from "../components/silver.jsx";
 import { BattleRow } from "./Historial.jsx";
+import { PreparedList } from "../components/GameSession.jsx";
 import SuppliedSprite from "../components/SuppliedSprite.jsx";
 
 export default function Inicio() {
@@ -35,6 +36,7 @@ export default function Inicio() {
         <a className="quick" href="#/compartir"><SuppliedSprite id="menu-chat" size={56} /><b>{t("quick_share")}</b><span className="help">{t("quick_share_help")}</span></a>
       </div>
       {empty && <div className="banner banner-info">{t("first_steps")}</div>}
+      {(ov?.prepared || []).length > 0 && <Section title={t("gs_prepared")} count={ov.prepared.length}><PreparedList sessions={ov.prepared} /></Section>}
       {(ov?.live_battles || []).length > 0 && <Section title={t("live_now")} count={ov.live_battles.length}><div className="panel divide-list p-0">{ov.live_battles.map((b) => <BattleRow key={b.id} b={b} />)}</div></Section>}
       {(ov?.jobs || []).length > 0 && (
         <Section title={t("running_jobs")} count={ov.jobs.length}>

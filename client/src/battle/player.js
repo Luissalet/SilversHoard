@@ -15,7 +15,7 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
   const [, rerender] = useReducer((x) => x + 1, 0);
   const r = useRef(null);
   if (!r.current) {
-    r.current = { lines: [], applied: 0, state: newState(), log: [], anim: null, animId: 0, playing: true, timer: null, speedMs, lang, me,
+    r.current = { lines: [], applied: 0, stopAt: null, state: newState(), log: [], anim: null, animId: 0, playing: true, timer: null, speedMs, lang, me,
       muted: false, sfx: newSfxState(), fx: null, portraitClock:new PortraitClock(), abilities:[], abilitySeen:new Set(), abilityEpoch:0, names, namesKey: JSON.stringify(names) };
     r.current.portraitClock.setRunning(r.current.playing);
   }
@@ -76,10 +76,17 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
     clearTimeout(p.timer);
     p.timer = null;
     if (!p.playing || p.applied >= p.lines.length) return;
+    if (p.stopAt !== null && p.applied >= p.stopAt) {   // the turn asked for has been played
+      p.stopAt = null;
+      p.playing = false;
+      p.portraitClock.setRunning(false);
+      rerender();
+      return;
+    }
     let pause = 0;
     let guard = 0;
     // apply silent lines at once, stop after the first one that shows something
-    while (p.applied < p.lines.length && pause === 0 && guard++ < 500) pause = step();
+    while (p.applied < (p.stopAt ?? p.lines.length) && pause === 0 && guard++ < 500) pause = step();
     rerender();
     if (p.applied < p.lines.length) p.timer = setTimeout(schedule, Math.max(0, pause * p.speedMs));
   }, [p, step]);
@@ -107,6 +114,7 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
     /** Replace everything; instant=true shows the end state at once (opening a finished battle or resuming a live one). */
     load(lines, { instant = false, playing = true } = {}) {
       clearTimeout(p.timer);
+      p.stopAt = null;
       p.lines = lines.slice();
       p.playing = playing;
       rebuild(instant ? p.lines.length : 0);
@@ -119,10 +127,20 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
       p.lines.push(...lines);
       if (!p.timer) schedule();
     },
+    /** Plays one turn (the one on screen when none is given) from its start and pauses at its end. */
+    playTurn(turn) {
+      const marks = turnMarks(p.lines);
+      const at = marks.findIndex((m) => m.turn === (turn ?? p.state.turn));
+      if (at < 0) return;
+      api.seek(marks[at].index + 1, { play: false });
+      p.stopAt = marks[at + 1] ? marks[at + 1].index : p.lines.length;
+      api.play();
+    },
     play() { p.playing = true; p.portraitClock.setRunning(true); schedule(); rerender(); },
     pause() { p.playing = false; p.portraitClock.setRunning(false); clearTimeout(p.timer); p.timer = null; rerender(); },
     toggle() { if (p.playing && p.timer) api.pause(); else api.play(); },
     stepOne() {
+      p.stopAt = null;
       p.playing = false;
       p.portraitClock.setRunning(false);
       clearTimeout(p.timer);
@@ -133,6 +151,7 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
       rerender();
     },
     skip() {
+      p.stopAt = null;
       clearTimeout(p.timer);
       p.timer = null;
       p.muted = true;
@@ -146,6 +165,7 @@ export function useBattlePlayer({ lang = "es", me = "p1", speedMs = 900, cryUrl 
       rerender();
     },
     seek(index, { play = false } = {}) {
+      p.stopAt = null;
       clearTimeout(p.timer);
       p.timer = null;
       p.playing = play;

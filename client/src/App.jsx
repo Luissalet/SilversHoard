@@ -3,47 +3,52 @@ import { api } from "./api.js";
 import { initialLang, makeT, saveLang } from "./i18n.js";
 import { AppContext } from "./context.js";
 import { createSerialPoll } from "./polling.js";
-import { ConfirmDialog, Icon, ICONS } from "./components/ui.jsx";
+import { ConfirmDialog, Icon, ICONS, Spinner } from "./components/ui.jsx";
 import { FamilyPage } from "./components/family.jsx";
 import { useCopilotRefresh } from "./components/hooks.js";
 import { makeSprites } from "./battle/dex.js";
+import { lazyChunk } from "./lazy.js";
 import Inicio from "./pages/Inicio.jsx";
-import Combatir from "./pages/Combatir.jsx";
-import Combate from "./pages/Combate.jsx";
-import Entrenadores from "./pages/Entrenadores.jsx";
-import Entrenador from "./pages/Entrenador.jsx";
-import Gimnasios from "./pages/Gimnasios.jsx";
-import Gimnasio from "./pages/Gimnasio.jsx";
-import Ligas from "./pages/Ligas.jsx";
-import Liga from "./pages/Liga.jsx";
-import Instalaciones from "./pages/Instalaciones.jsx";
-import Fabrica from "./pages/Fabrica.jsx";
-import Frontera from "./pages/Frontera.jsx";
-import Personajes from "./pages/Personajes.jsx";
-import Personaje from "./pages/Personaje.jsx";
-import Historial from "./pages/Historial.jsx";
-import Trabajo from "./pages/Trabajo.jsx";
-import Copa from "./pages/Copa.jsx";
-import Arenas, { ArenaEditor } from "./pages/Arenas.jsx";
-import Recorrido from "./pages/Recorrido.jsx";
-import Reto from "./pages/Reto.jsx";
-import Medallas from "./pages/Medallas.jsx";
-import Progreso from "./pages/Progreso.jsx";
-import Creditos from "./pages/Creditos.jsx";
-import Amigos from "./pages/Amigos.jsx";
-import Campal from "./pages/Campal.jsx";
-import Video from "./pages/Video.jsx";
-import Compartir from "./pages/Compartir.jsx";
-import Ajustes from "./pages/Ajustes.jsx";
-import EfectosPixel from "./pages/EfectosPixel.jsx";
-import Pokeathlon from "./pages/Pokeathlon.jsx";
-import Concursos from "./pages/Concursos.jsx";
-import Bases from "./pages/Bases.jsx";
 import SuppliedSprite from "./components/SuppliedSprite.jsx";
-import Musica from "./pages/Musica.jsx";
 import MusicPlayer from "./music/MusicPlayer.jsx";
 
 export { useApp } from "./context.js";
+
+// Each page comes when it is opened: the first load carries the shell and the home page only.
+const Combatir = lazyChunk(() => import("./pages/Combatir.jsx"));
+const Combate = lazyChunk(() => import("./pages/Combate.jsx"));
+const Entrenadores = lazyChunk(() => import("./pages/Entrenadores.jsx"));
+const Entrenador = lazyChunk(() => import("./pages/Entrenador.jsx"));
+const Gimnasios = lazyChunk(() => import("./pages/Gimnasios.jsx"));
+const Gimnasio = lazyChunk(() => import("./pages/Gimnasio.jsx"));
+const Ligas = lazyChunk(() => import("./pages/Ligas.jsx"));
+const Liga = lazyChunk(() => import("./pages/Liga.jsx"));
+const Instalaciones = lazyChunk(() => import("./pages/Instalaciones.jsx"));
+const Fabrica = lazyChunk(() => import("./pages/Fabrica.jsx"));
+const Frontera = lazyChunk(() => import("./pages/Frontera.jsx"));
+const Personajes = lazyChunk(() => import("./pages/Personajes.jsx"));
+const Personaje = lazyChunk(() => import("./pages/Personaje.jsx"));
+const Historial = lazyChunk(() => import("./pages/Historial.jsx"));
+const Trabajo = lazyChunk(() => import("./pages/Trabajo.jsx"));
+const Copa = lazyChunk(() => import("./pages/Copa.jsx"));
+const Recorrido = lazyChunk(() => import("./pages/Recorrido.jsx"));
+const Reto = lazyChunk(() => import("./pages/Reto.jsx"));
+const Medallas = lazyChunk(() => import("./pages/Medallas.jsx"));
+const Progreso = lazyChunk(() => import("./pages/Progreso.jsx"));
+const Creditos = lazyChunk(() => import("./pages/Creditos.jsx"));
+const Amigos = lazyChunk(() => import("./pages/Amigos.jsx"));
+const Campal = lazyChunk(() => import("./pages/Campal.jsx"));
+const Video = lazyChunk(() => import("./pages/Video.jsx"));
+const Compartir = lazyChunk(() => import("./pages/Compartir.jsx"));
+const Ajustes = lazyChunk(() => import("./pages/Ajustes.jsx"));
+const EfectosPixel = lazyChunk(() => import("./pages/EfectosPixel.jsx"));
+const Pokeathlon = lazyChunk(() => import("./pages/Pokeathlon.jsx"));
+const Concursos = lazyChunk(() => import("./pages/Concursos.jsx"));
+const Bases = lazyChunk(() => import("./pages/Bases.jsx"));
+const Musica = lazyChunk(() => import("./pages/Musica.jsx"));
+const Momento = lazyChunk(() => import("./pages/Momento.jsx"));
+const Arenas = lazyChunk(() => import("./pages/Arenas.jsx"));
+const ArenaEditor = lazyChunk(() => import("./pages/Arenas.jsx").then((m) => ({ default: m.ArenaEditor })));
 
 const I = {
   home: ICONS.home,
@@ -90,6 +95,7 @@ const PAGES = [
   { path: "personajes", key: "nav_canon", icon: I.book, component: Personajes },
   { path: "personaje", key: "nav_canon", component: Personaje, hidden: true, parent: "personajes" },
   { path: "historial", key: "nav_history", icon: I.history, component: Historial },
+  { path: "momento", key: "nav_history", component: Momento, hidden: true, parent: "historial" },
   { path: "musica", label: ["Música", "Music"], icon: "M9 18V5l12-2v13M9 8l12-2M9 18a3 3 0 11-3-3c1.7 0 3 1.3 3 3zM21 16a3 3 0 11-3-3c1.7 0 3 1.3 3 3z", component: Musica },
   { path: "medallas", key: "nav_badges", icon: I.badge, component: Medallas },
   { path: "amigos", key: "nav_friends", icon: I.podium, component: Amigos },
@@ -227,7 +233,7 @@ export default function App() {
   if (page.bare) {
     return (
       <AppContext.Provider value={value}>
-        <Component key={`${page.path}/${route.param || ""}`} param={route.param} query={route.query} />
+        <React.Suspense fallback={null}><Component key={`${page.path}/${route.param || ""}`} param={route.param} query={route.query} /></React.Suspense>
       </AppContext.Provider>
     );
   }
@@ -281,7 +287,9 @@ export default function App() {
           )}
           <FamilyPage key={page.path + "/" + (route.param || "")}
             arrival={Boolean(route.param && route.query.get("from") === "family")}>
-            <Component param={route.param} query={route.query} />
+            <React.Suspense fallback={<div className="flex items-center gap-2" role="status"><Spinner /> {t("loading")}</div>}>
+              <Component param={route.param} query={route.query} />
+            </React.Suspense>
           </FamilyPage>
         </main>
       </div>

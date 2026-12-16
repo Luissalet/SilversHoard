@@ -59,7 +59,11 @@
       "data_env": "SILVER_DATA_DIR",
       "port_env": "SILVER_PORT"
     },
+    "handoffs": [{"v": 1, "tool": "prepare_game_session", "accepts": ["gamerhoard/plan"], "result_kind": "silver/battle"}],
     "open": [
+      {"uri": "hoard://silver/battle/{id}", "locator": "turn:{turn}", "path": "/#/combate/{id}?turn={turn}&from=family"},
+      {"uri": "hoard://silver/battle/{id}", "locator": "tick:{tick}", "path": "/#/combate/{id}?tick={tick}&from=family"},
+      {"uri": "hoard://silver/moment/{id}", "path": "/#/momento/{id}?from=family"},
       {"uri": "hoard://silver/battle/{id}", "path": "/#/combate/{id}?from=family"},
       {"uri": "hoard://silver/trainer/{id}", "path": "/#/entrenador/{id}?from=family"},
       {"uri": "hoard://silver/gym/{id}", "path": "/#/gimnasio/{id}?from=family"},
