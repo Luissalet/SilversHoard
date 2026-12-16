@@ -36,6 +36,7 @@ const Reto = lazyChunk(() => import("./pages/Reto.jsx"));
 const Medallas = lazyChunk(() => import("./pages/Medallas.jsx"));
 const Progreso = lazyChunk(() => import("./pages/Progreso.jsx"));
 const Creditos = lazyChunk(() => import("./pages/Creditos.jsx"));
+const Retratos = lazyChunk(() => import("./pages/Retratos.jsx"));
 const Amigos = lazyChunk(() => import("./pages/Amigos.jsx"));
 const Campal = lazyChunk(() => import("./pages/Campal.jsx"));
 const Video = lazyChunk(() => import("./pages/Video.jsx"));
@@ -101,6 +102,7 @@ const PAGES = [
   { path: "amigos", key: "nav_friends", icon: I.podium, component: Amigos },
   { path: "progreso", key: "nav_progress", icon: I.chart, component: Progreso },
   { path: "creditos", key: "nav_settings", component: Creditos, hidden: true, parent: "ajustes" },
+  { path: "retratos", key: "nav_settings", label: ["Retratos", "Portraits"], component: Retratos, hidden: true, parent: "ajustes" },
   { path: "efectos", key: "nav_settings", component: EfectosPixel, hidden: true, parent: "ajustes" },
   { path: "compartir", key: "nav_share", icon: I.share, component: Compartir },
   { path: "ajustes", key: "nav_settings", icon: I.settings, component: Ajustes },

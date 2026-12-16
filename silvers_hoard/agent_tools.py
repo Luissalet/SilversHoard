@@ -1895,6 +1895,10 @@ TOOLS.extend(MUSIC_TOOLS)
 from .session_tools import TOOLS as SESSION_TOOLS
 
 TOOLS.extend(SESSION_TOOLS)
+
+from .portrait_tools import TOOLS as PORTRAIT_TOOLS
+
+TOOLS.extend(PORTRAIT_TOOLS)
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 

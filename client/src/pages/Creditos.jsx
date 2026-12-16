@@ -22,6 +22,7 @@ const S = {
   faces: ["Retratos con emoción (SpriteCollab)", "Portraits with emotions (SpriteCollab)"],
   faces_help: ["CC BY-NC 4.0. Las caras que acompañan a las frases, los K.O., las megaevoluciones y el resultado: {n} Pokémon y formas con autor.",
     "CC BY-NC 4.0. The faces next to trainers' lines, K.O.s, Mega Evolutions and results: {n} Pokémon and forms with an author."],
+  faces_all: ["Ver los retratos de cada Pokémon", "See every Pokémon's portraits"],
   sprites_n: ["{n} sprites", "{n} sprites"],
   more: ["Ver todos ({n})", "Show all ({n})"],
   less: ["Ver menos", "Show fewer"],
@@ -120,7 +121,7 @@ export default function Creditos() {
       </Section>
       <Section title={s("faces")} count={pf.artists.length}>
         <div className="panel space-y-2">
-          <p className="help">{s("faces_help", { n: pf.folders })}</p>
+          <p className="help">{s("faces_help", { n: pf.folders })} <a className="btn-link" href="#/retratos">{s("faces_all")}</a></p>
           {pf.artists.length ? <Artists list={pf.artists} lang={lang} s={s} /> : <p className="help">{s("offline")}</p>}
         </div>
       </Section>
