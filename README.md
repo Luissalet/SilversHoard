@@ -1,5 +1,7 @@
 # Silver's Hoard
 
+The read-only `silver_link_health` tool checks the authenticated HTTP agent connection without arguments or loading battles or starting the engine.
+
 A Pokémon battle simulator built on Pokémon Showdown's engine, with trainers, AI opponents, gyms, leagues, real-time battles and playable pages you can send to friends. Part of the Hoard family. [Español](README.es.md)
 
 ![Battle](docs/screens/battle.png)

@@ -1231,7 +1231,12 @@ W = ann()
 WD = ann(draft_safe=True)
 D = ann(destructive=True)
 
+LINK_HEALTH = "silver_link_health"
+
 TOOLS: list[Tool] = [
+    Tool(LINK_HEALTH, _d("Check the HTTP tool connection. Comprobar la conexión HTTP de herramientas.",
+                         synonyms="sonda HTTP, salud del enlace"),
+         Empty, ann(read_only=True), lambda svc, args: {"ok": True, "app": "silver", "status": "ready"}),
     Tool("pmd_library_status", _d("Read installed PMD sprites and expression portraits: coverage, version and size. Retratos."),
          Empty, R, lambda s, a: {**s.pmd.library.status(), "portraits": s.pmd.portrait_library.status()}),
     Tool("leisure_catalog", _d("Browse RT move effects, sprites, accessories and decor by section/query/page. Efectos y sprites."), LeisureCatalogArgs, R, lambda s, a: s.leisure.catalog(**a.model_dump())),

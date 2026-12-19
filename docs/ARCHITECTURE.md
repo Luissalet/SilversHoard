@@ -448,6 +448,8 @@ Full provenance/plans: art/portraits/reviewed107-provenance.json. Local authorit
 
 # Silver's Hoard — architecture
 
+The authenticated `silver_link_health` tool checks the HTTP agent connection before the shared audit and returns without loading a battle, report or engine.
+
 **Main106 delivered.** Eight commits approved1372r45 plus the verified N glyph-description erratum are fast-forward integrated. The68 product/data/document paths match source;120 new bindings and eight published Normal keepers pass128 fresh Main readers. Main app/play builds reproduce the exact Source104 UI entries previously tested. New Main MCP/native/portable and visible checks pass in isolated data; the normal Hub Silver app was left stopped. No simulation, builder or reader change.
 
 

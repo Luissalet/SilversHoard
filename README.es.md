@@ -1,5 +1,7 @@
 # Silver's Hoard
 
+La sonda de solo lectura `silver_link_health` comprueba la conexión HTTP autenticada del agente sin argumentos ni abrir combates ni arrancar el motor.
+
 Un simulador de combates Pokémon sobre el motor de Pokémon Showdown, con entrenadores, rivales con IA, gimnasios, ligas, combates en tiempo real y páginas jugables que se pueden enviar a amigos. Forma parte de la familia Hoard. [English](README.md)
 
 ![Combate](docs/screens/battle.png)
