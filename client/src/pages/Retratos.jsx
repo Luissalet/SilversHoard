@@ -54,7 +54,7 @@ function Form({ form, emotions, shiny, lang, s }) {
         })}
       </div>
       {side.alike.length > 0 && (
-        <p className="help">{s("alike")}: {side.alike.slice(0, 6).map((p) => s("pair", { a: label(p.a), b: label(p.b) })).join(" · ")}{side.alike.length > 6 ? " …" : ""}</p>
+        <p className="help">{s("alike")}: {side.alike.slice(0, 6).map((p) => s("pair", { a: label(p.a), b: label(p.b) })).join(", ")}{side.alike.length > 6 ? " …" : ""}</p>
       )}
     </article>
   );
@@ -76,7 +76,6 @@ export default function Retratos() {
     <div className="space-y-5">
       <div>
         <h1>{s("title")}</h1>
-        <p className="help">{s("intro")}</p>
       </div>
       <div className="panel space-y-2">
         <div className="flex flex-wrap items-center gap-2">

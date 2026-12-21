@@ -68,7 +68,7 @@ export default function Setup({ course, eventId: eventIdProp, stats, npc, onStar
       <div className="page-head">
         <div className="min-w-0">
           <h1>{s("setup_title", { name: course ? courseName : courseName.toLowerCase() })}</h1>
-          {course && <p className="help">{course.events ? course.events.map((id) => EVENTS[id].names[lang === "en" ? "en" : "es"]).join(" · ") : s("course_supreme_help")}</p>}
+          {course && <p className="help">{course.events ? course.events.map((id) => EVENTS[id].names[lang === "en" ? "en" : "es"]).join(", ") : s("course_supreme_help")}</p>}
         </div>
         <button type="button" className="btn" onClick={onBack}>{s("back")}</button>
       </div>
@@ -83,7 +83,7 @@ export default function Setup({ course, eventId: eventIdProp, stats, npc, onStar
           </select>
           {mod && (
             <p className="help">
-              {mod.stats.map((k) => s(`stat_${k}`)).join(" · ")} · {s("seconds_n", { n: mod.seconds })} — {mod.help[lang === "en" ? "en" : "es"]}
+              {mod.stats.map((k) => s(`stat_${k}`)).join(", ")}, {s("seconds_n", { n: mod.seconds })} — {mod.help[lang === "en" ? "en" : "es"]}
             </p>
           )}
         </div>

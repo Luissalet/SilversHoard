@@ -33,7 +33,7 @@ export default function BattleSearch({kind, query, onQuery, renderBattle}) {
   const clear = () => { setDraft(EMPTY); onQuery(NONE); };
   const moment = (battle, match, index) => <a className="btn btn-sm max-w-full whitespace-normal text-left" key={index} href={replaySearchHref(battle.id,battle.mode,match)}>
     {battle.mode==='realtime' ? t('hs_seconds',{n:match.seconds}) : t('hs_turn',{n:match.turn})}
-    {match.species && ` · ${match.species}`}{match.move && ` · ${nameOf('move',match.move,lang)}`}
+    {match.species && `, ${match.species}`}{match.move && `, ${nameOf('move',match.move,lang)}`}
   </a>;
   return <section className="space-y-3" aria-label={t('hs_title')}>
     <form className="panel space-y-3" onSubmit={search}>

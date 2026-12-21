@@ -33,7 +33,7 @@
 .mass-moves span.is-ready { opacity: 1; background: rgba(255, 255, 255, 0.18); }
 .mass-rank { width: 100%; font-size: 13px; border-collapse: collapse; }
 .mass-rank th, .mass-rank td { padding: 3px 6px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-.mass-team-edit { border-left: 4px solid; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.mass-team-edit { border-top: 2px solid; padding: 10px 0; }
 .mass-preset b { display: block; min-height: 2.6em; }
 /* playing one of the Pokémon, the picker, runs */
 .mass-stage.is-playing .mass-canvas { cursor: crosshair; }

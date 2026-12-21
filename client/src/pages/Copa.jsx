@@ -7,6 +7,7 @@ import { useApp } from "../context.js";
 import { Busy, ErrorBox, Icon, ICONS, Spinner, useBusy, useLoad } from "../components/ui.jsx";
 import { usePoll } from "../components/hooks.js";
 import { Avatar } from "../components/silver.jsx";
+import { thing } from "../gestures.js";
 import { loc } from "../loc.js";
 
 const TROPHY = "M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3";
@@ -152,6 +153,20 @@ export function CupStrip({ cup, battle }) {
   );
 }
 
+/** The whole cup told in prose, to read here or to take to another app. */
+function CupStory({ cup }) {
+  const { t, lang, notify } = useApp();
+  const { data } = useLoad(() => api.call("cup_tell", { id: cup.id, lang }), [cup.id, lang]);
+  const lines = (data?.markdown || "").split("\n").filter((x) => x.trim() && !x.startsWith("# "));
+  return (
+    <aside className="silver-story" aria-label={t("told_title")}>
+      <div className="silver-sub"><h2>{t("told_title")}</h2><button type="button" className="btn btn-sm" disabled={!data} onClick={async () => { await navigator.clipboard.writeText(data.markdown); notify(t("told_copied")); }}>{t("told_copy")}</button></div>
+      <div className="silver-told" data-look="content">{lines.map((x, i) => (x.startsWith("## ") ? <h3 key={i}>{x.slice(3)}</h3>
+        : <p key={i}>{x.replace(/^\*([^*].*)\*$/, "$1").split("**").map((part, j) => (j % 2 ? <b key={j}>{part}</b> : part))}</p>))}</div>
+    </aside>
+  );
+}
+
 export default function Copa({ param }) {
   const { t, lang, go, confirm, changed } = useApp();
   const { data: cup, error, reload, setData } = useLoad(() => api.call("cup_get", { id: param }), [param]);
@@ -182,7 +197,7 @@ export default function Copa({ param }) {
   const champ = cup.champion ? names[cup.champion] : null;
   return (
     <div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("cup", cup.id, loc(cup, lang, "title"), "game")}>
         <div className="min-w-0">
           <h1 className="trunc">{loc(cup, lang, "title")}</h1>
           <div className="help flex flex-wrap items-center gap-2">
@@ -214,7 +229,7 @@ export default function Copa({ param }) {
         <div className="cup-actions panel">
           {mm ? (
             <div className="cup-mine">
-              <b>{t("cup_your_match")} · {roundName(t, mm.round, cup.rounds.length)}</b>
+              <b>{t("cup_your_match")}, {roundName(t, mm.round, cup.rounds.length)}</b>
               <span className="flex items-center gap-2">
                 <Avatar url={me?.avatar_url} name={me?.name} size={32} />
                 {t("cup_your_match_vs", { me: me?.name || "", rival: names[mm.opponent]?.name || "" })}
@@ -233,10 +248,13 @@ export default function Copa({ param }) {
         </div>
       )}
 
-      <div className="panel p-0">
+      <div className={cup.status === "done" ? "silver-cup" : ""}>
+      <div className="min-w-0">
         <Bracket cup={cup} fresh={fresh} busy={!!busy.w || !!busy.s}
           onWatch={(m) => act("w", "cup_watch", { round: m.round, match: m.index }, (r) => go(`#/combate/${r.battle_id}`))}
           onSim={(m) => act("s", "cup_simulate", { round: m.round, match: m.index })} />
+      </div>
+      {cup.status === "done" && <CupStory cup={cup} />}
       </div>
     </div>
   );

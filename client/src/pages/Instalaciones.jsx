@@ -38,7 +38,7 @@ const S = {
   you_help: ["Juegas tú cada combate; al ganar, «Siguiente combate» trae al siguiente rival.", "You play every battle; after a win, «Next battle» brings the next rival."],
   stop_at: ["Parar tras (victorias, 0 = sin tope)", "Stop after (wins, 0 = no limit)"],
   abandon: ["Abandonar", "Give up"],
-  gen_game: ["Gen. {g} · {game}", "Gen {g} · {game}"],
+  gen_game: ["Gen. {g}, {game}", "Gen {g}, {game}"],
   rental: ["Pokémon de alquiler", "Rental Pokémon"],
   rental_help: ["Sin equipo propio: eliges 3 de 6 Pokémon de alquiler cada ronda y tras cada victoria puedes cambiar uno por uno del rival.",
     "No team of your own: pick 3 of 6 rental Pokémon each round and after each win you may swap one for one of the rival's."],
@@ -93,7 +93,7 @@ function FrontierPicks({ trainerId, n, picks, onPicks, s }) {
         {team.map((m, i) => (
           <button key={i} type="button" className={`pick ${picks.includes(i) ? "is-on" : ""}`} aria-pressed={picks.includes(i)} onClick={() => toggle(i)}>
             <MonIcon species={m.species} size={36} />
-            <span className="trunc">{m.species}{m.level ? ` · ${m.level}` : ""}</span>
+            <span className="trunc">{m.species}{m.level ? `, ${m.level}` : ""}</span>
             {picks.includes(i) && <span className="chip chip-accent ml-auto">{picks.indexOf(i) + 1}</span>}
           </button>
         ))}
@@ -192,9 +192,8 @@ export default function Instalaciones({ query }) {
   const giveUp = (f) => run(`x${f.id}`, async () => { await api.call("challenge_abandon", { id: f.active_run_id }); changed(); reload(); });
   return (
     <div className="space-y-4">
-      <div className="page-head"><div className="min-w-0"><h1>{s("title")}</h1><p className="help">{s("intro")}</p></div></div>
-      <TypeChallenge />
-      <DailyChallenge initialDay={query?.get("daily") || ""} />
+      <div className="page-head"><div className="min-w-0"><h1>{s("title")}</h1></div></div>
+      {query?.get("daily") && <DailyChallenge initialDay={query.get("daily")} />}
       <div className="max-w-md"><TrainerSelect value={trainerId} onChange={setTrainerId} label={s("trainer")} /></div>
       {data?.facilities?.length > 0 && <PlaceFilters list={data.facilities} {...{ region, setRegion, game, setGame }} />}
       {!trainerId && <p className="help">{s("all")}</p>}
@@ -202,28 +201,25 @@ export default function Instalaciones({ query }) {
       {!data && !error && <div className="flex items-center gap-2"><Spinner /></div>}
       {data && !data.facilities.length && <Empty title={s("title")} />}
       {data?.facilities?.length > 0 && !data.facilities.some((f) => matchesPlace(f, region, game)) && <p className="help">{s("no_matches")}</p>}
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="silver-lines">
         {(data?.facilities || []).filter((f) => matchesPlace(f, region, game)).map((f) => (
-          <div key={f.id} className="panel facility-card space-y-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h3 className="trunc">{lang === "en" ? f.name : f.name_es}</h3>
-                <div className="help">{s("gen_game", { g: f.gen, game: f.game })} · {s(f.frontier_mode === "multi" ? "multi" : f.gametype)} · {s("per_side", { n: f.size })}{f.rental ? ` · ${s("rental")}` : ""}</div>
-              </div>
-              <span className="chip chip-accent num" title={s("record")}>{f.record}</span>
-            </div>
+          <div key={f.id} className="silver-line is-tall">
+            <div className="min-w-0 h-crece">
+                <h3>{lang === "en" ? f.name : f.name_es}</h3>
+                <div className="help">{s("gen_game", { g: f.gen, game: f.game })}, {s(f.frontier_mode === "multi" ? "multi" : f.gametype)}, {s("per_side", { n: f.size })}{f.rental ? `, ${s("rental")}` : ""}</div>
             {f.rental && !f.bosses.length && <p className="help">{s("rental_help")}</p>}
             {f.frontier && <p className="help">{f.frontier_mode && f.frontier_mode !== "single" ? modeRules(f.frontier_mode, f.frontier, s) : s(`rules_${f.frontier}`)}</p>}
-            <div className="flex flex-wrap gap-2">
+            </div>
+            <div className="silver-line-bosses">
               {f.bosses.map((b) => (
-                <span key={`${b.key}${b.at}`} className="facility-boss" title={`${b.name} · ${lang === "en" ? b.label : b.label_es}`}>
+                <span key={`${b.key}${b.at}`} className="facility-boss" title={`${b.name}, ${lang === "en" ? b.label : b.label_es}`}>
                   <Avatar url={b.avatar_url} name={b.name} size={40} />
                   <span className="help">{s("boss_at", { n: b.at })}</span>
                 </span>
               ))}
             </div>
-            <div className="help">{f.record_holder && !trainerId ? s("record_of", { n: f.record, who: f.record_holder }) : `${s("record")}: ${f.record}`}
-              {f.active_run_id ? ` · ${s("open_streak", { n: f.active_streak })}` : ""}{f.frontier && f.bp ? ` · ${s("bp", { n: f.bp })}` : ""}</div>
+            <div className="silver-line-a help">{f.record_holder && !trainerId ? s("record_of", { n: f.record, who: f.record_holder }) : `${s("record")}: ${f.record}`}
+              {f.active_run_id ? `, ${s("open_streak", { n: f.active_streak })}` : ""}{f.frontier && f.bp ? `, ${s("bp", { n: f.bp })}` : ""}</div>
             {trainerId && (
               <div className="flex flex-wrap gap-2">
                 {f.active_run_id ? (
@@ -232,12 +228,16 @@ export default function Instalaciones({ query }) {
                     <Busy busy={busy[`x${f.id}`]} className="btn" onClick={() => giveUp(f)}>{s("abandon")}</Busy>
                   </>
                 ) : (
-                  <button type="button" className="btn btn-primary" onClick={() => setDialog(f)}>{s("start")}</button>
+                  <button type="button" className="btn" onClick={() => setDialog(f)}>{s("start")}</button>
                 )}
               </div>
             )}
           </div>
         ))}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2 items-start">
+        {!query?.get("daily") && <DailyChallenge initialDay="" />}
+        <TypeChallenge />
       </div>
       {dialog && <StartDialog facility={dialog} trainerId={trainerId} onClose={() => { setDialog(null); reload(); }} />}
     </div>

@@ -9,8 +9,9 @@ import { useCopilotRefresh } from "./components/hooks.js";
 import { makeSprites } from "./battle/dex.js";
 import { lazyChunk } from "./lazy.js";
 import Inicio from "./pages/Inicio.jsx";
-import SuppliedSprite from "./components/SuppliedSprite.jsx";
 import MusicPlayer from "./music/MusicPlayer.jsx";
+import { useGestures } from "./gestures.js";
+import { currentTheme, setTheme } from "./theme.js";
 
 export { useApp } from "./context.js";
 
@@ -47,6 +48,7 @@ const Pokeathlon = lazyChunk(() => import("./pages/Pokeathlon.jsx"));
 const Concursos = lazyChunk(() => import("./pages/Concursos.jsx"));
 const Bases = lazyChunk(() => import("./pages/Bases.jsx"));
 const Musica = lazyChunk(() => import("./pages/Musica.jsx"));
+const Reparto = lazyChunk(() => import("./pages/Reparto.jsx"));
 const Momento = lazyChunk(() => import("./pages/Momento.jsx"));
 const Arenas = lazyChunk(() => import("./pages/Arenas.jsx"));
 const ArenaEditor = lazyChunk(() => import("./pages/Arenas.jsx").then((m) => ({ default: m.ArenaEditor })));
@@ -68,6 +70,11 @@ const I = {
   share: "M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
   settings: ICONS.settings,
   stopwatch: "M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2M9.5 2h5M12 2v3M18.5 6.5l1.2-1.2",
+  ribbon: "M12 14a6 6 0 100-12 6 6 0 000 12zM8.5 13L7 22l5-3 5 3-1.5-9",
+  tent: "M3 20L12 4l9 16zM12 4v16M9 20l3-6 3 6",
+  cast: "M4 4h9v7a4.5 4.5 0 01-9 0zM11 13.5a4.5 4.5 0 009-2.5V7h-4M7 7.5h.01M10 7.5h.01M7 10.5c1 .8 2 .8 3 0",
+  music: "M9 18V5l12-2v13M9 18a3 3 0 11-3-3c1.7 0 3 1.3 3 3zM21 16a3 3 0 11-3-3c1.7 0 3 1.3 3 3z",
+  menu: "M4 6h16M4 12h16M4 18h16",
 };
 
 const PAGES = [
@@ -91,13 +98,14 @@ const PAGES = [
   { path: "fabrica", key: "nav_facilities", component: Fabrica, hidden: true, parent: "instalaciones" },
   { path: "frontera", key: "nav_facilities", component: Frontera, hidden: true, parent: "instalaciones" },
   { path: "pokeathlon", key: "nav_facilities", label: ["Pokéathlon", "Pokéathlon"], icon: I.stopwatch, component: Pokeathlon },
-  { path: "concursos", key: "nav_contests", icon: I.trophy, component: Concursos },
-  { path: "bases", key: "nav_bases", icon: I.home, component: Bases },
+  { path: "concursos", key: "nav_contests", icon: I.ribbon, component: Concursos },
+  { path: "bases", key: "nav_bases", icon: I.tent, component: Bases },
+  { path: "reparto", key: "nav_cast", icon: I.cast, component: Reparto },
   { path: "personajes", key: "nav_canon", icon: I.book, component: Personajes },
   { path: "personaje", key: "nav_canon", component: Personaje, hidden: true, parent: "personajes" },
   { path: "historial", key: "nav_history", icon: I.history, component: Historial },
   { path: "momento", key: "nav_history", component: Momento, hidden: true, parent: "historial" },
-  { path: "musica", label: ["Música", "Music"], icon: "M9 18V5l12-2v13M9 8l12-2M9 18a3 3 0 11-3-3c1.7 0 3 1.3 3 3zM21 16a3 3 0 11-3-3c1.7 0 3 1.3 3 3z", component: Musica },
+  { path: "musica", label: ["Música", "Music"], icon: I.music, component: Musica },
   { path: "medallas", key: "nav_badges", icon: I.badge, component: Medallas },
   { path: "amigos", key: "nav_friends", icon: I.podium, component: Amigos },
   { path: "progreso", key: "nav_progress", icon: I.chart, component: Progreso },
@@ -110,11 +118,17 @@ const PAGES = [
   { path: "video", key: "nav_battle", component: Video, hidden: true, parent: "combatir", bare: true },
 ];
 
-const MENU_ART = { "": "menu-underground-radar", combatir: "menu-pokemon", campal: "menu-underground-sphere",
-  entrenadores: "menu-trainer", gimnasios: "menu-flag", arenas: "menu-underground-radar", ligas: "menu-underground-treasure",
-  instalaciones: "menu-underground-bag", pokeathlon: "menu-watch", concursos: "bw-gift-bow", bases: "doll-pikachu",
-  personajes: "menu-pokedex", historial: "menu-save", medallas: "bw-royal-crown", amigos: "menu-chat",
-  progreso: "menu-watch", compartir: "menu-chat", ajustes: "menu-options" };
+const NAV = [
+  ["", ["", "historial"]],
+  ["nav_g_play", ["combatir", "campal", "instalaciones", "pokeathlon", "concursos"]],
+  ["nav_g_people", ["entrenadores", "personajes", "reparto"]],
+  ["nav_g_places", ["gimnasios", "ligas", "arenas", "bases"]],
+  ["nav_g_marks", ["medallas", "progreso", "amigos"]],
+  ["nav_g_app", ["musica", "compartir", "ajustes"]],
+];
+const pageLabel = (p, t, lang) => (p.label ? p.label[lang === "en" ? 1 : 0] : t(p.key));
+
+const NAV_COUNT = { entrenadores: "trainers", gimnasios: "gyms", ligas: "leagues", historial: "battles", medallas: "badges" };
 
 function readHash() {
   const raw = window.location.hash.replace(/^#\/?/, "");
@@ -131,7 +145,7 @@ function useHashRoute() {
     const onChange = () => {
       const next = readHash();
       setRoute((cur) => {
-        if (cur.page !== next.page || cur.param !== next.param) window.scrollTo(0, 0);
+        if (cur.page !== next.page || cur.param !== next.param) document.querySelector(".silver-roll")?.scrollTo(0, 0);
         return next;
       });
     };
@@ -231,6 +245,12 @@ export default function App() {
   const Component = page.component;
   const current = page.hidden ? page.parent : page.path;
   const badges = { live: (ov?.live_battles || []).length + (ov?.jobs || []).length };
+  const [menu, setMenu] = useState(false);
+  const [theme, setThemeState] = useState(currentTheme);
+  const flipTheme = useCallback(() => { const next = currentTheme() === "light" ? "dark" : "light"; setTheme(next); setThemeState(next); }, []);
+  useEffect(() => setMenu(false), [route]);
+  const pages = useMemo(() => PAGES.filter((p) => !p.hidden).map((p) => ({ path: p.path, icon: p.icon, title: p.label || [makeT("es")(p.key), makeT("en")(p.key)] })), []);
+  useGestures({ pages, flipTheme, value });
 
   if (page.bare) {
     return (
@@ -247,41 +267,44 @@ export default function App() {
           event.preventDefault();
           document.getElementById("main").focus();
         }}>{t("skip")}</a>
-      <div className="silver-shell min-h-dvh md:grid md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="sticky top-0 z-30 border-b md:flex md:h-dvh md:flex-col md:self-start md:border-b-0 md:border-r">
-          <div className="brand">
-            <img src="/icon-192.png" alt="" width="32" height="32" />
-            <div className="min-w-0">Silver's Hoard<small>{t("subtitle")}</small></div>
-            <div className="ml-auto flex items-center gap-2 md:hidden">
-              <button type="button" className="btn btn-sm" onClick={() => changeLang(lang === "es" ? "en" : "es")} aria-label={t("language_label")}>{lang === "es" ? "EN" : "ES"}</button>
-            </div>
-          </div>
-          <nav aria-label={t("sections")} className="mainnav">
-            {PAGES.filter((p) => !p.hidden).map((p) => {
-              const n = p.badge ? badges[p.badge] : 0;
-              return (
-                <a key={p.path} href={`#/${p.path}`} className="nav-link shrink-0" aria-current={p.path === current ? "page" : undefined}>
-                  {MENU_ART[p.path] ? <SuppliedSprite id={MENU_ART[p.path]} size={20} /> : <Icon d={p.icon} />}
-                  <span>{p.label ? p.label[lang === "en" ? 1 : 0] : t(p.key)}</span>
-                  {n > 0 && <span className="nav-badge" aria-label={t("badge_n", { n })}>{n > 99 ? "99+" : n}</span>}
-                </a>
-              );
-            })}
+      <div className="h-app silver-shell" data-sin="inspector" data-ve={menu ? "lateral" : undefined}>
+        <header className="h-barra h-arriba">
+          <button type="button" className="h-btn h-btn-0 h-btn-i silver-menu" aria-expanded={menu} aria-label={t("sections")} onClick={() => setMenu((m) => !m)}><Icon d={menu ? ICONS.close : I.menu} size={16} /></button>
+          <a className="silver-brand" href="#/"><i className="h-canal" /><b>Silver</b></a>
+          <span className="silver-where trunc">{pageLabel(PAGES.find((p) => p.path === current) || PAGES[0], t, lang)}</span>
+          <span className="h-crece" />
+          <button type="button" className="silver-find" aria-label={t("find_or_do")} onClick={() => window.hoardGestures?.palette?.({})}><Icon d={ICONS.search} size={14} /><span className="h-crece">{t("find_or_do")}</span><kbd className="h-tecl">Ctrl K</kbd></button>
+          <span className="h-crece" />
+          {badges.live > 0 && <a className="h-btn h-btn-0 h-btn-s" href="#/combatir">{t("running_n", { n: badges.live })}</a>}
+          <a className="h-btn h-btn-s" href="#/combatir"><Icon d={I.swords} size={13} /> {t("nav_battle")}</a>
+        </header>
+        <aside className="h-lateral h-panel">
+          <nav aria-label={t("sections")} className="silver-nav">
+            {NAV.map(([group, paths]) => (
+              <div key={group} role="group" aria-label={group ? t(group) : undefined}>
+                {group && <span className="silver-nav-group">{t(group)}</span>}
+                {paths.map((path) => {
+                  const p = PAGES.find((x) => x.path === path);
+                  const n = p.badge ? badges[p.badge] : 0;
+                  return (
+                    <a key={p.path} href={`#/${p.path}`} className="h-fila" aria-current={p.path === current ? "page" : undefined}>
+                      <Icon d={p.icon} size={15} strokeWidth={1.6} />
+                      <span className="h-crece">{pageLabel(p, t, lang)}</span>
+                      {n > 0 ? <span className="h-ins h-ins-on" aria-label={t("badge_n", { n })}>{n > 99 ? "99+" : n}</span>
+                        : NAV_COUNT[p.path] && ov?.counts?.[NAV_COUNT[p.path]] > 0 && <small>{ov.counts[NAV_COUNT[p.path]]}</small>}
+                    </a>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
-          <div className="hidden flex-1 md:block" />
-          <div className="hidden space-y-3 border-t px-4 py-3 md:block" style={{ borderColor: "var(--line)" }}>
-            <div className="flex items-center gap-2 text-[12.5px]">
-              <span className="dot" style={{ background: ov?.engine?.running ? "var(--ok)" : ov ? "var(--warn)" : "var(--muted)" }} />
-              <span>{ov?.engine?.running ? t("engine_on", { v: ov.engine.node || "" }) : t("engine_idle")}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button type="button" className="btn btn-sm" onClick={() => changeLang(lang === "es" ? "en" : "es")}>{t("language")}</button>
-              {ov?.version && <span className="help">v{ov.version}</span>}
-              <a className="help btn-link" href="#/creditos">{t("credits")}</a>
-            </div>
+          <div className="silver-nav-foot">
+            <button type="button" className="h-btn h-btn-s" onClick={() => changeLang(lang === "es" ? "en" : "es")}>{t("language")}</button>
+            <button type="button" className="h-btn h-btn-s" onClick={flipTheme}>{t(theme === "light" ? "theme_dark" : "theme_light")}</button>
           </div>
         </aside>
-        <main id="main" tabIndex={-1} className="min-w-0 px-4 py-4 md:px-7 md:py-6">
+        <main id="main" tabIndex={-1} className="h-centro">
+          <div className="silver-roll h-rueda">
           {ovError && !ov && (
             <div className="banner banner-danger mb-4" role="alert">
               {t("unreachable")}: {ovError.message}. <button type="button" className="btn-link" onClick={refreshOv}>{t("retry")}</button>
@@ -293,7 +316,17 @@ export default function App() {
               <Component param={route.param} query={route.query} />
             </React.Suspense>
           </FamilyPage>
+          </div>
         </main>
+        <footer className="h-estado h-barra h-abajo">
+          <span>{ov?.engine?.running ? t("engine_on", { v: ov.engine.node || "" }) : t("engine_idle")}</span>
+          {ov && <span>{t("status_counts", { t: ov.counts?.trainers ?? 0, b: ov.counts?.battles ?? 0 })}</span>}
+          <span className="h-crece" />
+          <a href="#/creditos">{t("credits")}</a>
+          <button type="button" onClick={() => changeLang(lang === "es" ? "en" : "es")} aria-label={t("language_label")}>{t("language")}</button>
+          <button type="button" onClick={flipTheme}>{t(theme === "light" ? "theme_dark" : "theme_light")}</button>
+          {ov?.version && <span>{ov.version}</span>}
+        </footer>
       </div>
       <Toasts toasts={toasts} onClose={closeToast} />
       <MusicPlayer lang={lang} version={version} />

@@ -89,6 +89,16 @@ def trainer_sprite(request: Request, name: str):
     return _file(services(request).sprites.trainer(name.removesuffix(".png")))
 
 
+@router.get("/scenes/{kind}/{item_id}")
+def scene(request: Request, kind: str, item_id: str):
+    """The drawn picture of a battle, a trainer or an arena (scenes.py): what the family sees of it, for the app's own screens."""
+    s = services(request)
+    draw = {"battle": (s.store.battle, s.scenes.battle), "trainer": (s.store.trainer, s.scenes.trainer), "arena": (s.store.arena, s.scenes.arena)}.get(kind)
+    if not draw:
+        raise SilverError("not_found", "No picture of that.")
+    return _file(draw[1](draw[0](item_id)), cache=False)
+
+
 @router.get("/sprites/items/{item_id}")
 def item_sprite(request: Request, item_id: str):
     return _file(services(request).sprites.item_icon(item_id.removesuffix(".png")))

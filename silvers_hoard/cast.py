@@ -111,7 +111,7 @@ def clean(character: Any) -> dict[str, Any]:
 def temperament(sheet: dict[str, Any]) -> dict[str, Any]:
     """``{types, style, why}``: the types and the AI style the words of the sheet ask for, and those words."""
     # what someone is counts more than what they wear or what happens to them
-    weighed = [(3, _plain(sheet.get("personality"))), (2, _plain(sheet.get("role"))), (1, _plain(f"{sheet.get('summary', '')} {sheet.get('description', '')}")),
+    weighed = [(3, _plain(sheet.get("personality"))), (3, _plain(sheet.get("role"))), (1, _plain(f"{sheet.get('summary', '')} {sheet.get('description', '')}")),
                (1, _plain(sheet.get("appearance")))]
     points: dict[str, int] = {}
     why: dict[str, list[str]] = {}
@@ -211,7 +211,8 @@ class Cast:
         mood = temperament(sheet)
         team = self.team(uri or sheet["name"], mood["types"])
         made = self.svc.trainer_create(name=sheet["name"], title=(sheet.get("role") or "")[:60], team=team, format_=format_, ai_level=ai_level,
-                                       ai_style=mood["style"], avatar=self._portrait(sheet, "", uri), notes=self.notes(sheet), tags=["cast"])
+                                       ai_style=mood["style"], avatar=self._portrait(sheet, "", uri), notes=self.notes(sheet), tags=["cast"],
+                                       dialogue=dict(zip(("intro", "win", "lose"), sheet.get("quotes") or [])))
         self.svc.store.update_trainer(made["id"], {"source": {"uri": uri, "revision": revision, "sheet": sheet, "mood": mood}})
         return {"trainer": self.svc.trainer_get(made["id"]), "existing": False, "changes": []}
 

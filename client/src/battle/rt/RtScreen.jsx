@@ -2,6 +2,7 @@
 // to check results: a person's seat reads the keyboard or a gamepad every tick, AI seats think by themselves. Live battles save
 // their inputs every few seconds (a reload picks up where it was) and send them at the end; the app replays them to store the
 // result. Finished and watched battles replay from the seed and the inputs, with play, pause, speed and restart.
+import Glyph from "../Glyph.jsx";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RtBattle, fastForward, inputFrame, TPS, ULT_SLOT } from "../../../../engine/src/realtime/sim.mjs";
 import { L, STATUS_COLORS, STATUS_NAMES, STAT_SHORT, TYPE_COLORS, nameOf, typeName } from "../dex.js";
@@ -887,9 +888,9 @@ export default function RtScreen({ battle, lang = "es", sprites, seats, onFinish
         </div>
         {!live && view && (
           <div className="b-replay">
-            <button type="button" className="btn btn-sm" onClick={restart} title={tr("rt_restart")} aria-label={tr("rt_restart")}>⏮</button>
+            <button type="button" className="btn btn-sm" onClick={restart} title={tr("rt_restart")} aria-label={tr("rt_restart")}><Glyph d="M7 5v14M19 5L9 12l10 7z" /></button>
             <button type="button" className="btn btn-sm" onClick={() => setPhase((p) => (p === "playing" ? "replay-paused" : "playing"))}
-              aria-label={phase === "playing" ? tr("rt_ctrl_pause") : tr("rt_ctrl_play")}>{phase === "playing" ? "⏸" : "▶"}</button>
+              aria-label={phase === "playing" ? tr("rt_ctrl_pause") : tr("rt_ctrl_play")}><Glyph d={phase === "playing" ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M7 4l13 8-13 8z"} /></button>
             {video ? <>
               <div className="rt-progress"><span style={{ width: `${Math.min(100, (view.seconds / Math.max(1, (battle.summary?.seconds || view.time_limit))) * 100)}%` }} /></div>
               <span className="help num">{fmtTime(view.seconds)}</span>

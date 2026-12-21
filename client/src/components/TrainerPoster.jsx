@@ -26,7 +26,7 @@ export default function TrainerPoster({ trainer, onClose }) {
     {result && <div className="space-y-3">
       <div className="flex flex-wrap gap-2 items-center">
         <a className="btn btn-primary" href={api.exportUrl(result.file)} download={result.file}><Icon d={ICONS.download} size={15} />{t("poster_download")}</a>
-        <span className="help num">{result.width} × {result.height} · {Math.round(result.bytes / 1024)} KB</span>
+        <span className="help num">{result.width} × {result.height}, {Math.round(result.bytes / 1024)} KB</span>
       </div>
       {result.warnings?.length > 0 && <p className="banner banner-warn">{t("poster_missing", { n: result.warnings.length })}</p>}
       <img src={`${api.exportUrl(result.file)}?download=false`} className="block w-full h-auto" alt={t("poster_preview", { name: result.name })} />

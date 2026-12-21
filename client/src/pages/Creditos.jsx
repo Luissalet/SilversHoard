@@ -76,7 +76,6 @@ export default function Creditos() {
     <div className="space-y-5">
       <div>
         <h1>{s("title")}</h1>
-        <p className="help">{s("intro")}</p>
       </div>
       <Section title={s("sources")} count={data.sources.length}>
         <div className="panel overflow-x-auto">

@@ -1,5 +1,6 @@
 import { FamilyLoadError } from "../components/family.jsx";
 // One battle: live (a person chooses), watched (two AIs, played back), or a finished one replayed from its log.
+import { thing } from "../gestures.js";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
@@ -33,14 +34,14 @@ export function RunStrip({ run }) {
   return (
     <div className="run-strip">
       {run.kind === "facility" ? (
-        <a href="#/instalaciones" className="run-target"><Icon d={ICONS.star} size={18} /> {loc(run, lang, "target_name")} · {t("run_streak", { n: run.streak || 0 })}</a>
+        <a href="#/instalaciones" className="run-target"><Icon d={ICONS.star} size={18} /> {loc(run, lang, "target_name")}, {t("run_streak", { n: run.streak || 0 })}</a>
       ) : (
         <a href={`#/${run.kind === "gym" ? "gimnasio" : "liga"}/${run.target_id}`} className="run-target">{run.kind === "gym" ? <GymBadge size={22} /> : <Icon d={ICONS.star} size={18} />} {loc(run, lang, "target_name")}</a>
       )}
       {(run.stages || []).map((s, j) => {
         const i = j + (run.stages_offset || 0);
         return (
-        <span key={i} className={`run-stage ${s.result || (i === run.step && run.status === "active" ? "current" : "")}`} title={s.number ? `${s.number} · ${loc(s, lang)}` : loc(s, lang)}>
+        <span key={i} className={`run-stage ${s.result || (i === run.step && run.status === "active" ? "current" : "")}`} title={s.number ? `${s.number}, ${loc(s, lang)}` : loc(s, lang)}>
           <Avatar url={s.avatar_url} name={loc(s, lang)} size={26} />
           <span className="trunc">{loc(s, lang)}</span>
           {s.result === "won" && <Icon d={ICONS.check} size={13} />}
@@ -73,7 +74,7 @@ function FriendResult({ battle }) {
       {stages.length > 1 && (
         <div className="run-strip">
           {stages.map((st, i) => (
-            <span key={i} className={`run-stage ${st.won ? "won" : "lost"}`}>{st.won ? t("won") : t("lost")} · {st.name} · {t("turns_n", { n: st.turns || 0 })}</span>
+            <span key={i} className={`run-stage ${st.won ? "won" : "lost"}`}>{st.won ? t("won") : t("lost")}, {st.name}, {t("turns_n", { n: st.turns || 0 })}</span>
           ))}
         </div>
       )}
@@ -246,7 +247,7 @@ export default function Combate({ param, query }) {
 
   return (
     <BattleSoundContext.Provider value={battleSound}><div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("battle", battle.id, title, "game")}>
         <div className="min-w-0">
           <h1 className="trunc">{title}</h1>
           <div className="help flex flex-wrap items-center gap-2">
@@ -294,7 +295,7 @@ export default function Combate({ param, query }) {
           {comparison && <dl className="flex flex-wrap gap-5">
             {["original", "branch"].map((key) => <div key={key}>
               <dt className="label">{t(key === "branch" ? "practice_result" : "practice_original")}</dt>
-              <dd>{comparison[key].winner_name ? t("winner_is", { name: winnerName(comparison[key], lang) }) : t("tie")} · {comparison[key].turns === 1 ? t("practice_one_turn") : t("turns_n", { n: comparison[key].turns })}</dd>
+              <dd>{comparison[key].winner_name ? t("winner_is", { name: winnerName(comparison[key], lang) }) : t("tie")}, {comparison[key].turns === 1 ? t("practice_one_turn") : t("turns_n", { n: comparison[key].turns })}</dd>
             </div>)}
           </dl>}
           {battle.practice.exercise_id && <ExerciseProgress battle={battle}/>}
@@ -355,7 +356,7 @@ export default function Combate({ param, query }) {
           </>}
         </section>
       )}
-      {battle.errors && battle.errors.length > 0 && <div className="help">{battle.errors.join(" · ")}</div>}
+      {battle.errors && battle.errors.length > 0 && <div className="help">{battle.errors.join(", ")}</div>}
     </div></BattleSoundContext.Provider>
   );
 }

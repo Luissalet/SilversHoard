@@ -79,7 +79,7 @@ def test_an_agents_changes_wait_and_are_kept_one_by_one(call):
 def test_a_character_becomes_a_trainer_and_only_what_changed_is_proposed(call, services):
     made = call("trainer_from_character", {"character": NOA})
     t = made["trainer"]
-    assert made["existing"] is False and t["title"] == "Farera" and t["ai_style"] == "stall" and len(t["team"]) == 6
+    assert made["existing"] is False and t["title"] == "Farera" and t["ai_style"] == "stall" and len(t["team"]) == 6 and t["dialogue"] == {"intro": "La luz no espera a nadie."}
     assert t["made_from"]["uri"] == NOA["uri"]
     again = call("trainer_from_character", {"character": {**NOA, "role": "Capitana", "revision": "r2"}})
     assert again["existing"] is True and again["trainer"]["id"] == t["id"] and [c["path"] for c in again["changes"]] == ["title"]

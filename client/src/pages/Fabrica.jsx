@@ -5,7 +5,7 @@ import { api } from "../api.js";
 import { useApp } from "../context.js";
 import { Busy, ErrorBox, Spinner, useBusy, useLoad } from "../components/ui.jsx";
 import { MonIcon } from "../components/silver.jsx";
-import { L, TYPE_COLORS, nameOf, typeName } from "../battle/dex.js";
+import { L, TYPE_COLORS, TYPE_INK, nameOf, typeName } from "../battle/dex.js";
 
 const S = {
   pick_title: ["Elige {n} Pokémon de alquiler", "Pick {n} rental Pokémon"],
@@ -35,14 +35,14 @@ function SetCard({ set, lang, selected, order, onClick, disabled }) {
         <MonIcon species={set.species} size={48} />
         <div className="min-w-0 text-left">
           <b className="trunc">{nameOf("species", set.species, lang)}</b>
-          <div className="help trunc">{[set.item && nameOf("item", set.item, lang), set.ability && nameOf("ability", set.ability, lang)].filter(Boolean).join(" · ")}</div>
+          <div className="help trunc">{[set.item && nameOf("item", set.item, lang), set.ability && nameOf("ability", set.ability, lang)].filter(Boolean).join(", ")}</div>
         </div>
         {order ? <span className="chip chip-accent ml-auto">{order}</span> : null}
       </div>
       <div className="flex flex-wrap gap-1 mt-1">
         {(set.moves || []).map((m) => <span key={m} className="chip">{nameOf("move", m, lang)}</span>)}
       </div>
-      {set.teraType && <div className="help mt-1"><span className="b-type" style={{ background: TYPE_COLORS[set.teraType] }}>{typeName(set.teraType, lang)}</span></div>}
+      {set.teraType && <div className="help mt-1"><span className="b-type" style={{ background: TYPE_INK[set.teraType] }}>{typeName(set.teraType, lang)}</span></div>}
     </button>
   );
 }

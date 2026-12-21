@@ -14,7 +14,7 @@ export default {
   contest_next: ["Continuar", "Continue"], contest_dance_start: ["Comenzar baile", "Start dance"], contest_dance_help: ["Pulsa las flechas o los botones en cada pulso. Copia la secuencia: acertar dirección y momento da hasta 4 puntos por paso.", "Press arrow keys or the buttons on each beat. Copy the sequence: direction and timing earn up to 4 points per step."],
   contest_dance_send: ["Enviar baile", "Submit dance"], contest_dance_done: ["Pasos registrados: {n}/8", "Steps recorded: {n}/8"],
   contest_appeal_help: ["Alterna movimientos: repetir resta 3 puntos. Tu categoría suma 2; un juez sin otros participantes suma 3. Al llegar a 5 de entusiasmo da 5 extra.", "Alternate moves: repeating costs 3 points. Your category adds 2; a judge with no other participants adds 3. At 5 voltage it awards 5 extra."],
-  contest_judge: ["Juez {n} · entusiasmo {v}/5", "Judge {n} · voltage {v}/5"], contest_appeal: ["Exhibir movimiento", "Appeal"],
+  contest_judge: ["Juez {n}, entusiasmo {v}/5", "Judge {n}, voltage {v}/5"], contest_appeal: ["Exhibir movimiento", "Appeal"],
   contest_round: ["Exhibición {n}/4", "Appeal {n}/4"], contest_place: ["Puesto {n}", "Place {n}"], contest_ribbon: ["Cinta conseguida", "Ribbon earned"], contest_history: ["Tus concursos", "Your contests"],
   contest_score: ["{n} puntos", "{n} points"], contest_event: ["{name}: {move}, juez {judge}, +{points}", "{name}: {move}, judge {judge}, +{points}"],
   category_Cool: ["Carisma", "Cool"], category_Beautiful: ["Belleza", "Beauty"], category_Cute: ["Dulzura", "Cuteness"], category_Clever: ["Ingenio", "Cleverness"], category_Tough: ["Dureza", "Toughness"],

@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Hub-Cu7-kVPJ.js","assets/index-CrUEiuGA.js","assets/index-DLecy0ht.css","assets/parts-CDFc83mi.js","assets/pmd-DYr1_OPO.js","assets/Hub-B5buBr95.css"])))=>i.map(i=>d[i]);
-import{j as a,r as s,v as r,a9 as t,aa as n}from"./index-CrUEiuGA.js";const o=t(()=>n(()=>import("./Hub-Cu7-kVPJ.js"),__vite__mapDeps([0,1,2,3,4,5])));function l(e){return a.jsx(s.Suspense,{fallback:a.jsx("div",{className:"flex items-center gap-2",children:a.jsx(r,{})}),children:a.jsx(o,{...e})})}export{l as default};

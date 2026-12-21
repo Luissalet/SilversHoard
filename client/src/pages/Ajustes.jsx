@@ -35,7 +35,7 @@ export default function Ajustes() {
     refreshOv();
   });
   return (
-    <div className="space-y-5 max-w-3xl">
+    <div className="space-y-5 silver-narrow">
       <div className="page-head"><div className="min-w-0"><h1>{t("nav_settings")}</h1></div></div>
       <ControllerDiagnostics/>
       <div className="panel space-y-3">
@@ -165,7 +165,7 @@ export default function Ajustes() {
       </Section>
       <Section title={t("engine")}>
         <div className="panel space-y-3">
-          <p className="help">{ov?.engine?.running ? t("engine_on", { v: ov.engine.node }) : t("engine_idle")}{ov?.engine?.last_error ? ` · ${ov.engine.last_error}` : ""}</p>
+          <p className="help">{ov?.engine?.running ? t("engine_on", { v: ov.engine.node }) : t("engine_idle")}{ov?.engine?.last_error ? `, ${ov.engine.last_error}` : ""}</p>
           <Field label={t("node_path")} hint={t("node_path_help")}><input className="field" value={f.node_path} onChange={(e) => set("node_path", e.target.value)} placeholder="node" /></Field>
         </div>
       </Section>

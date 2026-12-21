@@ -67,6 +67,14 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - When the character changes, only what changed is proposed on the trainer; what you edited stays. A new voice does not make the portrait old.
 - Battles and cups are told in prose, in Spanish or English and without a language model: openings, knock-outs, the turning point, the trainers' lines and a table. The text goes to any app that takes text.
 
+### Screens and gestures
+- Home shows the two corners ready to fight, the last battles with both teams as they ended, and what is running. Trainers and History are lists with the chosen one beside: a trainer's team and lines, a battle's picture and its story.
+- Space opens a look at whatever is selected; Ctrl K searches trainers and does what fits the selection (battle, duel, cup, copy the story, send it to another app); things can be dragged to the tray or onto a trainer or a gym. Dark and light themes.
+
+### Screens and gestures
+- Home shows the two corners ready to fight, the last battles with both teams as they ended, and what is running. Trainers and History are lists with the chosen one beside: a trainer's team and lines, a battle's picture and its story.
+- Space opens a look at whatever is selected; Ctrl K searches trainers and does what fits the selection (battle, duel, cup, copy the story, send it to another app); things can be dragged to the tray or onto a trainer or a gym. Dark and light themes.
+
 ### Changes by agents
 - An agent's changes to a trainer, a gym, a league or an arena wait apart, one by one: a move, an item, a line, the order of the gym. Each is marked where it goes, with Keep and Discard, and can be undone.
 

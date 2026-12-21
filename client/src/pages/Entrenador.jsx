@@ -6,12 +6,15 @@ import { useApp } from "../context.js";
 import { Busy, ErrorBox, Field, Icon, ICONS, Modal, Section, Spinner, Tabs, useBusy, useLoad, useStored } from "../components/ui.jsx";
 import CooldownsTab from "../battle/rt/CooldownsTab.jsx";
 import { useContextProvider, useCopilotRefresh } from "../components/hooks.js";
-import { AiFields, Avatar, AvatarDialog, ExportDialog, FormatSelect, GymBadge, RecordChip, TeamCards, TrainerPictureViewer, TrainerSelect, creditLabel, originLabel } from "../components/silver.jsx";
-import { BattleRow } from "./Historial.jsx";
+import { AiFields, Avatar, AvatarDialog, ExportDialog, FormatSelect, GymBadge, TeamCards, TrainerPictureViewer, TrainerSelect, creditLabel, originLabel } from "../components/silver.jsx";
+import { BattleTable } from "./Historial.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../gestures.js";
 import { mergeDraftFields } from "../copilot-context.js";
 import TeamBuilder from "../components/TeamBuilder.jsx";
 import TrainerPoster from "../components/TrainerPoster.jsx";
+import MadeFrom from "../components/MadeFrom.jsx";
+import Proposals from "../components/Proposals.jsx";
 
 function FightDialog({ trainer, onClose }) {
   const { t, lang, go, changed } = useApp();
@@ -69,7 +72,7 @@ function TeamTab({ tr, reload, startVisual = false }) {
   });
   return (
     <div className="space-y-3">
-      {!tr.team.length ? <p className="help">{t("trainer_empty_team")}</p> : tr.summary ? <TeamCards summary={tr.summary} /> : tr.summary_error ? <div className="banner banner-warn">{tr.summary_error}</div> : <Spinner />}
+      {!tr.team.length ? <p className="help">{t("trainer_empty_team")}</p> : tr.summary ? <TeamCards summary={tr.summary} species={tr.species} /> : tr.summary_error ? <div className="banner banner-warn">{tr.summary_error}</div> : <Spinner />}
       <div className="panel space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="flex-1">{t("team_text")}</h2>
@@ -111,15 +114,15 @@ function DetailsTab({ tr, reload, nameInput }) {
   return (
     <div className="panel space-y-3 max-w-3xl">
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={t("name")}><input ref={nameInput} autoFocus className="field" value={form.name} onChange={(e) => set("name", e.target.value)} maxLength={60} /></Field>
-        <Field label={t("title_field")}><input className="field" value={form.title} onChange={(e) => set("title", e.target.value)} maxLength={60} placeholder={t("title_ph")} /></Field>
+        <Field label={t("name")}><input ref={nameInput} autoFocus className="field" data-proposal-path="name" value={form.name} onChange={(e) => set("name", e.target.value)} maxLength={60} /></Field>
+        <Field label={t("title_field")}><input className="field" data-proposal-path="title" value={form.title} onChange={(e) => set("title", e.target.value)} maxLength={60} placeholder={t("title_ph")} /></Field>
         <Field label={t("owner")}><input className="field" value={form.owner} onChange={(e) => set("owner", e.target.value)} maxLength={60} /></Field>
         <Field label={t("format")}><FormatSelect id="tr-format" value={form.format} onChange={(v) => set("format", v)} /></Field>
       </div>
       <AiFields level={form.ai_level} style={form.ai_style} onLevel={(v) => set("ai_level", v)} onStyle={(v) => set("ai_style", v)} />
       <p className="help">{t(`lvl_help_${form.ai_level}`)} {t(`style_help_${form.ai_style}`)}</p>
-      <Field label={t("tags")}><input className="field" value={form.tags} onChange={(e) => set("tags", e.target.value)} placeholder="Kanto, rival" /></Field>
-      <Field label={t("notes")}><textarea className="field" rows={4} value={form.notes} onChange={(e) => set("notes", e.target.value)} /></Field>
+      <Field label={t("tags")}><input className="field" data-proposal-path="tags" value={form.tags} onChange={(e) => set("tags", e.target.value)} placeholder="Kanto, rival" /></Field>
+      <Field label={t("notes")}><textarea className="field" rows={8} data-proposal-path="notes" value={form.notes} onChange={(e) => set("notes", e.target.value)} /></Field>
       <Busy busy={busy.s} className="btn btn-primary" onClick={save}>{t("save")}</Busy>
     </div>
   );
@@ -147,7 +150,7 @@ function LinesTab({ tr, reload }) {
     <div className="panel space-y-3 max-w-3xl">
       <p className="help">{t("lines_help")}</p>
       {["intro", "last", "last_low", "win", "lose", "after", "on_ko", "on_faint", "on_super", "on_switch"].map((k) => (
-        <Field key={k} label={t(`line_${k}`)}><input className="field" value={d[k] || ""} maxLength={280} onChange={(e) => setD((x) => ({ ...x, [k]: e.target.value }))} /></Field>
+        <Field key={k} label={t(`line_${k}`)}><input className="field" data-proposal-path={`dialogue/${k}`} value={d[k] || ""} maxLength={280} onChange={(e) => setD((x) => ({ ...x, [k]: e.target.value }))} /></Field>
       ))}
       <div className="border-t pt-3 space-y-2" style={{ borderColor: "var(--line)" }}>
         <span className="label">{t("phase_title")}</span>
@@ -204,8 +207,8 @@ export default function Entrenador({ param, query }) {
   };
   return (
     <div className="space-y-4">
-      <div className="page-head">
-        <div className="avatar-wrap">
+      <div className="page-head is-tall" {...thing("trainer", tr.id, loc(tr, lang), "character")}>
+        <div className="avatar-wrap" data-proposal-path="avatar">
           <button type="button" className="avatar-button" onClick={() => setDialog(tr.avatar_url ? "view" : "avatar")} title={tr.avatar_url ? t("avatar_view") : t("change_avatar")}
             aria-label={tr.avatar_url ? t("avatar_view") : t("change_avatar")}><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={96} /></button>
           <button type="button" className="avatar-edit btn btn-sm btn-icon" onClick={() => setDialog("avatar")} title={t("change_avatar")} aria-label={t("change_avatar")}>
@@ -214,19 +217,19 @@ export default function Entrenador({ param, query }) {
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="trunc">{loc(tr, lang)}</h1>
-            <button type="button" className="btn" onClick={() => { setTab("details"); nameInput.current?.focus(); nameInput.current?.select(); }}>
+            <h1 className="trunc" data-proposal-path={tab === "details" ? undefined : "name"}>{loc(tr, lang)}</h1>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setTab("details"); nameInput.current?.focus(); nameInput.current?.select(); }}>
               <Icon d={ICONS.pencil} size={14} /> {t("edit_name")}
             </button>
           </div>
-          <div className="help">{loc(tr, lang, "title")}</div>
-          <div className="mt-1 flex flex-wrap gap-1.5">
-            <span className="chip">{originLabel(t, tr.origin)}</span>
-            {tr.owner && <span className="chip">{t("by", { name: tr.owner })}</span>}
-            <span className="chip">{tr.format}</span>
-            <span className="chip">{t(`lvl_${tr.ai_level}`)} · {t(`style_${tr.ai_style}`)}</span>
-            <RecordChip record={tr.record} />
-          </div>
+          <div data-proposal-path={tab === "details" ? undefined : "title"}>{loc(tr, lang, "title")}</div>
+          <dl className="silver-facts">
+            <div><dt>{t("col_ai")}</dt><dd><span data-proposal-path="ai_level">{t(`lvl_${tr.ai_level}`)}</span>, <span data-proposal-path="ai_style">{t(`style_${tr.ai_style}`).toLowerCase()}</span></dd></div>
+            <div><dt>{t("format")}</dt><dd data-proposal-path="format">{tr.format}</dd></div>
+            <div><dt>{t("col_origin")}</dt><dd>{originLabel(t, tr.origin)}{tr.owner ? `, ${t("by", { name: tr.owner })}` : ""}</dd></div>
+            {tr.record.wins + tr.record.losses + tr.record.ties > 0 && <div><dt>{t("col_record")}</dt><dd>{tr.record.wins}–{tr.record.losses}{tr.record.ties ? `–${tr.record.ties}` : ""}</dd></div>}
+          </dl>
+          <MadeFrom trainer={tr} onDone={reload} />
           {tr.avatar_credit && <div className="help mt-1"><a className="btn-link" href="#/creditos">{creditLabel(t, tr)}</a></div>}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -235,18 +238,20 @@ export default function Entrenador({ param, query }) {
           <button type="button" className="btn" onClick={() => setDialog("poster")}><Icon d={ICONS.image} size={14} /> {t("poster_button")}</button>
           <Busy busy={busy.fav} className="btn btn-icon" onClick={fav} aria-label={t("favorite")}><Icon d={ICONS.star} size={15} fill={tr.favorite ? "currentColor" : undefined} /></Busy>
           <Busy busy={busy.dup} className="btn" onClick={duplicate}>{t("duplicate")}</Busy>
-          <Busy busy={busy.del} className="btn btn-danger" onClick={del}><Icon d={ICONS.trash} size={14} /></Busy>
+          <Busy busy={busy.del} className="btn btn-danger" onClick={del} aria-label={t("to_trash")} title={t("to_trash")}><Icon d={ICONS.trash} size={14} /></Busy>
         </div>
       </div>
       {tr.badges?.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">{tr.badges.map((b) => <span key={b.id} className="badge-pill" title={`${b.gym_name}`}><GymBadge image={b.badge_image} color={b.badge_color} size={22} label={b.badge} /> {b.badge || b.gym_name}</span>)}</div>
       )}
+      <Proposals uri={`hoard://silver/trainer/${tr.id}`} onApplied={() => { reload(); changed(); }}
+        onSelect={(path) => { const head = path.split("/")[0]; setTab(head === "dialogue" ? "lines" : head === "team" ? "team" : ["notes", "tags"].includes(head) ? "details" : tab); }} />
       <Tabs value={tab} onChange={setTab} tabs={[{ id: "team", label: t("tab_team") }, { id: "details", label: t("tab_details") }, { id: "lines", label: t("tab_lines") }, { id: "realtime", label: t("mode_realtime_short") }, { id: "battles", label: t("tab_battles") }]} />
       {tab === "team" && <TeamTab key={tr.id} tr={tr} reload={reload} startVisual={query?.get("builder") === "1"} />}
       {tab === "details" && <DetailsTab key={tr.id} tr={tr} reload={reload} nameInput={nameInput} />}
       {tab === "lines" && <LinesTab key={tr.id} tr={tr} reload={reload} />}
       {tab === "realtime" && <CooldownsTab trainerId={tr.id} t={t} lang={lang} />}
-      {tab === "battles" && (tr.battles?.length ? <div className="panel divide-list p-0">{tr.battles.map((b) => <BattleRow key={b.id} b={b} />)}</div> : <p className="help">{t("no_battles")}</p>)}
+      {tab === "battles" && (tr.battles?.length ? <BattleTable battles={tr.battles} /> : <p className="help">{t("no_battles")}</p>)}
       {dialog === "avatar" && <AvatarDialog trainer={tr} onClose={() => setDialog("")} onSaved={() => { reload(); changed(); }} />}
       {dialog === "view" && <TrainerPictureViewer trainer={tr} onClose={() => setDialog("")} onChange={() => setDialog("avatar")} />}
       {dialog === "export" && <ExportDialog kind="trainer" id={tr.id} name={tr.name} onClose={() => setDialog("")} />}

@@ -65,7 +65,7 @@ function Lobby({ view, host, room, me, s, lang, status, onStart, onClose, onLeav
     <div className="pk-lobby panel space-y-3">
       <div>
         <h1>{s("room_title", { name: title })}</h1>
-        <p className="help">{names.join(" · ")}{view.supreme && view.course !== "supreme" ? ` · ${s("diff_supreme")}` : ""}</p>
+        <p className="help">{names.join(", ")}{view.supreme && view.course !== "supreme" ? `, ${s("diff_supreme")}` : ""}</p>
       </div>
       <ul className="pk-seats">
         {view.seats.map((x) => (
@@ -83,7 +83,7 @@ function Lobby({ view, host, room, me, s, lang, status, onStart, onClose, onLeav
           </li>
         ))}
       </ul>
-      <p className="help">{s("room_npc_note")}{view.spectators ? ` · ${s("room_spectators", { n: view.spectators })}` : ""}</p>
+      <p className="help">{s("room_npc_note")}{view.spectators ? `, ${s("room_spectators", { n: view.spectators })}` : ""}</p>
       {host && room && room.links && (
         <div className="space-y-2">
           <LinkRow label={s("room_link_join")} urls={[...(room.links.public ? [room.links.public] : []), ...(room.links.lan || []), room.links.local]} s={s} />

@@ -109,7 +109,7 @@ function Watch({ id, query }) {
                 {plays.map((p) => (
                   <tr key={p.id}>
                     <td className="num">{p.place}/{p.of}{p.alive ? " ★" : ""}</td>
-                    <td>{loc(p, lang, "challenger")}{p.source === "friend" ? <span className="help"> · {t("mass_source_friend")}</span> : null}</td>
+                    <td>{loc(p, lang, "challenger")}{p.source === "friend" ? <span className="help">, {t("mass_source_friend")}</span> : null}</td>
                     <td>{p.name}</td>
                     {data.mode !== "ffa" && <td>{p.team_name}{p.team_won ? " ✓" : ""}</td>}
                     <td className="num">{p.kos}</td>
@@ -143,17 +143,14 @@ function Home() {
   const remove = (id) => run(`rm${id}`, async () => { await api.call("mass_delete", { id }); reload(); });
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="page-title">{t("mass_title")}</h1>
-        <p className="help max-w-3xl">{t("mass_help")}</p>
-      </div>
+      <div className="page-head"><h1>{t("mass_title")}</h1></div>
       <Section title={t("mass_presets")}>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="silver-lines">
           {(presets?.presets || []).map((p) => (
-            <div key={p.id} className="panel mass-preset space-y-2">
-              <div className="flex items-center gap-2"><span className="chip">{t(`mass_mode_${p.mode}`)}</span><span className="help">{t(`floor_${p.floor}`)}</span></div>
-              <b>{lang === "en" ? p.title_en : p.title}</b>
-              <Busy busy={busy[p.id]} className="btn btn-primary btn-sm" onClick={() => start(p.id, { preset: p.id })}>{t("mass_go")}</Busy>
+            <div key={p.id} className="silver-line">
+              <b className="h-crece">{lang === "en" ? p.title_en : p.title}</b>
+              <span className="silver-line-a">{t(`mass_mode_${p.mode}`)}</span><span className="silver-line-b hide-sm">{t(`floor_${p.floor}`)}</span>
+              <Busy busy={busy[p.id]} className="btn btn-sm" onClick={() => start(p.id, { preset: p.id })}>{t("mass_go")}</Busy>
             </div>
           ))}
         </div>

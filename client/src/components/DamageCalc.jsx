@@ -3,7 +3,7 @@
 // game's own formula of the format's generation over the 16 damage rolls.
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
-import { L, TYPE_COLORS, nameOf, typeName } from "../battle/dex.js";
+import { L, TYPE_COLORS, TYPE_INK, nameOf, typeName } from "../battle/dex.js";
 import { Busy, ErrorBox, Field, useBusy } from "./ui.jsx";
 import { MonIcon, useTrainers } from "./silver.jsx";
 
@@ -236,7 +236,7 @@ export default function DamageCalc({ sets, format, lang, gen }) {
               <tbody>
                 {result.moves.filter((m) => !m.error).map((m) => (
                   <tr key={m.id}>
-                    <td><span className="b-type" style={{ background: TYPE_COLORS[m.type] }}>{typeName(m.type, lang)}</span> {nameOf("move", m.move, lang)}</td>
+                    <td><span className="b-type" style={{ background: TYPE_INK[m.type] }}>{typeName(m.type, lang)}</span> {nameOf("move", m.move, lang)}</td>
                     <td className="r num">{m.category === "Status" || m.immune ? "—" : `${m.min_pct}–${m.max_pct} %`}</td>
                     <td className="r num">{m.category === "Status" || m.immune ? "—" : `${m.min}–${m.max}`}</td>
                     <td className="r num">{m.category === "Status" || m.immune ? "—" : `${Math.round((1000 * m.crit_max) / result.defender.maxhp) / 10} %`}</td>

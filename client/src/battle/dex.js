@@ -136,3 +136,11 @@ export const STATUS_SHORT = { brn: "QUE", par: "PAR", psn: "ENV", tox: "TOX", sl
 export const STATUS_SHORT_EN = { brn: "BRN", par: "PAR", psn: "PSN", tox: "TOX", slp: "SLP", frz: "FRZ" };
 export const STATUS_COLORS = { brn: "#e8743b", par: "#d9b42b", psn: "#a352c8", tox: "#8a3cb4", slp: "#8c8c9a", frz: "#5ec8e0" };
 export const L = (pair, lang) => (Array.isArray(pair) ? pair[lang === "en" ? 1 : 0] : pair);
+
+const lum = ([r, g, b]) => [r, g, b].map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0);
+/** A type's own colour, darkened only as much as white letters need to be read on it. */
+export const TYPE_INK = Object.fromEntries(Object.entries(TYPE_COLORS).map(([type, hex]) => {
+  let c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  while (1.05 / (lum(c) + 0.05) < 4.6) c = c.map((v) => v * 0.96);
+  return [type, `rgb(${c.map(Math.round).join(" ")})`];
+}));

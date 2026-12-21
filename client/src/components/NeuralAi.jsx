@@ -17,7 +17,7 @@ const S = {
   cache: ["Carpeta de los pesos del modelo", "Model weights folder"],
   cache_help: ["Dónde se descargan y se leen los pesos (unos 600 MB). Vacío: data/cache/neural dentro de Silver.", "Where the weights are downloaded and read from (about 600 MB). Empty: data/cache/neural inside Silver."],
   off: ["Apagada: falta el Python del entorno.", "Off: the environment's Python is missing."],
-  running: ["En marcha en {device} con {model} · {n} combates en memoria", "Running on {device} with {model} · {n} battles in memory"],
+  running: ["En marcha en {device} con {model}, {n} combates en memoria", "Running on {device} with {model}, {n} battles in memory"],
   starting: ["Arrancando (la primera vez descarga el modelo, unos 600 MB)…", "Starting (the first time it downloads the model, about 600 MB)…"],
   stopped: ["Parada: arranca sola cuando empieza un combate con este nivel.", "Stopped: it starts by itself when a battle with this level begins."],
   missing: ["No existe ese Python.", "That Python does not exist."],

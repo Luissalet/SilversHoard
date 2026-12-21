@@ -85,7 +85,7 @@ export default function Progreso() {
   const facName = (id) => { const f = (fac?.facilities || []).find((x) => x.id === id); return f ? (lang === "en" ? f.name : f.name_es) : id; };
   return (
     <div className="space-y-4">
-      <div className="page-head"><div className="min-w-0"><h1>{s("title")}</h1><p className="help">{s("intro")}</p></div></div>
+      <div className="page-head"><div className="min-w-0"><h1>{s("title")}</h1></div></div>
       <div className="max-w-md"><TrainerSelect value={trainerId} onChange={setTrainerId} label={s("trainer")} allowNone /></div>
       {!trainerId && <Ranking s={s} onPick={setTrainerId} />}
       {trainerId && error && <ErrorBox error={error} onRetry={reload} />}
@@ -94,7 +94,7 @@ export default function Progreso() {
         <>
           <div className="flex items-center gap-3">
             <Avatar url={p.avatar_url} name={loc(p, lang)} size={72} />
-            <div><h2>{loc(p, lang)}</h2><div className="help">{s("battles_n", { n: p.record.battles })} · {s("kos_n", { n: p.record.kos })}</div></div>
+            <div><h2>{loc(p, lang)}</h2><div className="help">{s("battles_n", { n: p.record.battles })}, {s("kos_n", { n: p.record.kos })}</div></div>
           </div>
           {!p.record.battles && <p className="help">{s("none")}</p>}
           <div className="grid gap-2 grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
@@ -148,7 +148,7 @@ export default function Progreso() {
               {(dexTab === "beaten" ? p.pokedex.seen : p.pokedex[dexTab]).map((sp) => {
                 const shadow = dexTab === "beaten" && !p.pokedex.beaten.includes(sp);
                 return (
-                  <span key={sp} className="dex-cell" title={shadow ? `${nameOf("species", sp, lang)} · ${t("dex_shadow")}` : nameOf("species", sp, lang)}
+                  <span key={sp} className="dex-cell" title={shadow ? `${nameOf("species", sp, lang)}, ${t("dex_shadow")}` : nameOf("species", sp, lang)}
                     style={shadow ? { filter: "brightness(0)", opacity: 0.45 } : undefined}><MonIcon species={sp} size={40} /></span>
                 );
               })}

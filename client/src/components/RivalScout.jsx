@@ -74,40 +74,40 @@ export default function RivalScout({ battle }) {
       {!job && <>
         <div className="flex flex-wrap items-end gap-3">
           <Field label={t("scout_rival")} className="min-w-0 flex-1"><select value={side} onChange={e => setSide(e.target.value)}>
-            {["p1", "p2"].map(s => <option key={s} value={s}>{s} · {battle[s]?.name}</option>)}</select></Field>
+            {["p1", "p2"].map(s => <option key={s} value={s}>{s}, {battle[s]?.name}</option>)}</select></Field>
           <Field label={t("scout_size")} className="w-44"><input type="number" min="0" max="6" value={size} onChange={e => setSize(Number(e.target.value))} /></Field>
           <Busy busy={busy.start} className="btn btn-primary" onClick={start}>{t("scout_propose")}</Busy>
         </div>
         <p className="help">{t(pair ? "scout_pair" : "scout_direct")}</p>
         {!pair && <details><summary>{t("scout_more_encounters")}</summary><div className="space-y-2 mt-2">
           <p className="help">{t("scout_choose_side")}</p>
-          {past.map(b => <Field key={b.id} label={`${b.p1?.name || "p1"} / ${b.p2?.name || "p2"} · ${b.format} · ${b.id}`}>
+          {past.map(b => <Field key={b.id} label={`${b.p1?.name || "p1"} / ${b.p2?.name || "p2"}, ${b.format}, ${b.id}`}>
             <select value={extra.find(e => e.id === b.id)?.rival_side || ""} onChange={e => setExtra(x => [...x.filter(v => v.id !== b.id), ...(e.target.value ? [{ id: b.id, rival_side: e.target.value }] : [])])}>
-              <option value="">{t("scout_skip")}</option>{["p1", "p2"].map(s => <option key={s} value={s}>{s} · {b[s]?.name}</option>)}
+              <option value="">{t("scout_skip")}</option>{["p1", "p2"].map(s => <option key={s} value={s}>{s}, {b[s]?.name}</option>)}
             </select></Field>)}
           {more && <Busy busy={busy.past} className="btn" onClick={loadPast}>{t("scout_load_encounters")}</Busy>}
         </div></details>}
       </>}
-      {running && <div role="status" className="help">{t("scout_working")} · {Math.round((job.progress || 0) * 100)} %</div>}
+      {running && <div role="status" className="help">{t("scout_working")}, {Math.round((job.progress || 0) * 100)} %</div>}
       {job && ["failed", "cancelled"].includes(job.status) && <div role="alert" className="help">{job.error || t("status_cancelled")}</div>}
       {result && <>
         <h3>{t("scout_observed")}</h3>
-        <p>{result.species.map(n => nameOf("species", n, lang)).join(" · ") || t("scout_none")}</p>
+        <p>{result.species.map(n => nameOf("species", n, lang)).join(", ") || t("scout_none")}</p>
         <p className="help">{t("scout_partial")}</p>
         <ul className="space-y-1">{result.encounters.map(e => <li key={e.id} className="help">
-          <a href={`#/combate/${e.id}`}>{e.id}</a> · {e.observed_side} · {e.species.map(n => nameOf("species", n, lang)).join(", ") || t("scout_none")}
+          <a href={`#/combate/${e.id}`}>{e.id}</a>, {e.observed_side}, {e.species.map(n => nameOf("species", n, lang)).join(", ") || t("scout_none")}
         </li>)}</ul>
-        {result.status !== "ready" ? <p role="status" className="help">{t(`scout_${result.reason}`)} {(result.problems || []).join(" · ")}</p> : <>
+        {result.status !== "ready" ? <p role="status" className="help">{t(`scout_${result.reason}`)} {(result.problems || []).join(", ")}</p> : <>
           <h3>{t("scout_proposal")}</h3>
-          <p className="help">{t("scout_limits")} · {result.usage_format}</p>
+          <p className="help">{t("scout_limits")}, {result.usage_format}</p>
           <ul className="space-y-2">{result.choices.map(c => <li key={c.species}>
-            <b>{nameOf("species", c.species, lang)}</b><span className="help"> · {c.coverage.length
+            <b>{nameOf("species", c.species, lang)}</b><span className="help">, {c.coverage.length
               ? c.coverage.map(x => `${typeName(x.move_type, lang)} ×${x.multiplier}: ${nameOf("species", x.species, lang)}`).join("; ") : t("scout_neutral")}
-              {c.resists.length ? ` · ${t("scout_resists")}: ${c.resists.map(n => nameOf("species", n, lang)).join(", ")}` : ""}
-              {` · ${c.source.source_format} / ${c.source.set_name}`}</span>
+              {c.resists.length ? `, ${t("scout_resists")}: ${c.resists.map(n => nameOf("species", n, lang)).join(", ")}` : ""}
+              {`, ${c.source.source_format} / ${c.source.set_name}`}</span>
           </li>)}</ul>
           {editing ? <TeamBuilder team={draft || result.team} format={result.format} saveLabel={t("scout_use_draft")} onSave={useDraft} onCancel={close} /> : <>
-            <p>{draft.map(m => nameOf("species", m.species, lang)).join(" · ")}</p>
+            <p>{draft.map(m => nameOf("species", m.species, lang)).join(", ")}</p>
             <p className="help">{t(result.rival_id ? "scout_save_help" : "scout_direct_save")}</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" className="btn" disabled={busy.rematch || busy.save} onClick={() => setEditing(true)}>{t("scout_edit")}</button>

@@ -122,10 +122,10 @@ function MetagameResult({ job }) {
       <h2>{t("meta_sample")}: {sample.generated}/{sample.requested}</h2>
       <p className="help">{t("meta_generated")}</p>
       {!sample.complete && <p role="status">{t("meta_incomplete", { n: sample.generated })} {t(`meta_reason_${sample.reason}`)}</p>}
-      <p className="help">{t("format")}: <b>{sample.format_requested}</b> · {t("meta_usage_format")}: <b>{sample.usage_format || t("meta_no_data")}</b></p>
+      <p className="help">{t("format")}: <b>{sample.format_requested}</b>, {t("meta_usage_format")}: <b>{sample.usage_format || t("meta_no_data")}</b></p>
       <p className="help">{t("meta_set_formats")}: {sample.source_formats.join(", ") || t("meta_no_data")}</p>
       <p className="help">{t("meta_source")}: {sample.source}</p>
-      <p className="help">{t("benchmark_seed")}: <b className="num">{String(r.seed)}</b> · {t("meta_ai")}: {t(`lvl_${r.rival_ai_level}`)}</p>
+      <p className="help">{t("benchmark_seed")}: <b className="num">{String(r.seed)}</b>, {t("meta_ai")}: {t(`lvl_${r.rival_ai_level}`)}</p>
       <p className="help break-all">{t("meta_fingerprint")}: <code>{sample.corpus_sha256}</code></p>
       <Busy busy={busy.repeat} className="btn" onClick={repeat}>{t("meta_repeat")}</Busy>
       <p className="help">{t("meta_repeat_help")}</p>
@@ -133,7 +133,7 @@ function MetagameResult({ job }) {
     {r.variants.map((row) => <section key={row.id} className="space-y-3" aria-label={row.name}>
       <div className="panel space-y-2">
         <h2>{row.name}</h2>
-        <p>{t("wins_n", { n: row.wins })} · {t("meta_losses", { n: row.losses })} · {t("ties_n", { n: row.ties })} · {t("win_rate")}: <b>{row.played ? pct(row.win_rate) : "—"}</b></p>
+        <p>{t("wins_n", { n: row.wins })}, {t("meta_losses", { n: row.losses })}, {t("ties_n", { n: row.ties })}, {t("win_rate")}: <b>{row.played ? pct(row.win_rate) : "—"}</b></p>
         <p className="help">{t("meta_rate_help", { n: row.played })}</p>
       </div>
       <Section title={t("meta_threats")} count={row.threats.length}>
@@ -153,7 +153,7 @@ function MetagameResult({ job }) {
             <td>{br.rival_name}</td>
             <td><details><summary>{teams[br.rival_id].sets.map((s) => s.species).join(", ")}</summary>
               <ul>{teams[br.rival_id].sets.map((s, index) => <li key={index}>
-                <b>{s.species}</b> · {s.level} · {s.item} · {s.ability}<br />{s.moves.join(", ")}
+                <b>{s.species}</b>, {s.level}, {s.item}, {s.ability}<br />{s.moves.join(", ")}
               </li>)}</ul>
             </details></td>
             <td className="r num">{br.wins}</td><td className="r num">{br.losses}</td><td className="r num">{br.ties}</td>

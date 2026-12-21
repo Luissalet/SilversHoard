@@ -1460,9 +1460,20 @@ class Services:
                 "practice": (b.get("replay") or {}).get("practice"),
                 "practice_available": b["status"] == "ended" and b.get("mode") != "realtime" and (b.get("turns") or 0) >= 1 and bool((b.get("replay") or {}).get("input")),
                 "ai_notes_count": len((b.get("summary") or {}).get("ai_notes") or []),
-                "p1": self._public_seat(b.get("p1") or {}), "p2": self._public_seat(b.get("p2") or {}), "winner_side": b.get("winner_side") or "",
+                "p1": {**self._public_seat(b.get("p1") or {}), "team": self._ended_team(b, "p1")},
+                "p2": {**self._public_seat(b.get("p2") or {}), "team": self._ended_team(b, "p2")}, "winner_side": b.get("winner_side") or "",
                 "winner_name": b.get("winner_name") or "", "turns": b.get("turns") or 0, "run_id": b.get("run_id") or "", "job_id": b.get("job_id") or "",
                 "created_at": b["created_at"], "updated_at": b["updated_at"]}
+
+    @staticmethod
+    def _ended_team(b: dict[str, Any], side: str) -> list[dict[str, Any]]:
+        """Who was on a side of a finished battle and who was still standing; [] while it is being played (the rest is hidden)."""
+        if b.get("status") != "ended":
+            return []
+        told = (((b.get("summary") or {}).get("sides") or {}).get(side) or {}).get("pokemon") or []
+        if told:
+            return [{"species": m.get("species") or m.get("name") or "", "fainted": bool(m.get("fainted"))} for m in told[:6]]
+        return [{"species": s.get("species") or "", "fainted": False} for s in ((b.get(side) or {}).get("sets") or [])[:6]]
 
     def battle_start(self, *, p1: dict[str, Any], p2: dict[str, Any], format_: str = "", rules: Optional[list[str]] = None,
                      level_rules: Optional[dict[str, Any]] = None, kind: str = "", run_id: str = "", title: str = "", seed: Any = None,

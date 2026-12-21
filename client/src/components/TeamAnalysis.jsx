@@ -38,8 +38,8 @@ export default function TeamAnalysis({ sets, format }) {
         {data && <>
           <p className="ta-scope">{t("ta_scope", { gen: data.gen })}</p>
           <div className="ta-findings">
-            <div><b>{t("ta_shared")}</b><p>{data.shared_weaknesses.length ? data.shared_weaknesses.map((row) => `${typeName(row.type, lang)} (${row.weak.length})`).join(" · ") : t("ta_no_shared")}</p></div>
-            <div><b>{t("ta_gaps")}</b><p>{data.uncovered_types.length ? data.uncovered_types.map((type) => typeName(type, lang)).join(" · ") : t("ta_no_gaps")}</p></div>
+            <div><b>{t("ta_shared")}</b><p>{data.shared_weaknesses.length ? data.shared_weaknesses.map((row) => `${typeName(row.type, lang)} (${row.weak.length})`).join(", ") : t("ta_no_shared")}</p></div>
+            <div><b>{t("ta_gaps")}</b><p>{data.uncovered_types.length ? data.uncovered_types.map((type) => typeName(type, lang)).join(", ") : t("ta_no_gaps")}</p></div>
           </div>
           <div className="seg" role="group" aria-label={t("ta_matrix")}>
             <button type="button" aria-pressed={view === "defence"} onClick={() => setView("defence")}>{t("ta_defence")}</button>
@@ -72,7 +72,7 @@ export default function TeamAnalysis({ sets, format }) {
             return <li key={index}><span>{label(m)} <small className="help">{t("ta_level", { n: m.level })}</small></span><b className="num">{m.speed}</b></li>;
           })}</ol>
           {excluded.length > 0 && <details className="ta-excluded"><summary>{t("ta_excluded", { n: excluded.length })}</summary>
-            <ul>{excluded.map((move, i) => <li key={`${move.index}-${move.id}-${i}`}><b>{nameOf("move", move.name, lang)}</b> · {move.member}: {t(`ta_reason_${move.reason}`)}</li>)}</ul>
+            <ul>{excluded.map((move, i) => <li key={`${move.index}-${move.id}-${i}`}><b>{nameOf("move", move.name, lang)}</b>, {move.member}: {t(`ta_reason_${move.reason}`)}</li>)}</ul>
           </details>}
         </>}
       </div>}

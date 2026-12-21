@@ -33,27 +33,27 @@ def install(app: FastAPI) -> None:
     def trainer_row(t: dict[str, Any]) -> dict[str, Any]:
         team = [s.get("species") or "" for s in t.get("team") or []]
         return fm.thing("trainer", t["id"], t["name"], updated=t["updated_at"], created=t["created_at"], revision=revision(t),
-                        summary=" · ".join(x for x in (t.get("title"), ", ".join(team[:6])) if x))
+                        summary=", ".join(x for x in (t.get("title"), ", ".join(team[:6])) if x))
 
     def battle_row(b: dict[str, Any]) -> dict[str, Any]:
         names = [(b.get(p) or {}).get("name") or "?" for p in ("p1", "p2")]
         won = b.get("winner_name")
-        end = f"{'Gana ' + won if won else 'Empate'} · {b.get('turns') or 0} turnos" if b["status"] == "ended" else "En juego"
+        end = f"{'Gana ' + won if won else 'Empate'}, {b.get('turns') or 0} turnos" if b["status"] == "ended" else "En juego"
         return fm.thing("battle", b["id"], b.get("title") or f"{names[0]} vs {names[1]}", updated=b["updated_at"], created=b["created_at"],
                         revision=f"{b['status']}-{b.get('turns') or 0}-{b.get('winner_side') or ''}", summary=end)
 
     def gym_row(g: dict[str, Any]) -> dict[str, Any]:
         return fm.thing("gym", g["id"], g["name"], updated=g["updated_at"], created=g["created_at"], revision=revision(g),
-                        summary=" · ".join(x for x in (g.get("city"), g.get("badge")) if x))
+                        summary=", ".join(x for x in (g.get("city"), g.get("badge")) if x))
 
     def league_row(lg: dict[str, Any]) -> dict[str, Any]:
         return fm.thing("league", lg["id"], lg["name"], updated=lg["updated_at"], created=lg["created_at"], revision=revision(lg),
-                        summary=f"{len(lg.get('gyms') or [])} gimnasios · {len(lg.get('elite_four') or [])} de Alto Mando")
+                        summary=f"{len(lg.get('gyms') or [])} gimnasios, {len(lg.get('elite_four') or [])} de Alto Mando")
 
     def cup_row(c: dict[str, Any]) -> dict[str, Any]:
         champion = next((e["name"] for e in c.get("entrants") or [] if e["id"] == c.get("champion")), "")
         return fm.thing("cup", c["id"], c["title"], updated=c["updated_at"], created=c["created_at"], revision=revision(c),
-                        summary=f"{len(c.get('entrants') or [])} participantes" + (f" · gana {champion}" if champion else " · en juego"))
+                        summary=f"{len(c.get('entrants') or [])} participantes" + (f", gana {champion}" if champion else ", en juego"))
 
     def arena_row(a: dict[str, Any]) -> dict[str, Any]:
         return fm.thing("arena", a["id"], a["name"], updated=a["updated_at"], created=a["created_at"], revision=revision(a),
@@ -61,11 +61,11 @@ def install(app: FastAPI) -> None:
 
     def mass_row(m: dict[str, Any]) -> dict[str, Any]:
         return fm.thing("mass", m["id"], m["title"], updated=m["created_at"], created=m["created_at"], revision=m.get("hash") or m["id"],
-                        summary=f"{m.get('units') or 0} Pokémon" + (f" · gana {m['winner_name']}" if m.get("winner_name") else ""))
+                        summary=f"{m.get('units') or 0} Pokémon" + (f", gana {m['winner_name']}" if m.get("winner_name") else ""))
 
     def picture_row(p: dict[str, Any]) -> dict[str, Any]:
         return fm.thing("picture", p["file"].rsplit(".", 1)[0], p["title"] or ", ".join(p["trainers"]) or p["file"], updated=p["modified"], created=p["modified"],
-                        revision=f"{p['width']}x{p['height']}-{int(p['modified'])}", summary=f"{p['width']} × {p['height']}" + (f" · {', '.join(p['in_use'])}" if p["in_use"] else ""))
+                        revision=f"{p['width']}x{p['height']}-{int(p['modified'])}", summary=f"{p['width']} × {p['height']}" + (f", {', '.join(p['in_use'])}" if p["in_use"] else ""))
 
     def song_row(s: dict[str, Any]) -> dict[str, Any]:
         path = svc().sounds.library.root / f"{s['id']}.mp3"

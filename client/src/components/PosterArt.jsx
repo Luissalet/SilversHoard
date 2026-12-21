@@ -30,7 +30,7 @@ export default function PosterArt({ data }) {
         <p className="poster-eyebrow">{t("poster_trainer")}</p>
         <h1>{data.trainer.name}</h1>
         {data.trainer.title && <p className="poster-subtitle">{data.trainer.title}</p>}
-        <span className="poster-count">{t("poster_team_count", { n: data.team.length })} · {t("poster_badge_count", { n: data.badges.length })}</span>
+        <span className="poster-count">{t("poster_team_count", { n: data.team.length })}, {t("poster_badge_count", { n: data.badges.length })}</span>
       </div>
       <div className="poster-portrait">
         <div className="poster-halo" aria-hidden="true" />
@@ -62,7 +62,7 @@ export default function PosterArt({ data }) {
     <footer className="poster-provenance">
       <h2>{t("poster_credits")}</h2>
       <div className="poster-source-grid">{data.sources.map((source, i) => <div key={i}>
-        <b>{t(`poster_role_${source.role}`)} · {category(source)}</b>
+        <b>{t(`poster_role_${source.role}`)}, {category(source)}</b>
         <span>{source.title}</span>
         <span>{source.credit || t("poster_artist_unknown")}</span>
         {source.copyright && <span>{source.copyright}</span>}

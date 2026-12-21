@@ -10,26 +10,18 @@ import { loc } from "../loc.js";
 import ModeFields, { useCustomArenas, withEqualLevel } from "../battle/rt/ModeFields.jsx";
 import TeamBenchmark from "../components/TeamBenchmark.jsx";
 import LiveRoom from "./LiveRoom.jsx";
+import Ring from "../components/Ring.jsx";
 import { MusicSelect } from "../battle/SoundControl.jsx";
 
 function SeatEditor({ label, seat, onChange, allowHuman = true }) {
-  const { t, lang, changed, version } = useApp();
-  const list = useTrainers();
+  const { t, changed, version } = useApp();
+  const list = useTrainers([seat.trainer_id]);
   const trainer = list.find((x) => x.id === seat.trainer_id);
-  const [busy, run] = useBusy();
   const [avatarOpen, setAvatarOpen] = useState(false);
   const detail = useLoad(() => seat.trainer_id ? api.call("trainer_get", { id: seat.trainer_id }) : Promise.resolve(null), [seat.trainer_id, version]);
   const current = detail.data?.id === seat.trainer_id ? detail.data : null;
-  const previewSpecies = current?.team_pool?.length > 6
-    ? (seat.team_indices ?? current.team_pool_indices ?? [0, 1, 2, 3, 4, 5]).map((i) => current.team_pool[i]?.species).filter(Boolean)
-    : trainer?.species || [];
-  const randomTrainer = () => run("rnd", async () => {
-    const tr = await api.call("trainer_random", {});
-    changed();
-    onChange({ ...seat, trainer_id: tr.id, team_indices: undefined });
-  });
   return (
-    <div className="panel silver-seat space-y-3">
+    <div className="silver-seat space-y-2">
       <div className="flex items-center gap-2">
         <h2 className="flex-1">{label}</h2>
         {allowHuman && (
@@ -39,16 +31,7 @@ function SeatEditor({ label, seat, onChange, allowHuman = true }) {
           </div>
         )}
       </div>
-      <div className="silver-seat-preview">
-        <Avatar url={trainer?.avatar_url} name={loc(trainer, lang)} size={136} />
-        <div className="min-w-0"><b className="silver-seat-name">{loc(trainer, lang) || t("choose_trainer")}</b><TeamStrip species={previewSpecies} size={40} /></div>
-      </div>
-      <TrainerSelect value={seat.trainer_id} onChange={(v) => onChange({ ...seat, trainer_id: v, ai_level: undefined, ai_style: undefined, team_indices: undefined })} label={t("trainer")} />
-      <div className="flex flex-wrap gap-2">
-        <Busy busy={busy.rnd} className="btn btn-sm" onClick={randomTrainer}>{t("random_trainer")}</Busy>
-        {trainer && <a className="btn btn-sm" href={`#/entrenador/${trainer.id}`}>{t("open")}</a>}
-        {trainer && <button type="button" className="btn btn-sm" onClick={() => setAvatarOpen(true)}>{t("change_avatar")}</button>}
-      </div>
+      {trainer && <button type="button" className="btn btn-sm btn-ghost" onClick={() => setAvatarOpen(true)}>{t("change_avatar")}</button>}
       {detail.error && <ErrorBox error={detail.error} onRetry={detail.reload} />}
       {current?.team_pool?.length > 6 && <TeamSelection pool={current.team_pool} value={seat.team_indices ?? current.team_pool_indices} onChange={(team_indices) => onChange({ ...seat, team_indices })} />}
       {avatarOpen && trainer && <AvatarDialog key={trainer.id} trainer={trainer} onClose={() => setAvatarOpen(false)} onSaved={changed} />}
@@ -88,28 +71,25 @@ function SingleBattle({ session }) {
   const both = !p1.human && !p2.human;
   return (
     <div className="space-y-3">
-      <div className="silver-matchup grid gap-3 lg:grid-cols-2">
+      <Ring p1={p1} p2={p2} onP1={setP1} onP2={setP2} labels={[t("side_a"), t("side_b")]} />
+      <div className="silver-ring-foot">
+        <Busy busy={busy.start} className="btn btn-primary" disabled={!p1.trainer_id || !p2.trainer_id || [p1, p2].some((s) => s.team_indices && s.team_indices.length !== 6)} onClick={start}>
+          <Icon d={ICONS.play} size={14} /> {both ? t("watch_battle") : t("start_battle")}
+        </Busy>
+        <span className="help">{both ? t("mode_watch") : p1.human && p2.human ? t("mode_hotseat") : t("mode_play")}</span>
+        <span className="h-crece" />
+        <button type="button" className="btn" onClick={() => { setP1(p2); setP2(p1); }}>{t("swap_sides")}</button>
+      </div>
+      <div className="grid gap-x-6 gap-y-3 md:grid-cols-2">
         <SeatEditor label={t("side_a")} seat={p1} onChange={setP1} />
         <SeatEditor label={t("side_b")} seat={p2} onChange={setP2} />
       </div>
       <div className="panel space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={t("format")}><FormatSelect id="battle-format" value={format} onChange={setFormat} /></Field>
-          <div className="space-y-1">
-            <span className="label">{t("mode")}</span>
-            <p className="help">{both ? t("mode_watch") : p1.human && p2.human ? t("mode_hotseat") : t("mode_play")}</p>
-          </div>
-        </div>
+        <Field label={t("format")}><FormatSelect id="battle-format" value={format} onChange={setFormat} /></Field>
         <ModeFields t={t} mode={mode} onMode={setMode} timeLimit={timeLimit} onTimeLimit={setTimeLimit} level={equal} onLevel={setEqual} arena={arena} onArena={setArena} />
         <MusicSelect lang={lang} />
         <button type="button" className="btn-link" onClick={() => setMore((m) => !m)}>{more ? t("less_rules") : t("more_rules")}</button>
         {more && <RulesFields rules={rules} levelRules={levelRules} onRules={setRules} onLevelRules={setLevelRules} />}
-        <div className="flex flex-wrap gap-2">
-          <Busy busy={busy.start} className="btn btn-primary" disabled={!p1.trainer_id || !p2.trainer_id || [p1, p2].some((s) => s.team_indices && s.team_indices.length !== 6)} onClick={start}>
-            <Icon d={ICONS.play} size={14} /> {both ? t("watch_battle") : t("start_battle")}
-          </Busy>
-          <button type="button" className="btn" onClick={() => { setP1(p2); setP2(p1); }}>{t("swap_sides")}</button>
-        </div>
       </div>
     </div>
   );
@@ -264,7 +244,7 @@ function CupList() {
         {cups.map((c) => (
           <a key={c.id} href={`#/copa/${c.id}`} className="row-item">
             <span className={`chip cup-row-status ${c.status === "done" ? "chip-ok" : c.status === "active" ? "chip-accent" : ""}`}>{t(`cup_status_${c.status}`)}</span>
-            <span className="min-w-0 flex-1 trunc"><b>{loc(c, lang, "title")}</b> <span className="help">· {t("cup_entrants_n", { n: c.entrants.length })} · {t("cup_played", { n: c.played, total: c.total })}</span></span>
+            <span className="min-w-0 flex-1 trunc"><b>{loc(c, lang, "title")}</b> <span className="help">· {t("cup_entrants_n", { n: c.entrants.length })}, {t("cup_played", { n: c.played, total: c.total })}</span></span>
             {c.champion_name && <span className="help trunc">{t("cup_champion")}: <b>{c.champion_name}</b></span>}
             <Rel ts={c.updated_at} />
           </a>
@@ -332,7 +312,6 @@ export default function Combatir({ query }) {
       <div className="page-head">
         <div className="min-w-0">
           <h1>{t("nav_battle")}</h1>
-          <p className="help">{t("battle_page_help")}</p>
         </div>
       </div>
       {(ov?.live_battles || []).length > 0 && (

@@ -5,7 +5,7 @@ import { applyLevelRules, buildFormatId, dexNum, exportTeam, importTeam, randomT
 import { Match, phaseOf, viewLines } from "../../../engine/src/match.mjs";
 import Arena from "../battle/Arena.jsx";
 import Controls from "../battle/Controls.jsx";
-import { makeSprites, TYPE_COLORS, typeName } from "../battle/dex.js";
+import { makeSprites, TYPE_COLORS, TYPE_INK, typeName } from "../battle/dex.js";
 import { useBattlePlayer } from "../battle/player.js";
 import { battleEnd } from "../audio.js";
 import { playT } from "./strings.js";
@@ -262,7 +262,7 @@ function Challenge({ data, lang, setLang, t }) {
       <div className="p-wrap">
         {header}
         <div className="panel p-between">
-          <img src={avatarSrc(sprites, opp.avatar)} alt="" className="p-avatar pixelated" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+          {opp.avatar && <img src={avatarSrc(sprites, opp.avatar)} alt="" className="p-avatar pixelated" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
           <b>{t("next", { name: opp.name })}</b>
           {opp.dialogue?.intro && <p className="p-quote">“{opp.dialogue.intro}”</p>}
           {allowed === "choose" && <ModePicker t={t} value={pick} onChange={setPickSaved} />}
@@ -323,7 +323,7 @@ function Challenge({ data, lang, setLang, t }) {
       <div className="p-grid">
         <section className="panel space-y-3">
           <div className="p-leader">
-            <img src={avatarSrc(sprites, leader.avatar)} alt="" className="p-avatar pixelated" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            {leader.avatar && <img src={avatarSrc(sprites, leader.avatar)} alt="" className="p-avatar pixelated" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
             <div className="min-w-0">
               <span className="help">{daily ? t("daily_rivals") : kind === "gym" ? t("leader") : t("trainer_intro")}</span>
               <h2>{leader.name}</h2>
@@ -332,7 +332,7 @@ function Challenge({ data, lang, setLang, t }) {
           </div>
           {leader.dialogue?.intro && <p className="p-quote">“{leader.dialogue.intro}”</p>}
           <div className="flex flex-wrap gap-1.5">
-            {kind === "gym" && target.type && <span className="b-type" style={{ background: TYPE_COLORS[target.type] || "#777" }}>{typeName(target.type, lang)}</span>}
+            {kind === "gym" && target.type && <span className="b-type" style={{ background: TYPE_INK[target.type] || "#777" }}>{typeName(target.type, lang)}</span>}
             <span className="chip">{t("format")}: {info.name || fid}</span>
             {levelRules.level && <span className="chip">{t("level_fixed", { n: levelRules.level })}</span>}
             {levelRules.level_cap && <span className="chip">{t("level_cap", { n: levelRules.level_cap })}</span>}
