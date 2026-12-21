@@ -91,5 +91,5 @@ def test_settings_and_catalogue(call, client):
     names = {t["name"] for t in cat["tools"]}
     assert {"battle_start", "battle_choose", "challenge_start", "export", "import", "tournament_start", "canon_install"} <= names
     for t in cat["tools"]:
-        assert len(t["description"].split("\n")[0]) <= 110
+        assert t.get("x-common") or len(t["description"].split("\n")[0]) <= 110   # the family's own tools are described in its library
     assert client.post("/api/agent/call", json={"name": "silver_overview", "arguments": {}}).status_code == 401

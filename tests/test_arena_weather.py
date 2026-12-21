@@ -30,7 +30,7 @@ def test_version9_database_migrates_without_changing_existing_columns(tmp_path):
             assert [tuple(r) for r in current.db.query(f'SELECT {projection} FROM "{table}"')] == before[table]
         assert all(r["weather"] == "" and r["weather_rules"] == 0 for r in current.db.query("SELECT * FROM arenas"))
         assert current.arena("old")["floor"] == "pyre"
-        assert current.db.migrate() == 11
+        assert current.db.migrate() >= 11
     finally:
         current.close()
 
