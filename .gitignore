@@ -1,11 +1,7 @@
 node_modules/
 dist/
-# Custom trainer images and their source/prepared references; other assets remain versionable.
-/data/avatars/
-/data/avatar_refs/
-/data/style_refs/
-/data/cache/style_prepared/
-/data/cache/pose_refs/
+# What a person keeps in the app
+/data/
 venv/
 .venv/
 __pycache__/
