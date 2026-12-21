@@ -458,7 +458,6 @@ Root saw fresh Main native replay at20.0s after ending30s and stepping back twic
 
 Own Main QA processes stoppedexit0,ports59014/59015off,own2tabsclosed andtemporaryleasesreleased. The shared Silver app was observed down and was left stopped. Foreign.gitignore and untracked files outside explicitly rebuilt static outputs remain intact; no push. The five current-delivery paragraphs are documentation only. Authorities: Main106-current-delivery-root-v1/{integration-receipt,build-receipt,readers128-receipt,documentary-close}.json and qa-main106-fresh-consumers-root-v1/data-and-visible-consumer-result.json under research-inbox/silver-portraits1372.1372 stays open; re-export old HTML.
 
-
 ## Source106 S candidate
 
 30 reviewed S expressions complete16 per normal/shiny palette with published Normal2 exact. Root read author/independent MDs, saw six whole contexts, eight literal grey/magenta halves and both final16 grids. A full-sheet view appeared to omit eyes; the literal halves and192 exact region checks resolve that observation without changing art or asserting a cause. Native40 silhouette/camera/orientation/frame stay fixed. Own505figure/92eye/25iris,28 material edges and12 legitimate corneal greens are preserved; no global shiny LUT. Crying has6 contact samples plus two complete8px physical drops,16 exterior alpha samples per palette; Teary15internal. Separate underlying body and water retain full source/credit ancestry.
@@ -466,7 +465,6 @@ Own Main QA processes stoppedexit0,ports59014/59015off,own2tabsclosed andtempora
 Source totals390registry/36,031bindings/34,786PNG/15activepacks;2,182 complete palette sets,746 partial,10 absent. Of1,469 forms,1,091 have both palettes complete;378 forms and10,977 possible bindings remain incomplete. This is coverage, not global art approval. All previous registry objects/mappings/sources/aliases and15 former active physical packs remain exact.32 current readers reproduce51,200RGBA;28 portrait tests pass. MCP validates teams before isolated writes;900ticks/time and saved-input replay match. Fresh standalone verifies70,808binaries/40chunks/zero inline pictures and32 exact S HTTP responses. Source104 builds/full suites are retained; no106frontend change. S visible checks and formal review/integration pending at this commit.
 
 M105 visible checks are separately complete: native paused0/5s and HTML coldVS plus one human round ending naturally KO54.033s. The queued move becomes Max Guard0 after Dynamax0, with alive expiry18 and rival21; no human normal Confuse Ray claim. Actual final HUD blobs match installed shinySad and normalJoyous PNGs. HUD native40/display96, assignedBalls18; app consoleempty, HTML Zotero extension errors noted. Own105services stoppedexit0/ports59010–11off. Authorities: qa105-UnownM-data-consumer-root-v1/data-and-visible-consumer-result.json and Source106-UnownS-actual-compile-root-v1 under research-inbox/silver-portraits1372. Main100 unchanged.
-
 
 ## Source105 M candidate
 
@@ -476,13 +474,11 @@ Registry388/bindings36,001/PNG34,756/15 active packs; coverage2,180 complete pal
 
 28 portrait tests pass. MCP validates both teams before two isolated writes, native900ticks/time matches saved-input replay, and the new standalone carries70,778 verified binaries/40chunks/zero inline images plus32 exact M HTTP responses. Builds/full737 Python+675 engine passes belong to104 with data103;105 only changes portrait data. Reused104 builds have their own native/HTML visible confirmation. Main100 remains unchanged; formal review/integration pending. Receipts: Source105-UnownM-actual-compile-root-v1 and qa105-UnownM-data-consumer-root-v1 under research-inbox/silver-portraits1372.
 
-
 ## Source104 VS confirmation
 
 Missing offline trainer images previously decoded as a transparent1px placeholder, taking priority over the correct PMD face. The trainer adapter now returns an empty missing value. A real regression was red before the correction and green afterwards. The first full engine run exposed an older expectation for that placeholder; updating this intentional contract yields675 passed/one skipped. Full Python passes737/eleven skipped; app/play builds pass.
 
 ROOT saw a cold standalone VS with both shiny/normal Determined N portraits when the deliberately missing trainer was not embedded, a cached Cynthia trainer preserved at390px, and a native replay paused2.8s with reacting40px portraits displayed96 and assigned Balls18. Two new exports verify70,748 binary payloads/40chunks plus ten genuinely cached inline pictures each. Source103 original export is retained. The separate desktop human round ends naturally KO36.633s, with human Protect26.1 and Dynamax26.7, rival Dynamax3 and alive expiry21; a Recover attempt after KO found no control and is not a healing proof. The first screenshot only caught entering cards and is not settled VS evidence. Viewport reset; no MP4/import/global art approval. Full receipts: research-inbox/silver-portraits1372/qa104-avatar-fallback-root-v1. Main100 remains delivered; review/integration pending.
-
 
 ## Source103 Unown N candidate
 
@@ -492,29 +488,15 @@ One existing builder call adds30 bindings, preserving two published Normal prior
 
 MCP imports and validates both N Custom teams before two isolated writes. One900-tick native round matches its saved-input summary. One fresh HTML (`QA103-N---Silver.html`, SHA1e2b4ab6eda33ac8d5442d84bfc6e6e643acbe256a0888af7d501e98d3f90ea6) verifies70,748 binaries,40chunks,zero inline fallback entries and32 actual N portrait HTTP responses. UI entries reuse the completed101 build; no new build or browser playback is claimed here. The adapted runner retained a102 status label; only that label was corrected with its original saved and all other fields exact. No phase was repeated.
 
-Own servicePID45096 stopped gracefully; exec63762 returned0,59008 is off and its two leases are released. Main100 remains unchanged;101 cold-first-VS app/HTML/mobile inspection and formal review/integration are pending. Authority: `D:/LocalAI/research-inbox/silver-portraits1372/qa103-UnownN-data-consumer-root-v1/data-consumer-result.json`.
-
-
 ## Source102 later data consumer check
 
 The isolated MCP route imports and validates both Unown F Custom teams before two trainer writes. One native battle ends naturally at900ticks/time and its saved-input replay reproduces the exact summary. A single new HTML (`QA102-N---Silver.html`, SHA3b9b0a58e9ab5ce7db6c3787b41e84b9c78ca6ff7e3c570a8289343668ee5252) verifies all70,718 binary assets, forty chunks, zero inline fallback entries and32 actual portrait HTTP responses. This includes both published Normal priorities and allthirty new F expressions, independently of an optional sprite cache.
-
-App/play entry files are exact to the previously completed101 builds, so no rebuild was run. No new browser playback, first-VS or mobile visual check is claimed. The single isolated service PID49512 stopped gracefully through STOP, exec79654 returned0,59006 is off and its two temporary leases are released. Main100 remains unchanged. Authority: `D:/LocalAI/research-inbox/silver-portraits1372/qa102-UnownF-data-consumer-root-v1/data-consumer-result.json`. Earlier candidate wording records the state before this check.
-
 
 ## Source102 Unown F art candidate
 
 F has sixteen expressions per normal/shiny palette in the isolated source. Four pilots and24 other expressions remain as independently received; Crying uses the exact ClaudeV2 pair approved at1855 revision3. Its17 changes perpalette comprise12 completed tear outlines andfive ownNormal restorations; the old claim that the entire water trail stays unchanged is corrected in the receipt. Two inner water samples and two complete physical drops remain. The Root12 alternative is preserved outside product and is not selected.
 
 Two literal native160 atlases add30 bindings through one call to the unchanged builder, retaining both published Normal priorities. All35,911 prior bindings,382 registry objects, source objects and aliases remain exact, and all15 previous active packs remain physically available. Source totals:384 records,35,941 bindings,34,696 distinct PNGs,15 active packs;2,176 complete sets,752 partial and10 absent. These are coverage counts, not catalogue-wide quality approval. All32 fresh actual reader checks and28 portrait/alias/flip tests pass. Full737 Python and674 engine passes and app/play builds belong to the earlier101 code check with100 portrait data, not a rerun against102.
-
-Root saw both complete16-expression context sheets. Seventeen complete provenance documents, source objects, credit lineage and earlier flags are retained in `art/portraits/reviewed102-provenance.json`; no new licence or recovered historical alpha is inferred. Main100 remains delivered. No new102 MCP/browser/HTML execution is claimed, and the separate101 cold-first-VS app/HTML/mobile inspection is pending. Evidence: `D:/LocalAI/research-inbox/silver-portraits1372/Source102-UnownF-actual-compile-root-v1/receipt.json`.
-
-
-## Source101 pending VS preload verification
-
-The renderer now waits for the exact form/shiny Determined portraits to decode before the intro. Two regression tests distinguish decoded readiness from onload and verify error fallback. Full Python and engine suites and app/play builds pass. MCP validates two Custom teams before their isolated writes; the native round reaches 900 ticks/time with saved-input summary parity. One fresh HTML verifies 70,688 binaries, forty chunks, zero inline entries and 96 portrait HTTP responses. Root saw both native HUD portraits and body sprites at replay 11s. Computer Use then stopped because it could not verify the browser URL; cold first-VS cards, human HTML play and narrow-viewport inspection are not claimed. All twenty Source100 art/data files remain exact, and Main100 stays delivered. Evidence: `D:/LocalAI/research-inbox/silver-portraits1372/qa101-intro-preload-root-v1/resume-nov2-result.json`. The isolated services stopped gracefully; 59004/59005 are off.
-
 
 ## Main100 current delivery
 
@@ -527,7 +509,6 @@ Exact assets and unchanged code retain the consumed source QA below:26 existing 
 Initial HTML sample namedlive was intro0.00s with Normal HUDs and an unpainted right VS picture; it is kept diagnostically, not used to approve full VS readiness. Actual accepted human actions were Dynamax/MaxGuard0.0s; no landed humanConfuseRay or healing claimed. A lateRecover attempt found no control after KO. Logs show K/J returning to normal size18.0/21.0s while the round continues. No human live pause, result import, reroll, state injection or new full lifecycle animation review. Appconsole empty; HTML one Zotero extension64MiB error.
 
 Authority:qa-main100-delivery-root-v1.json and qa-source100-delivery-root-v1.json. Source QA tabs/services closed,59002/59003 off and temporary leases released. Main foreign.gitignore and untracked list preserved; merge lease released after documentary closure. Task1372 remains open for completion and historical art review. Re-export older HTML. Earlier candidate/delivery passages remain historical.
-
 
 ## Source100 candidate
 
@@ -543,7 +524,6 @@ The first HTML image originally namedlive was actually VS intro at0.00s with pub
 
 Own tabs and services closed gracefully,59002/59003 off and four temporary leases released. Authority:qa-source100-delivery-root-v1.json. Main99 remains delivered pending exact formal review/integration. F4 is received separately with26 still outside this batch. Task1372 stays open; re-export older HTML after integration.
 
-
 ## Main99 current delivery
 
 Source99 productbe2db7ce7969f5d951fe34a3c644b7667cc1baa8,21 exact reviewed files, is integrated after task1372 revision43 approval. Thirty-two fresh actual Main readers reproduce30 new Unown I expressions and two published Normal keepers in PNG/RGBA. Main UI entry files equal the Source88 builds reused by Source99. No new Main build, battle, export or live UI is claimed.
@@ -553,7 +533,6 @@ The library contains376 records,35,821 mappings,34,576 PNG and15 packs:2,168 com
 Exact source data and unchanged code retain the consumed QA below:26 tests,900tick native/time with replay parity, HTML70,598 binaries/40chunks/zero inline and32HTTP. Root saw native paused replay5s with Dizzy N/S and600/600 HP, and an ordinary human HTML live sample16s with Shouting N/S,332/600 and600/600 HP, both Dynamax. Four actual cached instances match native40/display96, assigned Balls18 and HP/aria. Capture parts are not atomic; no human pause, KO, replay import or new complete transformation lifecycle is claimed. App console empty; HTML one Zotero extension64MiB error. Preparation, collection and initial aria locator incidents remain explicit below, without being mistaken for reruns or gameplay defects.
 
 Authority:qa-main99-delivery-root-v1.json and qa-source99-delivery-root-v1.json. Own QA tabs/services are closed,59000/59001 off and temporary leases released. Task1372 remains open for completion and historical art review. Re-export older HTML. Earlier candidate/delivery passages remain historical.
-
 
 ## Source99 candidate
 
@@ -567,7 +546,6 @@ Root saw native finished replay paused at5s: new Dizzy N/S, both Dynamax,600/600
 
 Own tabs and two services closed gracefully,59000/59001 off and four temporary leases released. Authority:qa-source99-delivery-root-v1.json. Two QA preparation filename errors and one test collection path error occurred before their respective executions; these are recorded without turning them into compiler/test reruns. Main97 remains delivered pending exact formal review/integration. Task1372 stays open. Re-export older HTML after integration.
 
-
 ## Main97 current delivery
 
 Source97 product8f6f79e6d3a3c938d083f36d83d5dfcf5aa85422,21 exact reviewed files, is integrated after approval at task1372 revision42. Thirty-two fresh actual Main readers reproduce the PNG and RGBA of30 new Unown D expressions and two retained published Normal portraits. Both Main UI entry files equal the tested entries reused by Source97. No new Main build, battle, export or live UI is claimed.
@@ -577,7 +555,6 @@ The library contains374 records,35,791 mappings,34,546 PNG descriptors and fifte
 Exact assets and unchanged code retain the source evidence below:26 existing tests, one900tick native battle and saved-input summary parity, a complete70,568binary/40chunk/zero-inline HTML and32 HTTP checks. Root saw native Dizzy N/S at5s and a live human HTML sample with shiny Dizzy and the retained normal-colour Normal portrait. Four cached instances match native40/display96, assigned Balls18 and HP/aria. These are separate non-atomic observations; no successful human HTML pause, KO, replay import or new complete transformation lifecycle is claimed. App console is empty; HTML records one Zotero extension64MiB error.
 
 Authority:qa-main97-delivery-root-v1.json and qa-source97-delivery-root-v1.json. Source QA services and tabs are closed and four temporary leases released. Task1372 remains open for catalogue completion and historical quality review. Unown I proposals remain outside Main97. Re-export older HTML to receive these portraits. Earlier candidate and delivery passages remain historical.
-
 
 ## Source97 candidate
 
@@ -591,7 +568,6 @@ Root saw the complete native replay paused at5s with both new Dizzy portraits an
 
 Authority:qa-source97-delivery-root-v1.json. Main96 remains delivered until exact formal review/integration. Unown I Happy remains a separate local repair proposal and is outside this delivery. Task1372 stays open. Re-export older HTML after integration; earlier passages retain their historical scope.
 
-
 ## Main96 current delivery
 
 Source96 product cdbfb046e1ce5743368d43d3064c5384f6941e10, twelve exact reviewed files, is integrated after approval at task1372 revision41. Thirty-two fresh actual Main reader checks reproduce the expected PNG and RGBA of all Rapid Strike Gigantamax Urshifu expressions, N and S. Both existing Main UI entry files equal the tested entries reused by Source96. No new Main build, battle, export or live UI is claimed.
@@ -599,7 +575,6 @@ Source96 product cdbfb046e1ce5743368d43d3064c5384f6941e10, twelve exact reviewed
 There are372 records,35,761 mappings,34,516 PNG descriptors and fifteen packs:2,164 complete sets,764 partial and ten absent. Every earlier mapping is retained. The unchanged code and exact assets preserve the actual source evidence below:26 tests, one900tick native battle with saved-input parity, complete70538binary/40chunk/zero-inline HTML,32HTTP checks and whole native/HTML visual samples. The human HTML sample is live, not successfully paused or terminal. No new full transformation lifecycle, KO or replay import is claimed. App console is empty; HTML records one Zotero extension64MiB error.
 
 Authority:qa-main96-delivery-root-v1.json and qa-source96-delivery-root-v1.json. Both source QA services and tabs are closed; four temporary leases are released. Portrait task1372 remains open and this delivery does not certify catalogue-wide art quality. The four Unown D pilots and pending letter work remain outside Main96. Re-export older HTML to receive the new portraits. Earlier candidate and delivery passages remain historical.
-
 
 ## Source96 candidate
 
@@ -611,7 +586,6 @@ Actual source validation: one unchanged data-builder invocation,26 existing test
 
 Root saw the complete native replay paused at five seconds with both Gigamax Dizzy portraits, and a separate ordinary human HTML live sample with shiny Pain and normal Shouting during Gigamax. Four actual cached PNGs match installed bytes at native40/display96; assigned Balls display at18 and HP/aria agree. The live capture parts are separate, not atomic. Observer keyboard calls failed, so no successful HTML pause, terminal KO, replay import or new full transformation lifecycle is claimed. App console is empty; HTML retains one Zotero extension64MiB error. Both own tabs and services are closed gracefully,58996/58997 are off, and four QA leases are released. Authority:qa-source96-delivery-root-v1.json. Main93 remains delivered until exact formal review/integration. Re-export older HTML after integration. Earlier passages are historical.
 
-
 ## Main93 current delivery
 
 Source93 product cf376535835718bed13c67c26936561a2ee6bc2d, comprising forty exact reviewed files, is integrated after approval at task 1372 revision 40. Fresh Main readers confirm 101 new shiny portraits and seventeen retained Normal portraits against their expected PNG and RGBA bytes. Both existing Main UI entry files equal the tested files reused by Source93. No new Main build, battle, export or live UI is claimed.
@@ -619,7 +593,6 @@ Source93 product cf376535835718bed13c67c26936561a2ee6bc2d, comprising forty exac
 The unchanged code and identical assets preserve the actual Source93 evidence below: 26 tests, one 900-tick native battle and saved-input parity, a full-library HTML containing 70,506 binaries in forty chunks with no inline assets, 118 HTTP checks, and complete native/HTML visual samples. The human HTML sample is paused, not a terminal game. Its console includes one Zotero extension error concerning the 64 MiB message limit. Authority: qa-main93-delivery-root-v1.json with qa-source93-delivery-root-v1.json.
 
 There are 370 records, 35,729 mappings, 34,484 PNG descriptors and fifteen active packs; 2,162 complete sets, 764 partial and twelve missing. All earlier mappings remain exact. Seven shiny sets now have all sixteen expressions: Ariados, Dustox, Illumise, Makuhita, Politoed, Slakoth and Staryu. The other ten sets in the batch remain partial. Five Makuhita backgrounds without authentic foreground retain their old field and explicit HOLD; other historical background HOLD cases remain outside this batch. The independent 34-pixel oral fix resolves the one held V4 material region without rewriting the original author submission or its vote. Catalogue task 1372 remains open, with no global anatomy or art approval. Re-export earlier HTML to receive these portraits. Older candidate and Main91 notes below are historical snapshots.
-
 
 ## Source93 candidate
 
@@ -633,7 +606,6 @@ Root saw the complete native replay at five seconds and one ordinary human HTML 
 
 Authority: qa-source93-delivery-root-v1.json. Both own tabs and services are closed gracefully, ports 58994/58995 are off and four QA leases are released. Main91 remains delivered until formal Source93 review and integration. Existing HTML needs re-export after integration. Catalogue task 1372 remains open; older notes below are historical snapshots.
 
-
 ## Main91 current delivery
 
 Source91 product 863547db2590c88b841e403a76e36030ff435146, comprising 166 exact reviewed files, is integrated after approval at task 1372 revision 39. Main's fresh reader checks cover 564 corrected portraits, 143 retained Normal selections and six existing derived selections: 713 exact PNG checks, with RGBA checks on the 707 direct/Normal cases. Both existing Main UI entry files equal the tested files reused by Source91. No new Main build, battle, export or live UI is claimed.
@@ -641,7 +613,6 @@ Source91 product 863547db2590c88b841e403a76e36030ff435146, comprising 166 exact 
 The actual Source91 evidence below remains applicable through identical assets and unchanged code: 26 tests, one 900-tick native battle and saved-input parity, a full-library HTML containing 70,405 binaries in 40 chunks with no inline assets, 707 HTTP checks, and complete native/HTML visual samples. The human HTML sample is paused, not a terminal game; its console includes one Zotero extension error concerning the 64 MiB message limit. Authority: qa-main91-delivery-root-v1.json with qa-source91-delivery-root-v1.json.
 
 There are 355 records, 35,628 mappings, 34,383 PNG descriptors and 15 active packs; 2,155 complete sets, 771 partial and twelve missing. The 570 changed mappings comprise 564 direct background replacements and six existing derived selections; no mapping is added. Original foregrounds, alpha, hidden RGB and 143 Normal selections are preserved. The 451 earlier cases without historical foregrounds and fifty other frozen legacy backgrounds remain HOLD. Claude89 material repairs are not installed. Catalogue task 1372 remains open, with no global anatomy or art approval. Re-export earlier HTML files to receive the corrected assets. Earlier candidate and Main88 notes below are historical snapshots.
-
 
 ## Source91 candidate
 
@@ -655,7 +626,6 @@ Root saw the complete native finished replay at5s and a separate ordinary human 
 
 Authority: qa-source91-delivery-root-v1.json. Both own tabs and services are closed gracefully;58992/58993 are off and four QA leases released. Main88 remains the delivered product until the exact Source91 review and integration. Existing standalone HTML needs re-export. The catalogue task1372 remains open. Older candidate/delivery notes below are historical snapshots.
 
-
 ## Main88 current delivery
 
 The exact29-file Source88 product is approved at1372 revision38 and integrated. Main reads96 target portraits plus six published Normal selections byte-exact; existing Main app/play entry files equal the fresh Source88 builds. Source's18 tests, native5400-tick battle/replay, whole-library70405-binary HTML and humanKO8188/272.9333s remain source evidence, reused through identical assets and unchanged code. No new Main battle, export, live UI or build is claimed.
@@ -663,7 +633,6 @@ The exact29-file Source88 product is approved at1372 revision38 and integrated. 
 Authority: qa-main88-delivery-root-v1.json.355 records,35,628 mappings,34,383 PNGs,15packs;2,155 complete sets,771 partial,twelve missing.45 shiny additions and15 normal replacements are delivered; six published Normal selections retain priority. Fifty other frozen background cases remain HOLD. BG91's564 accepted compositions and Claude89's pending repairs are not installed here. Existing HTML requires re-export. Catalogue1372 stays open.
 
 **Historical Source88 preparation and Main87 notes follow.** Their candidate/pending wording records earlier observations.
-
 
 ## Source88 candidate
 
@@ -675,7 +644,6 @@ One ordinary human HTML round ends by natural KO at8188ticks/272.9333s. All thre
 
 Automatic HTML AX observation hit a64MiB limit; ordinary UI actions continued with bounded visible-DOM/cache CDP reads. App console is empty; HTML retains a Zotero extension error. Two own tabs and services are closed gracefully,58990/58991off,four QA leases released. Authority: qa-source88-delivery-root-v1.json. Main87 remains delivered pending formal review/integration. Fifty other frozen legacy-background cases remain HOLD; BG91 and Claude89 are separate proposals. Catalogue quality/coverage is not complete.
 
-
 ## Main87 current delivery
 
 **30 October 2026.** Product0b82ba47cfd45b075bfcb9ec4b25773b12b320ea integrates the exact28 paths approved by two peers at1372 revision37. This delivers the Source87 selections described below:352 records,35,583 mappings,34,338 PNGs,fifteen packs;2,152 complete sets,774 partial and twelve missing. All28 physical files match the reviewed source. Foreign Main changes remain preserved.
@@ -685,7 +653,6 @@ Fresh Main checks use its actual PmdPortraits module:112 target selections and s
 Authority: qa-next87-main-delivery-root-v1.json. Own source QA services/tabs are closed, no Main services/tabs were started, and the build-only static lease is released. Task1372 remains open for774partial/12missing sets and historical quality. Claude88's60 accepted proposals are OUT only, pending separate compilation and delivery. The55legacy-background cases remain HOLD. Re-export existing HTML to receive these assets.
 
 **Historical Source87 preparation and Main86 delivery.** Candidate/pending wording below records earlier observations and does not describe the current Main87 integration.
-
 
 ## Source87 candidate
 
@@ -698,7 +665,6 @@ One ordinary human HTML round ends naturally at tick2,888 (96.2667s), S0/N404. B
 ROOT and an independent observer inspect eight actual captures, sixteen cached40px portraits displayed96px and four assigned Luxury/Dive Ball icons displayed18px. Native tick300 shows S Normal/N Determined. Ordinary Urshifu only has published Normal/Determined; requested Dizzy/Pain/Sad/Joyous may correctly fall back to Normal. HTML evidence comprises two human pauses, KO and a finished replay view, not sixteen emotions live. App console is empty; HTML has one Zotero-extension64MiB error, with no Silver-origin error observed.
 
 Own two tabs are closed, all six captured service/wrapper identities are absent, ports58988/58989 are off and four QA leases released; eleven permanent portrait leases remain. Original prewrite fixture failure and the reviewed false-default continuation are preserved. Authority: qa-source87-delivery-root-v1.json; consumer evidence is Source87, not new Main QA. No G-Max One Blow attack, MP4, native HTML replay or global art approval is claimed. The55 frozen background cases remain HOLD. Re-export existing HTML after delivery to acquire new assets.
-
 
 ## Main86 current delivery
 
@@ -752,13 +718,11 @@ Two exact technical reviews approved 53cb2bc52ced7bba520593440ee521f026961ea6 af
 
 The single human HTML round ends at348ticks/11.6s: ConfuseRay0 misses1.2; Dynamax1.1; MaxStrike2.0 hits through Protect3.0 for5%; MaxGuard7.3 is use-only. KO precedes time expiry, with no Recover/BodySlam evidence. Public code is decoded only, without import/native HTML replay/MP4. Final authority:qa-next84-main-delivery-root-v1.json SHAebbbed174b7968a3090072337c814cd961b05f4dc468764155e867afe6b8af36. Own two tabs, six pinned process identities and four QA leases are closed;58978/58979off, nine permanent portrait leases retained. Re-export older HTML. Gameplay and functions remain intact; catalogue completion and historical quality review continue. Earlier source/Main notes retain their scope.
 
-
 **Source84 portrait candidate (29 October 2026; integration pending).** Victreebel shiny now has sixteen expressions, preserving its published Normal and all earlier normal artwork. Fifteen new mappings and PNGs bring the source library to 2,141 complete sets, 782 partial and fifteen missing; 35,443 mappings, 34,198 PNGs and fifteen packs. Full source objects, material plans, component credits and independent reviews are retained in `reviewed84-provenance.json`. This does not certify catalogue-wide art quality.
 
 The portrait/export area passes 38 Python and sixteen frontend checks; app/play builds pass in 6.75/10.24s. MCP exposes 196 tools and validates both Custom teams before trainer writes. One saved native battle and its input replay reach KO at 780 ticks, with living Dynamax expirations at 630/634. Two paused app views and three actual human HTML views verify ten cached PNGs, native40/display96, assigned Luxury/Dive Balls18 and settled HP bars. The standalone HTML contains 70,220 binary assets, forty chunks and zero inline assets.
 
 The single human HTML round ends by KO at 361 ticks/12.0333s: ConfuseRay0 misses1.2; Dynamax1.1; MaxStrike2.0 hits through Protect3.0 for5%; MaxGuard7.7 is use-only. It ends before time expiry, without Recover or BodySlam evidence. Its public code is decoded only. Verification paused for an interview: six own processes and two tabs closed; temporary leases subsequently expired. Console reports were not saved, so no empty-console claim is made. Ports58976/58977 are off. Source authority:`qa-next84-source-delivery-root-v1.json`, SHA`897afc53c2997593668a5595a4f1879db33cf7c72b749f95e88dd6db68aefeee`. Main83 remains integrated until review and fresh Main84 QA. Re-export older HTML after integration. The catalogue and historical quality review remain unfinished; gameplay and functions are unchanged.
-
 
 **Integrated portraits: Main83 (29 October 2026).** Weezing shiny now has all sixteen expressions, retaining its published Normal. Fifteen new mappings and PNGs preserve all earlier normal artwork and the full source objects, material plans, scoped reviews and credits in reviewed83-provenance.json. The library has 2,140 complete sets, 783 partial and fifteen missing; 35,428 mappings, 34,183 PNGs and fifteen packs. These counts do not certify catalogue-wide art quality.
 
@@ -766,20 +730,17 @@ Two exact technical reviews approved 73b34bb9a360c85c7989685c6b05ac7a0d4ae485 af
 
 The one actual human HTML round ends naturally at 991 ticks/33.0333s. ConfuseRay0 misses; Dynamax1.1, MaxStrike2.1 hits3.2, and MaxGuard7.9 is use-only. Both expire alive19.1/21.1; Recover23.3 heals50%23.5 and BodySlam24.6 hits24.8 with paralysis. Public code is decoded only, without import/native HTML replay/MP4. Final Main authority:qa-next83-main-delivery-root-v1.json, SHAdd3002b959e227f01edd10329aad02eb62ffa0aa67823eb2af022c7bf0189589. Both own tabs, six pinned process identities and four temporary leases are closed;58974/58975 are off. Re-export older HTML for these portraits. Gameplay, rules, reader and interface are unchanged. The catalogue and historical quality review remain open. Earlier source/Main passages retain their historical scope.
 
-
 **Source83 portrait candidate (29 October 2026; Main integration pending).** Weezing shiny completes sixteen expressions with its unchanged published Normal. Fifteen new mappings and PNGs retain the earlier normal artwork, 340 registry records, 35,413 mappings and 34,168 PNGs exactly. The source library has 2,140 complete sets, 783 partial and fifteen missing; 35,428 mappings, 34,183 PNGs and fifteen packs. Full material plans, source objects, scoped reviews and component credits remain literal in `reviewed83-provenance.json`. This is no new approval of historical N16 anatomy or catalogue-wide quality.
 
 Fresh source checks pass:38 Python/16 frontend, no skips; app/play builds11.31/17.61s. MCP exposes196tools and validates two Custom teams before trainer writes. The saved native battle and its input replay reach KO at1,763ticks, with two living Dynamax expirations at630/633. Two paused app views and five human HTML views verify fourteen actual cached PNGs, native40/display96, Luxury/Dive Balls18, settled HP ratios and two empty consoles. The new offline HTML verifies70,205binary assets/40chunks/0inline.
 
 The single human HTML round uses ConfuseRay0/Dmax1.1; its MaxStrike3.0 is protected, MaxGuard8.1 is use-only. Both expire alive19.1/21s; Recover23.9 heals50%24.1, BodySlam25.2 misses25.5 and natural KO follows at913ticks/30.4333s. Codes are decoded only, without result import/native HTML replay/MP4. Authority:`qa-next83-source-delivery-root-v1.json`, SHA`25532e062085b4ae8c4bbe664c0eab970d05d6d68b8778191f13de269be0a40b`. Own two tabs, six pinned process identities and four QA leases are closed;58972/58973 are off. Main82 remains integrated until review and fresh Main83 QA. Gameplay, rules, reader and interface are unchanged. Re-export older HTML after integration. The catalogue and historical quality review remain open.
 
-
 **Integrated portraits: Main82 (29 October 2026).** Starmie shiny now has all sixteen expressions, retaining its published Normal. Centiskorch Gigantamax adds Normal, Happy, Crying and Teary-Eyed in its normal palette, and Normal shiny. Twelve normal and fifteen shiny Centiskorch expressions remain unfinished. This delivery adds twenty mappings and PNGs; all earlier portraits and their full provenance remain unchanged. The library has 2,139 complete sets, 784 partial and fifteen missing. These counts do not certify catalogue-wide art quality.
 
 Two exact reviews approved `4465cfc591476df4b6c568157f256d058206554f`. Fresh Main app/play builds pass; four Custom teams validate through MCP before trainer writes. Two saved native battles and their input replays reach KO at 1,000/1,099 ticks, with four living Dynamax expirations. Four paused app views and five human HTML views verify eighteen visible PNGs, assigned Balls, full-height native40/display96 portraits and settled HP bars; three consoles are empty. Both new HTML exports verify all 70,190 binary assets. The two separate human rounds end at 399/605 ticks. Starmie's Max Strike hits, and its own Dynamax expires alive at19s; no ordinary attack or healing is credited in these rounds. Public codes are decoded only.
 
 Final Main authority: `qa-next82-main-delivery-root-v1.json`, SHA`5bb8759ee9443b6b54d7c1ac0f98f7657585b655393bda5821a8baf79cb389c3`. Own QA tabs, services and four temporary leases are closed; the portrait task remains open. Re-export older HTML for these portraits. Gameplay, rules, reader and interface are unchanged. Weezing shiny is reviewed for the next batch, not included here. Earlier source and Main passages retain their historical scope.
-
 
 **Source82 portrait candidate (29 October 2026; Main integration pending).** Starmie shiny completes sixteen expressions with its published Normal retained. Centiskorch Gigantamax adds four normal expressions (Normal, Happy, Crying, Teary-Eyed) and only Normal shiny; twelve normal and fifteen shiny expressions remain unfinished. Twenty-one selected cells produce twenty new mappings and PNGs in three records. All previous337records/35,393mappings/34,148PNG remain exact. Source coverage is2,139complete/784partial/15missing, with35,413mappings/34,168PNG and fifteen packs. Existing normal geometry, full source objects, scoped reviews and component credits remain literal; this is no global art approval.
 
@@ -788,7 +749,6 @@ Fresh source checks:38Python/16frontend pass; app/play build18.76/8.89s. Previou
 ROOT saw twelve valid screenshots and verified24actual visible cached PNGs against the installed library, native40/display96, assigned Balls18, settled HP ratios and three empty consoles. Both standalone pages verify70,190binary assets/40chunks/0inline. Three separate human HTML rounds are preserved: CentiskorchR1/R2 end14.333/13.467s before expiry; R2 uses MaxStrike without a confirmed hit. StarmieR1 uses ConfuseRay0/Dmax1.1, MaxStrike2.2/hit3.1 through Protect, MaxGuard7.9, living expiry19.1/21, Recover23.2/heal23.4 and BodySlam27.2/miss27.5 before KO30.0. Public codes are decoded only, with no result import/native HTML replay. Diagnostic input/capture incidents remain separate from successful observations.
 
 Source authority:`qa-next82-source-delivery-root-v1.json` SHA`3ce3249446fd89049ca2f99d65989c8941115d1438fd128a9ee882a9c4ed6bcb`. Two own tabs, six pinned process identities and four QA leases are closed;58968/58969 are off. Complete provenance is versioned in`reviewed82-provenance.json`. Main81 remains integrated pending review and Main82 delivery; re-export older HTML after integration. WeezingS16 is reviewed OUT for a future batch and is not included here. Catalogue completion and historical quality review remain open.
-
 
 **Main 81 expression portraits (29 October 2026; integrated and checked).** The portrait data is integrated at `b2668eecebb0a8b2a2755fd7edda7c2bde39a963`, following two exact CAS1372 revision 31 approvals. Pelipper has sixteen shiny expressions. Hatterene Gigantamax has fifteen per palette, excluding Dizzy; Copperajah Gigantamax has Normal/Happy normal and only Normal shiny; Terapagos Stellar shiny has only Normal. The fifty selections include Pelipper's unchanged published Normal shiny, so this adds 49 mappings and 49 PNGs. The library now has 2,138 complete sets, 783 partial and 17 missing; 35,393 mappings, 34,148 PNGs, fifteen packs and 337 registry records. Earlier Source 81 and Main 80 passages retain their historical scope.
 
@@ -812,7 +772,6 @@ All three new standalone exports verify 70,170 binary assets, forty chunks and z
 
 Source authority: `qa-next81-source-delivery-root-v1.json` SHA `b44db8f9f6ea7e17d23accdaa4fe6325c66a253adb684212fcdff3bd2ee00aae`. The two temporary tabs, six exact process identities and four QA leases are closed; ports 58964/58965 are off. Complete ancestry, unmodified source objects and credits are retained in `reviewed81-provenance.json`. Main80 remains the integrated version until review and Main81 integration; older HTML must then be re-exported. The catalogue and historical art review remain open, and earlier delivery sections keep their historical scope.
 
-
 **Integrated portraits: Main80 (29 October 2026).** Slaking and Cloyster now have all sixteen shiny expressions. Their published Normal portraits keep priority, and the previous normal artwork and source records remain unchanged. Two exact technical reviews approved commit `21623491`; fresh Main builds and application/HTML checks pass. Coverage is 2,137 complete sets, 779 partial and 22 missing, with 35,344 mappings, 34,099 PNGs and fifteen packs.
 
 Both new HTML exports contain 70,121 binary assets, forty chunks and zero inline images. Eighteen visible PNGs match the installed library, including confusion and outcome expressions, assigned Balls and HP bars. The two separate human rounds last 35.5/18 seconds: Slaking survives Dynamax expiry, while Cloyster falls before expiry. Two native AI battles end by KO and all four Dynamax expire alive. Temporary QA tabs, eight process identities and four leases are closed. Re-export older HTML to include these portraits; the catalogue and historical art review remain unfinished. The source80 and Main79 notes below retain their earlier scope.
@@ -820,7 +779,6 @@ Both new HTML exports contain 70,121 binary assets, forty chunks and zero inline
 Final Main authority: `qa-two80-main-delivery-root-v1.json` SHA `89fb4a7acbf6b4283b29d6a0813300f666f2f1aeb198bc5946affa2cc3da38c1`. Main app/play builds take 11.75/12.43 s. Native saved-input replays match KO ticks 840/2275; all four living time expiries occur at tick 630. Application observations are four paused replay states at 5/22 s, separate from two human HTML rounds of 1,065/540 ticks. Slaking's human round confirms normal Confuse Ray before Dynamax, Max Guard/protection at 15.0/15.2 s, living expiry near 19.1 s and rival expiry at 21 s, then Body Slam at 22.3 s with a confirmed hit at 22.5 s. Cloyster dies at 18 s before time expiry; no accepted player Max Guard is claimed there. Public result codes retain actual inputs; their empty log fields are supplemented by saved visible terminal logs, without claiming native HTML replay/import.
 
 ROOT reads actual cached HTTP/blob PNG bytes with native40/display96, Balls18, HP ratio errors below 0.001 and empty consoles. Source729 Python/11 skips and672 engine/1 skip remain attributed to source99f3; they were not rerun for Main or these documentation additions. The two exports have distinct hashes431d130d…eac0dd and17f37c3e…0197cc. Complete credits and per-cell ancestry remain in `reviewed80-provenance.json`. No new global anatomy or all-sixteen-live approval is inferred from this delivery.
-
 
 **Source80 portraits (29 October 2026; Main integration pending).** Slaking and Cloyster each gain their fifteen missing shiny expressions. The four published Normal N/S portraits keep their exact PNGs, complete source objects and priority. All 329 previous registry records, 35,314 mappings and 34,069 PNGs remain exact. Source totals are 2,137 complete sets, 779 partial and 22 missing, with 35,344 mappings, 34,099 PNGs and fifteen packs.
 
@@ -831,7 +789,6 @@ Full source authority: `qa-two80-source-delivery-root-v1.json` SHA `7fac9d9691ea
 The two new shiny atlases select 32 faces, including two unchanged published Normal portraits. `reviewed80-provenance.json` retains the full previous normal records and per-cell source history. Slaking keeps CHUNSOFT/Caitemis and shiny Moo credits; Cloyster keeps CHUNSOFT and shiny Tacocoa/Emmuffin credits, alongside the recorded generated/native acting and scoped material authors. Normal anatomy is not reapproved by this shiny-material update.
 
 Source baseline: `99f3e7f2`. App/play builds: 17.02/18.62 s. Native KO ticks: 956/1623, with saved-input replay parity; living Dynamax expiry ticks: 630/636 and 630/632. Application observations are paused replay views at 5/22 s. Separate human HTML rounds last 1,491 ticks (49.7 s) and 495 ticks (16.5 s); both use normal Confuse Ray before Dynamax. Slaking's living expiry occurs at approximately 19.1 s and its rival's at 21 s. Cloyster's KO is not living time expiry, and its Max Guard click is not credited as an accepted move. Public result codes are decoded separately; native HTML replay/import, all sixteen expressions observed live and global historical art approval are outside this check.
-
 
 **Current expression portrait delivery: Main79 (29 October 2026).** The approved `ce1a2d82`/`f7a64f22` commits have two exact CAS1372r29 approvals; final ROOT Main QA passes at `fb89c26f1596c0cbdd488ef95ab98bf30c68c87a`. Wooper-Paldea shiny, Meditite shiny and Ludicolo normal/shiny supply 45 new shiny mappings, fifteen repaired normal exteriors and four selected published Normal anchors. Across the six normal/shiny sets, 36 previous mappings remain exact. Published priority, own per-form palettes and component credits are retained. Coverage is 2,135 complete/781 partial/22 missing sets, 35,314 mappings, 34,069 PNGs and fifteen packs.
 
@@ -956,17 +913,13 @@ Native opaque atlases can instead keep their already composed expression backgro
 
 New transparent source atlases can explicitly use `background_mode: alpha`. The same templates are composed behind their original alpha rather than identifying a colour key. Opaque pale fur therefore keeps its exact pixels even at an open frame edge. These sources and their final sixteen compositions still require review; transparency does not imply artistic approval.
 
-
 Final Main 59 validation, separate from its candidate timings above: all 256 new HTTP portraits, 67,186 binary assets and ten inline images match the integrated source and native export. App/HTML battles end by KO at 8.90/5.7667 seconds; paused Main replays show Normal native40 at 2.00/1.50. The candidate's HTML Determined capture is separate evidence.
 
 Build 60 completes Klefki, Carbink and Tornadus Therian in both palettes through six individually reviewed native40 atlases. All 96 whole cells were inspected against their own published references; 41 published expressions retain original PNG priority and attribution, while 55 missing expressions are added. The 33,857 previous mappings and every previous PNG payload remain exact. Coverage is 2,040 complete, 826 partial and 72 missing sets, with 244 registry records sharing 238 atlas inputs, 33,912 expression mappings and fourteen current packs. Carbink's held Dizzy cells were replaced by local open ocular curls with own materials (50 normal and 49 shiny pixel changes); the shiny iris is sampled separately from its crystalline reflection. Klefki retains its keyhole mouth, metal and keys. Tornadus keeps its original body: only 39 eye destinations per palette use partial geometry from one built-in imagegen trial, whose full generated portrait was rejected. Mixed generated/manual provenance and exact published credits remain separate. Current source metadata replaces the held earlier Carbink eyes and links the actual accepted bodies, parents and operations. The 96 actual HTTP responses match installed and exported PNG bytes; the native HTML export verifies 67,241 binary assets plus twelve own-cache inline images. Ordinary real-time app and HTML battles end by KO at 74 ticks (2.4667 seconds) and 147 ticks (4.90 seconds). Native MCP confirms the app result; paused UI replay shows shiny Tornadus Dizzy at 1.70 and shiny Carbink Dizzy at 1.80 after real Confuse Ray, each loaded at native40. Both browser warning/error logs are empty. An earlier pure-status fixture was ended through ordinary forfeit and is not counted as a KO proof. Full tests pass 700 Python with five skips and 640 engine with one skip; app/play builds pass. No gameplay/runtime code changed. MP4 export, result import and catalogue-wide art quality are not newly certified.
 
-
 Build 61 completes Gengar, Magneton and Goldeen in normal and shiny palettes with six reviewed native40 baked atlases. All 96 whole faces were inspected against their own originals, with separate body/physical-effect and background decisions. Published expressions retain priority; sixty missing expressions are added. Held cells were repaired individually: Gengar's rigid Sigh puff was removed without changing its body or other thirty faces, and Magneton's Inspired eyes use a small explicitly credited Magnemite geometry component rematerialized in the own palette. Gengar Dizzy retains its actual partial Gastly curve geometry and CHUNSOFT/JFain credits; own Gengar geometry supplies Inspired. Goldeen retains one visible eye, its horn, fish lips and fins, including protected white foreground that shares colours with published background rays. Current selections, operations, palettes and geometry credits are in reviewed61-provenance.json; historical proposal flags do not substitute for the selected acceptance. No model generation was used for these six sources. A separate visual peer of eight official size references and 64 published PMD portraits accepts 128 exact close-frame mappings for Pumpkaboo Small/Large/Super and Gourgeist Super, both palettes. This is a bounded normalized-portrait inference, not interchangeable full bodies or combat scale. Existing own-published priority and per-expression SHA guards apply. All 33,912 previous mappings and 32,858 previous PNG payloads remain exact. Coverage is 2,054 complete, 820 partial and 64 missing sets; 250 registry records share 244 atlas inputs, 4,000 record cells, 34,100 expression mappings and fourteen current packs. All 224 current HTTP portrait requests match installed and embedded bytes, and the native candidate HTML verifies 68,751 binary assets plus ten own-cache inline images. Candidate app and HTML real-time battles end by KO at 78/171 ticks (2.60/5.70 seconds); native MCP confirms the app result. The app's first Confuse Ray misses; paused replay at 1.50 shows the new Gengar Worried portrait and shiny Magneton Normal. HTML Confuse Ray succeeds; replay at 4.00 shows new Gengar Determined plus shiny Goldeen Dizzy and Dynamax with both native40 portraits loaded. Browser warning/error logs are empty. Full Python tests pass 700 with 5 skips; engine tests pass 640 with one skip and app/play builds succeed. This paragraph describes the candidate before Main verification. Selected metadata was compacted without changing any pixels, mappings or fourteen packs; the complete author planning remains separate evidence. No runtime/gameplay code changed, and MP4 export, result import and catalogue-wide visual quality are not newly certified.
 
-
 Build 62 completes Mantyke, Boltund and Dartrix in normal and shiny palettes: six native40 baked atlases,96 inspected whole faces,40 literal published expressions and56 newly filled expressions. Individual repairs preserve good cells and own right-facing close framing: Mantyke retains small credited Marill Dizzy geometry; Boltund closes the Happy smile for Angry and gives Crying a variable physical stream and own published droplet; Dartrix uses a folded own pose for Teary-Eyed, tonal small Dizzy curves and natural physical water. Boltund Pain and Crying inherit six actual generated guide eye positions per palette, with no generated RGB and explicit Emmuffin/Gust credits in both palettes. Own geometry and material donors retain raw artists, SHA, coordinates and licensing in reviewed62-provenance.json. All250 prior records,34,100 mappings and32,918 PNG payloads remain exact. Coverage is2,060 complete,814 partial and64 missing normal/shiny sets, with256 registry records sharing250 atlas inputs,4,096 record cells,34,156 expression mappings and fourteen current packs. Candidate QA:709Python pass/5skip,640engine pass/1skip,app/play builds exit0,195MCP tools/four legal teams. Native app battle ends by KO at22ticks and replay0.3333 shows Boltund Determined/Mantyke shiny Normal. HTML ends by KO at227ticks; replay6.80 shows Mantyke and shiny Dartrix Determined with Dartrix Dynamax. Confuse Ray misses in that HTML fight, so it does not certify Dizzy there. All96 HTTP portraits match installed and embedded bytes; standalone334,342,429-byte HTML verifies68,972 binary assets/39chunks and34,156 portrait mappings. Browser warning/error logs are empty. This describes candidate evidence before actual Main verification. No gameplay/runtime code changes, MP4/import/wheel test or catalogue-wide artistic approval is implied. Legacy portrait palette/anatomy/framing repairs remain an ongoing separate review.
-
 
 ## Portrait material corrections (partial 63)
 
@@ -986,7 +939,6 @@ ancestry, per-cell sources and native component edits. Mega Clefable's partial D
 eye geometry also credits Marill artists CHUNSOFT, Fearless-Quit and Jarleypeño,
 alongside Emmuffin. Coverage counts do not certify the entire art catalogue. Existing
 HTML exports must be re-exported to include these corrected portraits.
-
 
 ## Native portrait repairs (partial 64)
 
@@ -1050,7 +1002,6 @@ Per-cell ancestry and actual partial material/geometry credits are stored in `ar
 
 Source checks pass: 723 Python tests (five skipped), 640 engine tests (one skipped), and fresh app/playable-page builds. Native MCP exposes 195 tools and validates all ten isolated Custom teams. The app battle ends naturally by KO at 1,040 ticks (34.6667 seconds), confirmed through native MCP; paused replay at five seconds shows repaired Mega Venusaur normal Dizzy and shiny Gigantamax Coalossal Dizzy, with only Coalossal Dynamaxed. The new standalone HTML battle ends by KO at 829 ticks (27.6333 seconds); replay at five seconds shows Partner Cap Pikachu normal Dizzy and shiny Gigantamax Venusaur Normal, both Dynamaxed. The player's first Confuse Ray becomes Max Guard after Dynamax; this HTML does not establish Venusaur Dizzy or transient Pain reconstruction. All 160 actual HTTP portraits equal installed and embedded PNG bytes; all 69,340 binary assets in 39 chunks pass checks, with no inline images. The export has 335,665,784 bytes (SHA256 3adc7e588fe9e729acd11afddf381476150fee316084cab610f722f9e41ae79d). Portrait images are native 40 by 40, displayed at 96 by 96; assigned Friend/Heavy and Love/Safari Ball images display at 18 pixels and match their catalogue data exactly. Both browser warning/error logs are empty. These are isolated source checks; integration and final Main QA are tracked separately. Custom fixtures starting Gmax forms directly do not establish activation from base forms or main-series legality. MP4, result-import and wheel limitations remain unchanged. Earlier standalone HTML requires re-export. The 2,195 local mugshots are supplementary gesture/anatomy references, not imported assets or inferred licences.
 
-
 ## Three shiny expression sets and three Dizzy repairs (partial 69 source candidate)
 
 This build 69 source candidate completes the shiny expression sets for Forretress, Granbull and Vigoroth and repairs their three normal Dizzy portraits. Six selected records contain 96 cells: 45 previously missing mappings, three replacements and 48 literal retentions. Six selected published Normal portraits retain priority and their exact PNG payloads. These are regional material/acting derivatives and retained portraits, not 45 newly published drawings or 96 newly authored faces. Earlier batch-specific coverage and QA paragraphs remain historical receipts; the current source-candidate snapshot is stated here.
@@ -1064,7 +1015,6 @@ The durable dossier is `../art/portraits/reviewed69-provenance.json`: 13,848,793
 Source checks pass: 723 Python tests (five skipped), 640 engine tests (one skipped), and fresh app/playable-page builds (29.33 s / 11.88 s). Native MCP exposes 195 tools and validates six isolated Custom teams. The application battle ends naturally by KO at 1,408 ticks (46.9333 seconds), confirmed through MCP; paused replay at five seconds shows Forretress normal Dizzy and Granbull shiny Dizzy, both Dynamaxed. The standalone HTML battle ends by KO at 834 ticks (27.8 seconds); its five-second replay shows Granbull normal Dizzy and Vigoroth shiny Dizzy, only Vigoroth Dynamaxed. The player actually uses Confuse Ray before that transformation. All 96 actual HTTP portraits equal installed and embedded PNG bytes; all 69,385 binary assets in 39 chunks pass checks, with no inline images. The export has 335,944,252 bytes, SHA256 2b5e5384a24c5321edc056622fd362dc9b79a7296af89145cdeee4d69228f532. Native 40 by 40 portraits display at 96 by 96; assigned Timer/Dusk and Dusk/Fast Ball images display at 18 pixels and match the catalogue data exactly. Both browser warning/error logs are empty. Own source QA processes and tabs are closed. These are isolated source checks; CAS, integration and final Main QA are recorded separately. No transient Pain reconstruction, new MP4/import or catalogue-wide art approval is claimed.
 
 Existing standalone HTML must be re-exported to receive these selected images. Coverage remains unfinished and the historical generated-art audit remains open; counts are not catalogue-wide quality approval. The separate Tentacruel material/legacy work and Magmar shiny proposals are outside build 69. The 2,195 local mugshots are supplementary anatomy/gesture references, not imported assets or inferred licences. Existing MP4, result-import, hardware and gameplay-legality limits are not expanded by these asset/API checks.
-
 
 ## Magmar and Cascoon expressions (partial 70 source candidate)
 
@@ -1080,9 +1030,7 @@ Source engine validation passes 640 tests with one skip, and source app/play bui
 
 The isolated source app battle ends by KO at 820 ticks (27.3333 seconds); replay at 25 seconds shows Magmar shiny and Cascoon normal Dizzy after both Dynamax periods at 3–21 seconds have ended. The HTML battle ends by KO at 743 ticks (24.7667 seconds); its five-second replay shows Magmar shiny and Cascoon shiny Dizzy, only Cascoon Dynamaxed. The human player really uses Confuse Ray at 0.0 seconds before the AI transformation at 3.0. Both surfaces show native40 portraits at96 and assigned Repeat/Moon Ball images at18; the app's trainer avatars show80. Browser warning/error logs are empty. These are source checks; CAS, integration and final Main QA are separate. No transient Pain reconstruction, fresh MP4, result import, wheel, general legality or catalogue-wide art approval is claimed. Old standalone HTML needs re-export to receive the selected portraits.
 
-
 Own source QA processes and both tabs are closed, ports58934/58935 are off. Main5230, other applications and models were not started.
-
 
 ## Steelix and Mega Steelix expressions (partial 71 source candidate)
 
@@ -1100,7 +1048,6 @@ Source tests pass: 723 Python tests with five skipped (851.85 seconds), and 640 
 
 Earlier standalone HTML requires re-export after the selected images are delivered. Expression completion and historical generated-art review remain unfinished. Tentacruel materials/Dizzy, Shelgon Dizzy and Hariyama work are outside partial71; rejected guides and poses are not installed by this selection. The 2,195 mugshots are supplementary anatomy/gesture references, without asset import or inferred licences. Existing transient-Pain, MP4, result-import, wheel, hardware and gameplay-legality limits are not expanded.
 
-
 ### Reviewed portrait repair batch 72
 
 This batch completes Hariyama's shiny expression set and repairs existing expressions for Tentacruel, Shelgon and Hariyama. Its 96 selected cells contain 15 new mappings, 21 replacements and 60 literal installed retentions. All six selected published Normal PNGs remain exact. The other 282 registry records and 33,402 previous PNG payloads remain exact. The library has 288 records, 281 distinct atlas contents, 4,608 record cells, 34,651 mappings and 33,438 PNGs in 15 packs. Superseded owned files remain physically preserved in the open authoring worktree; only the current kit is versioned.
@@ -1112,7 +1059,6 @@ The durable dossier `art/portraits/reviewed72-provenance.json` uses interned-jso
 Source validation passes 723 Python tests with five skipped and 640 engine tests with one skipped. Fresh app/play builds pass. Native MCP exposes 195 tools and validates six Custom fixtures. The app reaches natural KO at 1,111 ticks (37.0333 seconds); replay at five seconds shows Shelgon shiny and Tentacruel normal Dizzy, both Dynamax. The standalone HTML reaches natural KO at 247 ticks (8.2333 seconds), with a human level-50 shiny Hariyama against level-100 shiny Tentacruel. Human Confuse Ray at 0.0 seconds precedes AI Dynamax at 3.1; replay at five seconds shows Hariyama Normal and Tentacruel Dizzy. This HTML run does not demonstrate Hariyama becoming confused.
 
 Portraits load at native 40 and display at 96. Assigned Nest/Dive and Ultra/Dive Ball images display at 18; app trainer avatars are 80. Both browser warning/error logs are empty. All 96 selected HTTP portraits equal the installed and embedded payloads; all entries/sources and 69460 binary assets, zero inline assets and 40 chunks verify SHA. The HTML is 336346353 bytes, SHA 5117183e8f107b354660bcf7d9d596c8d150fe610ce6e0f122bece8a5e49a867. Own source processes and both browser tabs are closed, with ports 58938/58939 off; the temporary leases remain reserved for subsequent Main QA. This is scoped source validation, with no new MP4/import/wheel/hardware, general legality or transient Pain reconstruction claim. CAS, integration and fresh Main QA remain pending; Main71 b8e76b0d is the delivered base. Older HTML exports need re-exporting.
-
 
 ### Regional-cap completion and Mega repairs, candidate 73
 
@@ -1138,7 +1084,6 @@ The compiled library has 2,110 complete sets, 787 partial and 41 missing, 34,920
 
 Source QA passed: 723 Python tests (five skipped) and 640 engine tests (one skipped), with app/play builds passing. MCP exposes 195 tools and validates six Custom fixtures. The app battle ended naturally after 1,304 ticks; replay at 5 seconds shows Terastal shiny and Mega Z normal Dizzy, both with Dynamax. The HTML battle ended by KO after 356 ticks. The human Dandy shiny used Confuse Ray at 0.0 seconds and Dynamax at 11.6 seconds; replay at 11.70 seconds shows both normal expressions with Dynamax. No HTML confusion was observed. Native 40-pixel portraits display at 96 pixels; assigned Net/Quick and Dusk/Ultra Balls match at 18 pixels. All 96 HTTP portraits equal installed and embedded PNGs; all 69,729 binary assets and the export manifests pass SHA checks. The HTML is 337,199,766 bytes, SHA e7a021d09ec3e426c7e8b7ae1c07c27f0606f0a6bde1314f01254f0f9642a59e. Own QA services and tabs are closed. Main remains partial 73 pending review and integration. See qa-six74-source-delivery-v1.json. These checks do not approve the whole catalogue or extend transient-Pain, MP4, import, wheel, hardware or general legality coverage. Re-export older HTML after delivery; Diamond, La Reine, Pharaoh and the separate Stellar pilot are outside this batch.
 
-
 ### Diamond, La Reine and Pharaoh expressions, source candidate 75
 
 The source candidate completes all sixteen expressions of Furfrou Diamond, La Reine and Pharaoh in normal and shiny palettes. Six new records supply 96 previously missing mappings, with no repair or installed retention. All six own Normal PNGs are preserved exactly from their accepted local sources; none is a published Normal portrait. This completes these six expression sets, not the catalogue or its visual review.
@@ -1152,7 +1097,6 @@ The durable dossier `../art/portraits/reviewed75-provenance.json` is 253,310 byt
 Source QA passed: 723 Python tests (five skipped) and 640 engine tests (one skipped), with app/play builds passing in 24.56/14.72 seconds. MCP exposes 195 tools and validates six Custom fixtures. The app battle ended naturally after 1,423 ticks (47.4333 seconds); replay at 5 seconds shows La Reine shiny and Pharaoh normal Dizzy, both with Dynamax. The HTML battle ended by KO after 210 ticks (7 seconds). The human Diamond shiny used Confuse Ray at 0.0 seconds; replay at 5 seconds shows Diamond shiny Normal and Pharaoh shiny Dizzy with Dynamax. No human Dynamax was observed: the later test click found no button after KO and performed no action. Native 40-pixel portraits display at 96 pixels; assigned Heal/Repeat and Dream/Dusk Balls match at 18 pixels. All 96 HTTP portraits equal installed and embedded PNGs; all 69,825 binary assets and export manifests pass SHA checks. The HTML is 337,450,191 bytes, SHA 856bf143c051e7ccc634db658334d75060a7d91f49d55ee09bf8c4d0b9aeda20. Both browser warning/error logs are empty, settled HP widths agree with the displayed values, and own QA services and tabs are closed. Main remains partial 74 pending review and integration. See qa-six75-source-delivery-v1.json. These checks do not approve the whole catalogue or extend transient-Pain, MP4, import, wheel, hardware or general legality coverage.
 
 Earlier sections remain historical receipts. Older HTML needs re-export to receive these images after delivery. Catalogue completion and historical visual review remain open. These changes do not extend transient Pain reconstruction, MP4, result import, wheel, hardware or general battle-legality coverage. The separate Star/Stellar pilots are outside this selection.
-
 
 ### Star and three Mega expression sets, source candidate 76
 
@@ -1169,7 +1113,6 @@ The durable `../art/portraits/reviewed76-provenance.json` dossier is 601,539 byt
 Source QA passes: 723 Python tests (five skipped) and 640 engine tests (one skipped), with app/play builds in 55.07/22.23 seconds. MCP exposes 195 tools and validates eight Custom fixtures. The app ends by natural KO after 571 ticks (19.0333 seconds); replay at 5 seconds shows Star shiny and Mega Crabominable normal Dizzy, with Star in Dynamax. The HTML ends by natural KO after 1,684 ticks (56.1333 seconds; the result label rounds to 0:57). Human Star shiny uses Confuse Ray at 5.9 seconds and Dynamax at 12.8 seconds, returning to normal size at 30.8 seconds. Replay at 25 seconds shows Star shiny Dizzy/Dynamax and Mega Malamar shiny Normal. Native 40 portraits display at 96; assigned Dream/Repeat and Dream/Net Balls match at 18. Settled HP bars agree with 516/582, 299/335 and 374/582, 313/313. All 128 HTTP portraits equal installed and embedded PNGs; all 69,950 binary assets, zero inline images, 40 chunks and export manifests pass SHA checks. The HTML is 337,828,188 bytes, SHA 72c3643fc03cb8a64c837355c97fb09141c8c799d9268ce58b867d04c890d46a. Both browser warning/error logs are empty. Own QA services and tabs are closed and four temporary leases released. Main 75 at e62a558d58c00527272e9f74c0a8241c97fe9396 remains the delivered baseline pending reviewed integration. See qa-eight76-source-delivery-v1.json; source QA does not assert final Main 76 QA or catalogue-wide artistic approval.
 
 Earlier sections remain historical receipts. The catalogue and its visual review are incomplete; coverage does not grant catalogue-wide artistic approval. Reader `1b5d45f6ece2214dd94977a94abe935a788879dd1493f345df067460622a74d7`, UI, engine, combat rules and existing functions are unchanged. Older HTML must be re-exported to acquire later delivered images. Existing transient-Pain, MP4, result-import, wheel, hardware and general legality limits are unchanged. Published terms and per-source credits remain scoped to their actual ancestry; no new licence or import of the study mugshots is implied.
-
 
 ### Gulping and Gorging expression sets, source candidate 77
 

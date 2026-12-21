@@ -25,8 +25,6 @@ After arming Z, use the ordinary move keys/buttons. The UI keeps used indicators
 
 ## Generated artwork review
 
-The1317 review checked69generated identities/138normal-shiny variants at native size and2x: Idle, WalkA/B/A and Attack in all four authored headings, using local anatomy/palette references. Fourteen variants with small or hidden supports were additionally captured in the actual Animator. The only HOLD was Darmanitan Galar Zen shiny's orange hands. Its16poses now use explicit fuchsia/red hand masks; alpha and geometry remain exact, and the correction passed independent visual review before compilation. Original supplied/published sources and the other137generated variants remain unchanged. Full evidence and source/sheet hashes: D:/LocalAI/research-inbox/silver-quality1317/review-generated-art1317.md and resolved-matrix.json. This is a finite artistic review, not a mathematical guarantee of perfect anatomy.
-
 ## Ultra Burst — rules 14
 
 Start with Necrozma-Dusk-Mane or Necrozma-Dawn-Wings holding Ultranecrozium Z. Ultra is a battle-only transformation; new RT teams cannot start as Necrozma-Ultra. M/the existing Mega input activates the dedicated Ultra Burst action, once per trainer shared by doubles, without a Mega gauge cost or spending the independent Mega/Z uses. The AI uses the same eligibility. Photon Geyser is not required for the transformation, but is required for the signature Z attack afterwards.

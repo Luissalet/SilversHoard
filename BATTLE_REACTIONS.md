@@ -61,8 +61,3 @@ unknown historical position. Restart clears all defeat owners.
 
 This change covers ordinary real-time singles and doubles. Classic and mass
 battle rendering retain their existing behavior.
-
-Verification: strict damage boundary, late image decode, independent body owners,
-doubles, imported sheets, normal/shiny coverage, same-tick Mega/Ultra/Dynamax
-reversion, pause/seek/reset, ordinary routes/portable pack indices and native MCP.
-Session evidence is in `D:/LocalAI/research-inbox/silver-pain1502`.

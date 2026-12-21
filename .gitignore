@@ -27,3 +27,11 @@ docs/
 .playwright-mcp/
 .hoard-integration.json
 .impeccable/
+
+# Local notes, run output and databases: never published
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.agora/
