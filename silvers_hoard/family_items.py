@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse, Response
 
 from . import APP_ID
 from .errors import SilverError
-from .hoard_link import fam_open, fam_related
+from .hoard_link import fam_known, fam_open, fam_related
 from .hoard_link.related_element import RELATED_JS
 
 RELATED_TIMEOUT = 4.0
@@ -66,6 +66,7 @@ def _related(request: Request, uri: str = "") -> JSONResponse:
 
 def install_family_items(app: FastAPI) -> None:
     fam_open.install_fastapi(app)
+    fam_known.install_fastapi(app)
     app.add_api_route(fam_related.RELATED_PATH, _related, methods=["GET"], include_in_schema=False)
 
     @app.get(fam_related.SCRIPT_PATH, include_in_schema=False)

@@ -61,6 +61,15 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - Friends can return a result code. The app replays any recorded inputs to check that the outcome matches the code. A scripted run can also pass that check. Older turn-based codes without inputs are imported as reported results. Codes are unsigned. A gym win earns a badge. The friends league tracks results by season, and a poll can choose the weekly challenge rule.
 - Share one exercise or a pack of exercises as a `.silverexercise` file.
 
+### Characters of your stories
+- A character kept by another app of the family (a novel's cast) becomes a trainer: the words of its sheet choose the types of the team and the AI's style, and its portrait, quotes and description come with it. The same character always gets the same team.
+- **Cast** lists the characters of the other apps, marks the ones that already fight here and starts a cup with those you choose.
+- When the character changes, only what changed is proposed on the trainer; what you edited stays. A new voice does not make the portrait old.
+- Battles and cups are told in prose, in Spanish or English and without a language model: openings, knock-outs, the turning point, the trainers' lines and a table. The text goes to any app that takes text.
+
+### Changes by agents
+- An agent's changes to a trainer, a gym, a league or an arena wait apart, one by one: a move, an item, a line, the order of the gym. Each is marked where it goes, with Keep and Discard, and can be undone.
+
 ## Limits
 - Missing Showdown sprites and audio can be downloaded on demand to the cache. A Pokémon may be shown by its initials if the sprite is unavailable. Playable pages carry the assets embedded at export time.
 - For character teams from public tables, missing IVs and EVs default to 31 IVs and 0 EVs. Only held items are available during battle.
@@ -89,6 +98,7 @@ Data lives in `data/` by default (`--data-dir` or `SILVER_DATA_DIR`): `silver.db
 
 - Hoard Hub discovers the app through `faustus-plugin.json` (id `silver`, port 5230). Silver publishes family events and includes the Faustus copilot in the app. Set `HOARD_COPILOT=0` to disable the launcher. HTTP clients can check `GET /api/health` and read `GET /api/overview`.
 - The manifest's `x-knowledge` block tells the family's central memory what this app knows: it writes no kind; the events it emits (`silver.battle.ended`, `silver.cup.won`, `silver.run.won`); and the tables its catalog may read (`battles`, `runs` without their hidden columns). See the Hub's docs/KNOWLEDGE.md.
+- `x-family.materials` declares what the app has (battles, trainers, cups, gyms, leagues, arenas, mass battles, pictures and songs), what it takes (characters, trainer files, images for a trainer or a gym, MP3 songs) and what it makes (video, playable page, poster). `GET /api/family/things`, `/things/preview` and `/material` serve them with a drawn preview of each.
 - Family addresses open saved battles, trainers, gyms, leagues, cups, arenas, jobs, challenges, game characters and mass battles on their own pages. The destination is marked and focused.
 - Related across the family queries the central memory by the saved name on eligible gym, league and game-character pages. Gym and league descriptions turn family addresses into links. The family knowledge catalog exposes read-only battle and challenge metadata.
 - Run `python mcp_server.py` for the local stdio MCP bridge. A tool call can start the app if needed. Set `SILVER_BRIDGE_AUTOSTART=0` to use an already running instance only. `SILVER_URL` selects the local URL and `SILVER_TOKEN_FILE` or `SILVER_TOKEN` supplies the app's credential. HTTP integrations discover the catalogue at `GET /api/agent/tools` and call a tool at `POST /api/agent/call` with its name, arguments and a Bearer token.

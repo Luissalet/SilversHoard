@@ -201,7 +201,7 @@ def create(services, id: str, *, lang: str = "en") -> dict:
         with Image.open(io.BytesIO(png)) as image:
             size = image.size
             image.save(path, "PNG", pnginfo=chunks)
-        return {"file": filename, "url": f"/api/exports/{filename}", "bytes": path.stat().st_size,
+        return {"file": filename, "path": str(path.resolve()), "url": f"/api/exports/{filename}", "bytes": path.stat().st_size,
                 "width": size[0], "height": size[1], "name": trainer["name"], "poster": info, "warnings": data["warnings"]}
 
     return services._job("poster", ("Póster: " if lang == "es" else "Poster: ") + trainer["name"], {"trainer_id": id, "lang": lang}, work)

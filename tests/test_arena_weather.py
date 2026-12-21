@@ -24,7 +24,7 @@ def test_version9_database_migrates_without_changing_existing_columns(tmp_path):
     old.close()
     current = module.Store(path)
     try:
-        assert current.db.schema_version == 11
+        assert current.db.schema_version >= 11
         for table, names in columns.items():
             projection = ",".join(f'"{c}"' for c in names)
             assert [tuple(r) for r in current.db.query(f'SELECT {projection} FROM "{table}"')] == before[table]

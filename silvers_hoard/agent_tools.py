@@ -35,6 +35,7 @@ Many battles at once: series_start (the same two trainers N times: win rate, MVP
 Levels: level_rules {level: 50} (or 100) on battle_start, series_start, tournament_start and benchmark_start, or level on challenge_start, equalizes every Pokémon of both sides at that level, so teams of different levels fight on even terms.
 Real time: battle_start, challenge_start, series_start, tournament_start and benchmark_start take mode=realtime for battles after Pokémon Legends: Z-A (the same trainers and teams on a 2D arena, no turns: every move has a cooldown in seconds instead of PP, a wind-up and a range; attacks can be dodged; one-stage stat changes that wear off; three switches that come back after each KO; a Mega Power gauge for Mega Evolution (no Plus moves since rules version 4); lock-on held or free aim; doubles formats field two Pokémon per trainer, a person moving one while the AI drives its partner, with spread moves, Helping Hand and Follow Me) and rt_arena=rocks (default: 3-6 rocks that block walking and projectiles) or open. A person plays it on the app's screen; two AI seats play it in the background. rt_cooldowns shows how a team's moves translate (Z-A's own cooldowns, or derived from PP and power); rt_rules explains the rules. Rules 14 let Necrozma-Dusk-Mane or Necrozma-Dawn-Wings holding Ultranecrozium Z activate Ultra Burst with the Mega input, independently of the Mega gauge and Z usage; rt_cooldowns exposes the target form and battle_rt_inspect exposes is_ultra/ultra_used. Ultra Necrozma is a battle transformation, not an initial team species. battle_get of a real-time battle returns English event lines and the spec + inputs that replay it exactly.
 Sharing: export (fmt file = .hoardtrainer/.hoardgym/.hoardleague, code = a share code for a chat, page = one HTML file a friend opens in a browser to fight the gym or trainer, turn by turn or in real time as friend_mode says, weekly=true for this week's challenge with the same luck for everyone, paste = Showdown text). import takes any of those back, plus the result codes friends send after playing a page (every battle in it is replayed and checked first, then the badge and the leaderboard entry are recorded; a code counts once). leaderboard ranks friends per gym or trainer and per week.
+Characters of the person's own stories: cast_list shows those the other apps keep, cast_bring makes trainers of several (and a cup between them), trainer_from_character one; trainer_refresh_character proposes what changed in the sheet. battle_tell and cup_tell give a battle or a cup as prose to use in a text, read aloud or present.
 progress_get shows a trainer's record, streaks, MVPs, achievements and Pokédex (progress_list ranks them).
 palmares_get returns one palmarés card for Medallas: gym badges, Pokéathlon medals, Frontier Brain emblems and Progress achievements (trainer_id empty = Pokéathlon guest; guest medals never merge into a trainer).
 sets_popular gives Smogon's sets and the ladder usage of a species (for the team builder); team_popular_sets gives a trainer a whole team of named Pokémon with their popular sets in one call (names such as Mega Delphox or Shaymin Forma Cielo work); usage_top and sample_team rank the format's Pokémon and build a team from them.
@@ -1904,6 +1905,10 @@ TOOLS.extend(SESSION_TOOLS)
 from .portrait_tools import TOOLS as PORTRAIT_TOOLS
 
 TOOLS.extend(PORTRAIT_TOOLS)
+
+from .cast_tools import TOOLS as CAST_TOOLS
+
+TOOLS.extend(CAST_TOOLS)
 TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 
 

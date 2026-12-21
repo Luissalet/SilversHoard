@@ -266,8 +266,13 @@ SCHEMA_V11 = """
 ALTER TABLE battles ADD COLUMN audio_json TEXT NOT NULL DEFAULT '{}';
 """
 
+# a trainer made from a character of another app: its address, the revision and the sheet it was made from
+SCHEMA_V13 = """
+ALTER TABLE trainers ADD COLUMN source_json TEXT NOT NULL DEFAULT '{}';
+"""
+
 EXERCISE_JSON = {"payload_json": "payload"}
-TRAINER_JSON = {"team_json": "team", "dialogue_json": "dialogue", "tags_json": "tags"}
+TRAINER_JSON = {"team_json": "team", "dialogue_json": "dialogue", "tags_json": "tags", "source_json": "source"}
 GYM_JSON = {"rules_json": "rules", "level_rules_json": "level_rules", "trainers_json": "trainers", "map_json": "map"}
 LEAGUE_JSON = {"rules_json": "rules", "level_rules_json": "level_rules", "gyms_json": "gyms", "elite_json": "elite_four"}
 BATTLE_JSON = {"rules_json": "rules", "level_rules_json": "level_rules", "p1_json": "p1", "p2_json": "p2", "summary_json": "summary",
@@ -303,7 +308,7 @@ def _encode(values: dict[str, Any], json_cols: dict[str, str]) -> dict[str, Any]
 
 class Store:
     def __init__(self, path: Path):
-        self.db = Database(path, migrations=[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12])
+        self.db = Database(path, migrations=[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12, SCHEMA_V13])
 
     def close(self) -> None:
         self.db.close()

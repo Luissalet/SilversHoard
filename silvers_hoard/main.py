@@ -11,12 +11,13 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from . import APP_ID, SERVICE, __version__
+from . import family_materials, family_proposals
 from .api import ROUTERS
-from .api.agent import route_link_health
+from .api.agent import agent_router, route_link_health
 from .config import Config
 from .errors import SilverError
 from .family_items import install_family_items
-from .hoard_link import fam_agenda, family
+from .hoard_link import fam_agenda, fam_proposals, family
 from .hoard_link.agentkit import format_issues, issues_of
 from .hoard_link.guard import install_guard
 from .hoard_link.service import health_router, install_error_handlers, install_pwa, install_spa
@@ -32,11 +33,13 @@ def create_app(config: Config | None = None, services: Services | None = None) -
     async def lifespan(app: FastAPI):
         svc = services or Services(config)
         app.state.services = svc
+        svc.proposals = proposals
         svc.start()
         logging.getLogger("silver").info("Silver's Hoard %s - data in %s", __version__, config.data_dir)
         try:
             yield
         finally:
+            proposals.close()
             svc.stop()
 
     app = FastAPI(title="Silver's Hoard", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -56,6 +59,10 @@ def create_app(config: Config | None = None, services: Services | None = None) -
 
     fam_agenda.install_fastapi(app, agenda, token_file=str(config.token_path))
     install_family_items(app)
+    family_materials.install(app)
+    proposals = family_proposals.build(config.data_dir, lambda: app.state.services)
+    fam_proposals.install_fastapi(app, proposals)
+    app.include_router(agent_router(proposals))
     install_error_handlers(app)
 
     @app.exception_handler(SilverError)

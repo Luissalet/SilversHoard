@@ -33,7 +33,9 @@ from .hoard_link.tokens import read_or_create_token
 from .credits import Credits
 from .arenas import CUSTOM as ARENA_CUSTOM, Arenas, same as arenas_same
 from .benchmarks import Benchmarks
+from .cast import Cast
 from .cups import Cups
+from .scenes import Scenes
 from . import expert_combinations, gymmap
 from .fxcache import FxCache
 from .rebornfx import RebornCache
@@ -133,6 +135,9 @@ class Services:
         self.arenas = Arenas(self)
         from .leisure import Leisure
         self.leisure = Leisure(self)
+        self.scenes = Scenes(self)
+        self.cast = Cast(self)
+        self.proposals: Any = None   # the changes agents propose; the web app puts it here (main.py)
         self.benchmarks = Benchmarks(self)
         self.training = Training(self)
         self.pvp = Pvp(self)
@@ -331,8 +336,9 @@ class Services:
             raise SilverError("invalid_team", f"Unknown moves: {', '.join(moves[:6])}")
 
     def trainer_view(self, t: dict[str, Any], *, summary: bool = False) -> dict[str, Any]:
-        out = {k: v for k, v in t.items() if k not in ("team",)}
+        out = {k: v for k, v in t.items() if k not in ("team", "source")}
         out["team"] = t.get("team") or []
+        out["made_from"] = self.cast.origin(t)
         out["avatar_url"] = self.avatar_url(t.get("avatar", ""))
         out["avatar_credit"] = self.avatar_credit(t.get("avatar", ""))
         out["avatar_kind"] = self.avatar_kind(t.get("avatar", ""))
@@ -3051,13 +3057,17 @@ class Services:
             html = sharing.playable_page(PLAY_TEMPLATE, data)
             filename = sharing.safe_filename(f"{name} - Silver" + (f" - {week}" if week else ""), "html")
             (exports / filename).write_text(html, encoding="utf-8", newline="\n")
-            return {"file": filename, "bytes": len(html.encode("utf-8")), "url": f"/api/exports/{filename}", "name": name,
+            return {"file": filename, "path": str((exports / filename).resolve()), "bytes": len(html.encode("utf-8")), "url": f"/api/exports/{filename}", "name": name,
                     "embedded_assets": len(data["portable_assets"]["files"]), **({"week": week} if week else {})}
         ext = {"trainer": "hoardtrainer", "gym": "hoardgym", "league": "hoardleague"}[kind]
         filename = sharing.safe_filename(name, ext)
         text = json.dumps(wrapped, ensure_ascii=False, indent=1)
         (exports / filename).write_text(text, encoding="utf-8", newline="\n")
-        return {"file": filename, "bytes": len(text.encode("utf-8")), "url": f"/api/exports/{filename}", "name": name}
+        return {"file": filename, "path": str((exports / filename).resolve()), "bytes": len(text.encode("utf-8")), "url": f"/api/exports/{filename}", "name": name}
+
+    def language(self) -> str:
+        """The language for what the app writes on its own (a told battle, a table), as the screen's."""
+        return "en" if str(self.settings.get("language", "es") or "es").startswith("en") else "es"
 
     def _import_avatar(self, av: dict[str, Any], stem: str, *, folder: Optional[Path] = None) -> str:
         if not isinstance(av, dict):

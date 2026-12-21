@@ -61,6 +61,15 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 - Los amigos pueden devolver un código de resultado. La aplicación reproduce las acciones registradas para comprobar que el resultado coincide con el código. Una partida automatizada también puede superar esa comprobación. Los códigos antiguos por turnos sin un registro de acciones se importan como resultados declarados. Los códigos van sin firma. Ganar un gimnasio da una medalla. La liga de amigos sigue los resultados por temporada y una votación permite elegir la regla del reto semanal.
 - Comparte un ejercicio o un paquete de ejercicios como archivo `.silverexercise`.
 
+### Personajes de tus historias
+- Un personaje que guarda otra app de la familia (el reparto de una novela) se convierte en entrenador: las palabras de su ficha eligen los tipos del equipo y el estilo de la IA, y vienen con él su retrato, sus frases y su descripción. El mismo personaje tiene siempre el mismo equipo.
+- **Reparto** enseña los personajes de las demás apps, marca los que ya combaten aquí y empieza una copa con los que elijas.
+- Si el personaje cambia, solo se propone en el entrenador lo que ha cambiado; lo que editaste tú se queda. Una voz nueva no deja viejo el retrato.
+- Los combates y las copas se cuentan en prosa, en español o en inglés y sin modelo de lenguaje: las salidas, los derribos, el momento en que cambia, las frases de los entrenadores y una tabla. El texto va a cualquier app que acepte texto.
+
+### Cambios de los agentes
+- Lo que un agente cambia en un entrenador, un gimnasio, una liga o una arena espera aparte, cosa a cosa: un movimiento, un objeto, una frase, el orden del gimnasio. Cada cambio se marca en su sitio, con Conservar y Descartar, y se puede deshacer.
+
 ## Límites
 - Los sprites y el audio de Showdown que falten se pueden descargar bajo demanda a la caché. Si falta un sprite, el Pokémon puede aparecer con sus iniciales. Las páginas jugables llevan los recursos que se incrustaron al exportarlas.
 - En los equipos de personajes tomados de tablas públicas, si faltan los IV o los EV se usan 31 IV y 0 EV. Durante el combate solo se usan objetos equipados.
@@ -89,6 +98,7 @@ Por defecto, `data/` contiene `silver.db`, `settings.json`, avatares, exportacio
 
 - Hoard Hub descubre la aplicación mediante `faustus-plugin.json` (id `silver`, puerto 5230). Silver publica eventos en el bus de la familia e incluye el copiloto de Faustus en la aplicación. Usa `HOARD_COPILOT=0` para desactivar el lanzador. Los clientes HTTP pueden consultar `GET /api/health` y `GET /api/overview`.
 - El bloque `x-knowledge` del manifiesto dice a la memoria central de la familia qué sabe esta app: no escribe ningún tipo; los eventos que emite (`silver.battle.ended`, `silver.cup.won`, `silver.run.won`); y las tablas que su catálogo puede leer (`battles`, `runs` sin sus columnas ocultas). Ver docs/KNOWLEDGE.md del Hub.
+- `x-family.materials` declara qué tiene la app (combates, entrenadores, copas, gimnasios, ligas, arenas, batallas campales, imágenes y canciones), qué acepta (personajes, archivos de entrenador, imágenes para un entrenador o un gimnasio, canciones MP3) y qué hace (vídeo, página jugable, póster). `GET /api/family/things`, `/things/preview` y `/material` los sirven con una vista dibujada de cada uno.
 - Las direcciones de la familia abren combates, entrenadores, gimnasios, ligas, copas, arenas, trabajos, retos, personajes de los juegos y batallas campales en su ficha. Al llegar, la ficha se marca y recibe el foco.
 - «Relacionado en la familia» busca en la memoria central por el nombre guardado en fichas de gimnasios, ligas y personajes de los juegos. Las direcciones que aparecen en las descripciones de gimnasios y ligas se pueden abrir. El catálogo de la familia expone metadatos de combates y retos en modo de solo lectura.
 - Ejecuta `python mcp_server.py` para usar el puente MCP local por stdio. Una llamada a una herramienta puede arrancar la aplicación si hace falta. Usa `SILVER_BRIDGE_AUTOSTART=0` para conectar solo con una instancia en marcha. `SILVER_URL` indica la URL local y `SILVER_TOKEN_FILE` o `SILVER_TOKEN` proporciona la credencial de la aplicación. Las integraciones HTTP consultan el catálogo en `GET /api/agent/tools` y llaman a una herramienta en `POST /api/agent/call` con su nombre, argumentos y un token Bearer.
