@@ -15,7 +15,7 @@
 //   selection: () => ['hoard://…']            what is selected, when the page marks it some other way
 //   actions: [{ id, title: {es, en}, keywords, icon, keys, when(things), run(things) }]     rows of the app in Ctrl K
 //   onDrop: (things, target) => true          the app takes the drop itself
-//   off: ['space', 'palette', 'tray', 'trayUI', 'drag', 'touch']   or  true  for all of them
+//   off: ['space', 'palette', 'search', 'tray', 'trayUI', 'drag', 'touch']   or  true  for all of them
 //
 // and it gives back: preview(), palette(), tray, convert(), ask(), tonight(), provide(), toast(), paint(), ratio().
 // <hoard-preview uri="hoard://…" small></hoard-preview> paints a thing anywhere; .data = {blocks} paints without asking.
@@ -39,7 +39,7 @@ const TEXT = {
     what: 'Qué es', app: 'App', changed: 'Cambiada', project: 'Proyecto', from: 'Viene de', loading: 'Cargando', noPreview: 'Sin vista previa',
     offline: 'El Hub no responde', gone: 'Ya no existe', failed: 'No se pudo', drop: 'Suelta aquí', clear: 'Vaciar', remove: 'Quitar de la bandeja', fold: 'Plegar',
     left: 'En la bandeja', dropHere: (a) => `Soltar en ${a}`, noRoute: (a) => `${a} no puede recibir esto`, choose: 'Qué hago con esto', working: 'En marcha', done: 'Hecho', undo: 'Deshacer',
-    copied: 'Dirección copiada', queued: 'Se hará esta noche', confirm: 'Falta tu respuesta', answer: 'Continuar', back: 'Volver', own: (a) => `Comandos de ${a}`, yes: 'Sí', cancel: 'Cancelar',
+    copied: 'Dirección copiada', queued: 'Se hará esta noche', confirm: 'Falta un dato', lost: 'No se sabe si se hizo', repeat: 'Repetir', answer: 'Continuar', back: 'Volver', own: (a) => `Comandos de ${a}`, yes: 'Sí', cancel: 'Cancelar',
     seconds: 'segundos', minutes: 'minutos', hours: 'horas', perspective: 'Perspectiva', front: 'Alzado', top: 'Planta', side: 'Perfil', dims: 'Cotas', play: 'Escuchar', pause: 'Pausa',
     rows: (n) => `${n} filas`, pages: (n) => (n === 1 ? '1 página' : `${n} páginas`), of: (a, b) => `${a} de ${b}`, visit: 'Abrir la página', unselect: 'Sin selección',
   },
@@ -51,7 +51,7 @@ const TEXT = {
     what: 'What it is', app: 'App', changed: 'Changed', project: 'Project', from: 'Comes from', loading: 'Loading', noPreview: 'No preview',
     offline: 'The Hub is not answering', gone: 'It no longer exists', failed: 'It could not be done', drop: 'Drop here', clear: 'Empty', remove: 'Take out of the tray', fold: 'Fold',
     left: 'In the tray', dropHere: (a) => `Drop in ${a}`, noRoute: (a) => `${a} cannot take this`, choose: 'What to do with this', working: 'Working', done: 'Done', undo: 'Undo',
-    copied: 'Address copied', queued: 'It will be done tonight', confirm: 'Your answer is needed', answer: 'Continue', back: 'Back', own: (a) => `${a} commands`, yes: 'Yes', cancel: 'Cancel',
+    copied: 'Address copied', queued: 'It will be done tonight', confirm: 'One detail is missing', lost: 'Nobody knows whether it was done', repeat: 'Repeat', answer: 'Continue', back: 'Back', own: (a) => `${a} commands`, yes: 'Yes', cancel: 'Cancel',
     seconds: 'seconds', minutes: 'minutes', hours: 'hours', perspective: 'Perspective', front: 'Front', top: 'Top', side: 'Side', dims: 'Sizes', play: 'Play', pause: 'Pause',
     rows: (n) => `${n} rows`, pages: (n) => (n === 1 ? '1 page' : `${n} pages`), of: (a, b) => `${a} of ${b}`, visit: 'Open the page', unselect: 'Nothing selected',
   },
@@ -183,14 +183,18 @@ function cached(key, ms, make) {
 const forget = (part) => { for (const key of [...cache.keys()]) if (key.includes(part)) cache.delete(key); };
 
 /** The preview of a thing with every address ready for this page. Its own app answers first; else the Hub. */
-export function previewOf(uri) {
-  return cached('preview ' + uri, 20000, async () => {
+export function previewOf(uri, { revision = '', at = '' } = {}) {
+  const old = (revision ? '&revision=' + q(revision) : '') + (at ? '&at=' + q(at) : '');      // an earlier version: the app's own, or the one the Hub kept
+  return cached('preview ' + uri + old, 20000, async () => {
     await ready;
     const parsed = parse(uri);
     if (parsed && parsed.app === info.app && info.things) {
-      try { return await ask('things/preview?uri=' + q(uri), { base: FAMILY }); } catch (error) { if (error.status === 404) throw error; }
+      try {
+        const data = await ask('things/preview?uri=' + q(uri) + old, { base: FAMILY });
+        if (!old || data.asked || (revision && String(data.revision || '') === revision)) return data;
+      } catch (error) { if (error.status === 404 && !old) throw error; }
     }
-    return prefixed(await ask('/api/things/preview?uri=' + q(uri)));
+    return prefixed(await ask('/api/things/preview?uri=' + q(uri) + old));
   });
 }
 function prefixed(data) {
@@ -206,7 +210,7 @@ const tones = {};
 const names = {};
 const toneOf = (app) => tones[app] || 'var(--hoard-tinta-3)';
 /** "Kafka's Hoard" is called Kafka in a list. */
-const shortName = (name) => String(name || '').replace(/['’]s? Hoard$/i, '').replace(/ Hoard$/i, '');
+const shortName = (name) => String(name || '').replace(/(['’]s?)?\s?Hoard$/i, '') || String(name || '');
 const appName = (app) => names[app] || (app === info.app && info.name ? shortName(info.name) : '') || String(app || '').replace(/^./, (c) => c.toUpperCase());
 const loadNames = () => appsOf().then((apps) => { for (const a of apps) names[a.id] = shortName(a.name); return apps; }).catch(() => []);
 
@@ -240,7 +244,7 @@ dialog.capa::backdrop{background:none}
 .velo{position:fixed;inset:0;background:var(--hoard-velo)}
 dialog.capa>.h-suelto:focus{outline:none}
 .cab{display:flex;align-items:center;gap:10px;height:42px;padding:0 7px 0 14px;border-bottom:1px solid var(--hoard-linea);flex:none}
-.cab b{font-weight:600}
+.cab b{font-weight:600}.cab .h-btn{flex:none}
 .cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto}
 .ver{min-height:0;min-width:0;position:relative;overflow:auto;background:var(--hoard-base);scrollbar-width:thin;scrollbar-color:var(--hoard-tecla-alta) transparent}
 .ver.aire{background:none}
@@ -260,12 +264,13 @@ dialog.capa>.h-suelto:focus{outline:none}
 .pal-l .h-fila{height:32px;box-sizing:border-box}.pal-l .h-fila b{font-weight:500;color:var(--hoard-tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .pal-l .h-fila small{white-space:nowrap;flex:none}
 .pal-l .h-fila .tras{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0;min-width:0;color:var(--hoard-tinta-3)}
+.pal-l .otra,.pal-l .intro{display:none}.pal-l .h-fila[aria-selected=true]>.otra{display:inline-flex;height:22px;padding:0 7px;font-size:var(--hoard-f0);color:var(--hoard-tinta-2);background:var(--hoard-pasar)}.pal-l .h-fila[aria-selected=true]>.intro{display:inline-flex}.pal-l .otra:hover{color:var(--hoard-tinta)}
 .pal-l .h-fila[data-peligro] b{color:var(--hoard-peligro-tinta)}
 .pal-l .nada{padding:10px 8px;color:var(--hoard-tinta-3)}
 .pide{padding:12px 14px 14px;border-top:1px solid var(--hoard-linea);display:flex;flex-direction:column;gap:8px}
 .avisos{position:fixed;z-index:85;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--sube,0px));display:flex;flex-direction:column;gap:6px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
 .h-toast{max-width:min(640px,calc(100vw - 24px));color:var(--hoard-tinta);animation:entra var(--hoard-t3) var(--hoard-curva)}
-.h-toast .h-prog{width:96px;flex:none}.h-toast .corta{max-width:380px}
+.h-toast .h-prog{width:96px;flex:none}.h-toast .corta{max-width:380px}.h-toast[role=alert] .corta{white-space:normal;max-width:460px;padding:5px 0}
 .avisos.dentro{bottom:3px}.avisos.dentro>.h-toast:not(:last-child){display:none}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .bandeja{position:fixed;z-index:70;left:50%;bottom:var(--hoard-tray-bottom,0px);transform:translateX(-50%);max-width:calc(100vw - 16px);color:var(--hoard-tinta);display:flex;align-items:stretch;border-radius:9px 9px 0 0;overflow:hidden}
@@ -280,7 +285,7 @@ dialog.capa>.h-suelto:focus{outline:none}
 .pz:focus-visible{outline:2px solid var(--hoard-acento);outline-offset:3px}
 .pz .mm{height:52px;border-radius:3px;overflow:hidden;background:var(--hoard-pozo);box-shadow:0 0 0 1px rgba(0,0,0,.35);display:grid;place-items:center;color:var(--hoard-tinta-3)}
 .pz .nm{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:var(--hoard-f0);line-height:15px}
-.pz .qt{position:absolute;right:2px;top:2px;width:20px;height:20px;border:0;border-radius:3px;padding:2px;background:rgba(20,20,20,.72);color:#efeeea;cursor:pointer;opacity:0;transition:opacity var(--hoard-t1)}
+.pz .qt{position:absolute;right:2px;top:2px;width:20px;height:20px;border:0;border-radius:3px;padding:2px;background:var(--hoard-tecla);color:var(--hoard-tinta);cursor:pointer;opacity:0;transition:opacity var(--hoard-t1)}
 .pz:hover .qt,.pz:focus-within .qt{opacity:1}
 .pz:hover .mm{box-shadow:0 0 0 1px var(--hoard-tinta-off)}
 .suelta{padding:0 22px;display:flex;align-items:center;gap:8px;height:100%;color:var(--hoard-tinta-2);white-space:nowrap}
@@ -288,12 +293,13 @@ dialog.capa>.h-suelto:focus{outline:none}
 .marco{position:fixed;inset:0;z-index:69;pointer-events:none;box-shadow:inset 0 0 0 2px var(--hoard-acento)}
 .fantasma{position:fixed;left:-900px;top:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;background:var(--hoard-alza);color:var(--hoard-tinta);box-shadow:0 0 0 1.5px var(--hoard-acento);max-width:280px;font-weight:500}
 .acc{display:none}
+.h-vistazo[data-bajo]{top:14vh;bottom:auto;height:min(500px,72vh)}      /* little to see: a smaller window */
 @media (max-width:760px),(pointer:coarse){
-  .h-vistazo{inset:0;width:100%;height:100%;border-radius:0}.cab{height:52px}.cuerpo{grid-template-columns:minmax(0,1fr)}.ficha{display:none}
+  .h-vistazo,.h-vistazo[data-bajo]{inset:0;width:100%;height:100%;border-radius:0}.cab{height:52px}.cuerpo{grid-template-columns:minmax(0,1fr)}.ficha{display:none}
   .acc{display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--hoard-linea);overflow-x:auto;scrollbar-width:none;flex:none}.acc .h-btn{flex:1 0 auto}
   .cab .no-m{display:none}
-  .h-paleta{top:8px;max-height:calc(100dvh - 16px)}.pal-l .h-fila{height:44px}.pal-l .h-tecl{display:none}.h-paleta input{height:52px;font-size:16px}
-  .bandeja .asa{height:32px;padding:0 14px}.bandeja:not(.abierta){left:12px;transform:none}.pz .qt{opacity:1;width:26px;height:26px}
+  .h-paleta{top:8px;max-height:calc(100dvh - 16px)}.pal-l .h-fila{height:44px}.pal-l .h-fila>.h-tecl{display:none}.pal-l .h-fila>.otra{display:none!important}.h-paleta input{height:52px;font-size:16px}
+  .bandeja .asa{height:38px;padding:0 14px}.pal-s .h-btn-0{width:40px;height:40px}.pal-s{padding-top:2px}.bandeja:not(.abierta){left:12px;transform:none}.pz .qt{opacity:1;width:36px;height:36px;right:-2px;top:-2px;padding:10px;background:none;filter:drop-shadow(0 0 2px #000)}
 }
 `);
 
@@ -906,10 +912,42 @@ class HoardPreview extends HTMLElement {
 }
 if (!customElements.get('hoard-preview')) customElements.define('hoard-preview', HoardPreview);
 
+/** <hoard-compare before="hoard://…?revision=…" after="hoard://…">: two versions, one against the other (docs/commons/compare.md).
+ *  .data = {before, after} takes them in the hand: texts, blocks, previews or objects. What it does is in compare-view.js. */
+class HoardCompare extends HTMLElement {
+  static get observedAttributes() { return ['before', 'after', 'view', 'choose', 'bare', 'before-label', 'after-label']; }
+  #data = null; #view = null; #due = 0;
+  connectedCallback() { if (!this.style.display) this.style.display = 'block'; this.#go(); }
+  disconnectedCallback() { this.#view?.stop(); this.#view = null; }
+  attributeChangedCallback(name, before, after) { if (before === after || !this.isConnected) return; if (name === 'before' || name === 'after') this.#data = null; this.#go(); }
+  set data(value) { this.#data = value; if (this.isConnected) this.#go(); }
+  get data() { return this.#data; }
+  get result() { return this.#view?.result || null; }
+  get merged() { return this.#view ? this.#view.merged : null; }
+  next() { return this.#view?.next(); }
+  previous() { return this.#view?.previous(); }
+  go(id) { return this.#view?.go(id); }
+  keep(ids) { return this.#view?.keep(ids); }
+  discard(ids) { return this.#view?.discard(ids); }
+  key(event) { return this.#view?.key(event); }
+  #go() {
+    clearTimeout(this.#due);
+    this.#due = setTimeout(async () => {
+      const [before, after] = [this.getAttribute('before'), this.getAttribute('after')]; const both2 = this.#data || (before || after ? { before, after } : null); if (!both2) return;
+      const { CompareView } = await comparing(); if (!this.isConnected) return; this.#view ||= new CompareView(this); this.#view.show(both2.before, both2.after);
+    });
+  }
+}
+const comparing = () => import(new URL('compare-view.js', import.meta.url).href);
+if (!customElements.get('hoard-compare')) customElements.define('hoard-compare', HoardCompare);
+/** compare(before, after, {title, labels, choose, onChoose, from, view}): the two in a window over the page. */
+const compareWindow = (before, after, options) => comparing().then((m) => m.openWindow(before, after, options)).catch(complain);
+
 // ------------------------------------------------------------------------------------------------------------ what is selected
 
 const g = window.hoardGestures && typeof window.hoardGestures === 'object' ? window.hoardGestures : {};
-window.hoardGestures = g;
+// An app may assign its options at any time, before or after this file: they are added, never lost.
+Object.defineProperty(window, 'hoardGestures', { configurable: true, enumerable: true, get: () => g, set: (options) => { if (options && options !== g) Object.assign(g, options); } });
 /** A page inside another page of ours: the outer one draws the tray. */
 const nested = (() => { try { return window.parent !== window && Boolean(window.parent.document.querySelector('hoard-gestures,script[src$="/gestures.js"]')); } catch { return false; } })();
 const isOff = (name) => (nested && name === 'trayUI') || root.dataset.hoardGestures === 'off' || g.off === true || (Array.isArray(g.off) && g.off.includes(name));
@@ -1013,7 +1051,7 @@ export function toast(text, { actions = [], progress = null, ms = 5200, bad = fa
   const node = el('div.h-toast.h-suelto', bad ? { role: 'alert' } : null); let timer = 0;
   const handle = {
     update({ text: words = text, actions: list = [], progress: value = null, ms: wait = 5200, bad: wrong = false }) {
-      text = words;
+      text = words; if (wrong) node.setAttribute('role', 'alert'); else node.removeAttribute('role');
       node.replaceChildren(...[iconName ? icon(iconName) : null, el('span.corta', { title: words, ...(wrong ? { style: 'color:var(--hoard-peligro-tinta)' } : {}) }, words), value !== null ? el('div.h-prog', { style: `--v:${value}` }) : null,
         ...list.map((a) => el('button.h-btn' + (a.quiet ? '.h-btn-0' : '') + '.h-btn-s', { type: 'button', onclick: () => { if (a.stay !== true) handle.close(); a.run(); } }, both(a.title))),
         el('button.h-btn.h-btn-0.h-btn-i.h-btn-s', { type: 'button', 'aria-label': t('close'), style: 'width:24px', onclick: () => handle.close() }, icon('x'))].filter(Boolean));
@@ -1054,17 +1092,19 @@ function follow(id, title) {
   const done = new Promise((resolve) => {
     const failed = (error, name) => {
       forgetJob(); resolve(null);
-      note.update({ text: [name || title, error.message].filter(Boolean).join(': '), bad: true, ms: 9000, actions: error.status === 404 ? [] : [{ title: { es: 'Seguir', en: 'Resume' }, run: () => ask('/api/materials/convert/resume', { method: 'POST', body: { id } }).then(() => remember(id, title), complain) }] });
+      note.update({ text: [name || title, String(error.message || '').replace(/^HTTP \d+: /, '')].filter(Boolean).join(': '), bad: true, ms: 15000, actions: error.status === 404 ? [] : [{ title: { es: 'Seguir', en: 'Resume' }, run: () => ask('/api/materials/convert/resume', { method: 'POST', body: { id } }).then(() => remember(id, title), complain) }] });
     };
     const look = async () => {
       let job;
       try { job = await ask('/api/materials/convert?id=' + q(id)); } catch (error) { if (error.status === 404) failed(error); else { wait = Math.min(8000, wait * 1.5); setTimeout(look, wait); } return; }
       const name = job.title || title || t('working'); const steps = job.steps || []; const step = steps.find((s) => s.state === 'running');
-      if (job.state === 'running') {
+      if (job.state === 'running' || job.state === 'waiting') {
         note.update({ text: step ? `${name}. ${both(step.does)}` : name, progress: Math.max(0.04, Math.min(0.97, ((job.done || 0) + (step?.progress || 0.35)) / Math.max(1, job.total || 1))), ms: 0 });
         wait = Math.min(4000, wait * 1.15); setTimeout(look, wait); return;
       }
-      if (job.state === 'needs_confirm' || job.state === 'needs_input') { forgetJob(); note.update({ text: `${name}. ${t('confirm')}`, ms: 0, actions: [{ title: t('open'), run: () => openApp('hub') }] }); resolve(job); return; }
+      const again = (body) => ask('/api/materials/convert/resume', { method: 'POST', body: { id, ...body } }).then(() => remember(id, title)).then(resolve, complain);
+      if (job.state === 'needs_input') { forgetJob(); const form = () => { note.close(); answer(name, job, (args) => again({ args })); }; note.update({ text: `${name}. ${t('confirm')}`, ms: 0, actions: [{ title: t('answer'), run: form }] }); if (!windows.length && !doc.hidden) form(); return; }
+      if (job.state === 'needs_confirm') { forgetJob(); note.update({ text: `${name}. ${t('lost')}`, ms: 0, actions: [{ title: t('repeat'), run: () => again({ confirm: true }) }] }); return; }
       if (job.state !== 'done') { failed(new Failure(both(job.error) || both(steps.find((s) => s.state === 'failed')?.error) || t('failed')), name); return; }
       forgetJob(); const result = job.result || {}; const thing = result.uri ? asThing({ uri: result.uri, title: result.title, type: result.type }) : null;
       forget('/things'); forget('preview '); dispatch('hoard-converted', { job, result });
@@ -1084,11 +1124,14 @@ export async function convert(things, { to, route, into, args, title } = {}) {
   for (const thing of list) {
     try {
       const job = await ask('/api/materials/convert', { method: 'POST', body: { ...sourceOf(thing), ...(to ? { to } : {}), ...(route ? { route } : {}), ...(into ? { into } : {}), ...(args ? { args } : {}), ...(title ? { title } : {}), lang: lang() } });
+      if (job.state === 'needs_input' && !job.id) { answer(thing.title, job, (more) => convert([thing], { to, route: job.route || route, into, title, args: { ...(args || {}), ...more } })); out.push(null); continue; }
       out.push(remember(job.id, job.title || thing.title));
     } catch (error) { complain(error); out.push(null); }
   }
   return Promise.all(out);
 }
+/** What only the person knows: a short form, and on with it. */
+const answer = (title, job, submit) => palette({ things: [], form: { to_label: title, does: job.steps?.find((s) => s.state === 'failed')?.does || '', asks: job.asks || [], submit } });
 /** tonight(things, 'what to do'): the night shift takes it. */
 export async function tonight(things, instruction = '') {
   const list = (Array.isArray(things) ? things : [things]).map(asThing).filter((x) => x && x.uri);
@@ -1180,7 +1223,7 @@ export function preview(what, options = {}) {
       if (data.title) { thing.title = thing.title || data.title; name.textContent = thing.title; } type = data.type || type; kind.replaceChildren(icon(type || thing.kind));
       const blocks = data.blocks || []; const main = blocks.map((b, i) => [b, i]).filter(([b]) => b.as !== 'facts'); if (main.length) facts = blocks.filter((b) => b.as === 'facts').flatMap((b) => b.items || []);
       const show = (index) => {
-        stop?.(); view.className = blocks[index]?.as === 'mesh' ? 'ver aire' : 'ver'; const frame = el('div', { style: 'position:relative;height:100%' }); view.replaceChildren(frame); view.scrollTop = 0; stop = paint(frame, { ...data, uri: thing.uri || data.uri }, { block: index });
+        stop?.(); panel.toggleAttribute('data-bajo', brief(blocks[index])); view.className = blocks[index]?.as === 'mesh' ? 'ver aire' : 'ver'; const frame = el('div', { style: 'position:relative;height:100%' }); view.replaceChildren(frame); view.scrollTop = 0; stop = paint(frame, { ...data, uri: thing.uri || data.uri }, { block: index });
         [...seg.children].forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.i) === index)));
       };
       if (main.length > 1) { seg.hidden = false; seg.replaceChildren(...main.map(([b, i]) => el('button', { type: 'button', 'data-i': String(i), onpointerdown: noFocus, onclick: () => show(i) }, blockName(b)))); }
@@ -1202,6 +1245,8 @@ export function preview(what, options = {}) {
   loadNames(); draw(thing, answer); styled.then(() => { if (look) grow(at, false); });
   return look;
 }
+/** Little to see: it gets a smaller window. */
+const brief = (b) => !b || /^(audio|facts|link|place|colors)$/.test(b.as) || (b.as === 'text' && (b.text || '').length < 700 && (b.text || '').split('\n').length < 14) || (b.as === 'table' && (b.rows || []).length < 12);
 const blockName = (b) => ({ image: ['Imagen', 'Image'], gallery: ['Imágenes', 'Images'], text: ['Texto', 'Text'], code: ['Código', 'Code'], table: ['Tabla', 'Table'], audio: ['Audio', 'Audio'], video: ['Vídeo', 'Video'], mesh: ['3D', '3D'], document: ['PDF', 'PDF'], colors: ['Colores', 'Colours'], link: ['Enlace', 'Link'], place: ['Lugar', 'Place'] }[b.as] || [b.as, b.as])[lang() === 'es' ? 0 : 1];
 /** Take a route: at once, or after the data only the person knows. */
 function take(route, things, into) {
@@ -1240,7 +1285,7 @@ export function palette({ things = null, query = '', form = null, into = null } 
   const collect = () => {
     const text = input.value.trim(); const out = []; const one = on.length === 1 ? on[0] : null; const movable = on.filter((x) => x.uri || x.path || x.text || x.url);
     for (const r of on.length ? destinations(routes) : []) out.push({ id: 'to:' + r.id, group: t('convert'), title: labelOf(r), detail: pathOf(r), after: timeOf(r), icon: r.to, hint: both(r.does), weight: 8, keywords: [allWords(r.to_label), ALSO[bare(r.to)], allWords(r.does), 'convertir convert turn into pasar'].join(' '),
-      run: () => take(r, on), alt: { run: () => tonight(on, `${t('convert')}: ${labelOf(r)}. ${both(r.does)}`) } });
+      run: () => take(r, on), alt: { title: { es: 'Esta noche', en: 'Tonight' }, run: () => tonight(on, `${t('convert')}: ${labelOf(r)}. ${both(r.does)}`) } });
     out.push(...actionRows(on));
     if (on.length) out.push(
       one && { id: 'look', title: t('look'), icon: 'eye', keys: t('space'), keywords: 'ver vista previa mirar preview look view', run: () => preview(one) },
@@ -1253,7 +1298,7 @@ export function palette({ things = null, query = '', form = null, into = null } 
     for (const list of fromProviders.values()) out.push(...list);
     for (const a of apps) if (a.id !== info.app) out.push({ id: 'app-' + a.id, group: t('goto'), title: shortName(a.name), icon: mark(a.id), detail: both(a.tagline || a.short || ''), keywords: `${a.id} ${allWords(a.description || '')} app`, weight: -2, quiet: on.length > 0, run: () => openApp(a.id) });
     out.push(...found);
-    if (text) out.push({ id: 'ask-text', title: t('askQ', text), icon: 'faustus', always: true, weight: -90, run: () => askFaustus(on, text) }, on.some((x) => x.uri) && { id: 'night-text', title: t('tonightQ', text), icon: 'moon', always: true, weight: -91, run: () => tonight(on, text) });
+    if (text && !text.startsWith('>')) out.push({ id: 'ask-text', title: t('askQ', text), icon: 'faustus', always: true, weight: -90, run: () => askFaustus(on, text) }, on.some((x) => x.uri) && { id: 'night-text', title: t('tonightQ', text), icon: 'moon', always: true, weight: -91, run: () => tonight(on, text) });
     return out.filter(Boolean);
   };
   const rank = (row, words, whole) => {
@@ -1273,7 +1318,7 @@ export function palette({ things = null, query = '', form = null, into = null } 
     if (!rows.length) nodes.push(el('div.nada', null, controller ? el('span.h-carga', null, t('loading')) : t('none'))); listing.replaceChildren(...nodes); marker(!keep);
   }
   const line2 = (r, i) => el('div.h-fila', { role: 'option', id: 'o' + i, title: r.hint || null, 'data-peligro': r.danger ? '' : null, onpointermove: () => { if (active !== i) { active = i; moved = true; marker(true); } }, onclick: () => pick(i) },
-    r.icon instanceof Element ? r.icon.cloneNode(true) : icon(r.icon || 'go'), el('b', null, both(r.title)), el('span.tras', null, both(r.detail || '')), r.after ? el('small', null, r.after) : null, r.badge ? el('span.h-ins', null, both(r.badge)) : null, r.keys ? el('span.h-tecl', null, r.keys) : null);
+    r.icon instanceof Element ? r.icon.cloneNode(true) : icon(r.icon || 'go'), el('b', null, both(r.title)), el('span.tras', null, both(r.detail || '')), r.after ? el('small', null, r.after) : null, r.badge ? el('span.h-ins', null, both(r.badge)) : null, r.alt?.title ? el('button.h-btn.h-btn-0.otra', { type: 'button', tabindex: '-1', title: `${lang() === 'es' ? 'Mayús' : 'Shift'} ${t('enter')}`, onclick: (e) => { e.stopPropagation(); pick(i, true); } }, both(r.alt.title)) : null, r.keys ? el('span.h-tecl', null, r.keys) : el('span.h-tecl.intro', null, t('enter')));
   function marker(quiet) { [...listing.querySelectorAll('.h-fila')].forEach((x, i) => { x.setAttribute('aria-selected', String(i === active)); if (i === active && !quiet) x.scrollIntoView({ block: 'nearest' }); }); input.setAttribute('aria-activedescendant', rows.length ? 'o' + active : ''); }
   const act = (run) => { box.close(); try { Promise.resolve(run()).catch(complain); } catch (error) { complain(error); } };
   const back = () => { if (asking) { asking.replaceWith(listing); asking = null; } input.hidden = false; input.focus(); render(); };
@@ -1283,11 +1328,11 @@ export function palette({ things = null, query = '', form = null, into = null } 
   };
   const showForm = (route) => {
     const fields = (route.asks || []).map((a) => el('label.h-dato', null, el('span', null, both(a.label) || a.arg), a.options ? el('select.h-sel', { name: a.arg }, a.options.map((o) => el('option', { value: String(o.value ?? o) }, both(o.label ?? o)))) : el('input.h-campo', { name: a.arg, type: a.type === 'number' ? 'number' : 'text', required: Boolean(a.required) })));
-    const f = el('form.pide', { onsubmit: (e) => { e.preventDefault(); const args = Object.fromEntries([...new FormData(f)].filter(([, v]) => v !== '')); act(() => convert(on, { route: route.id, to: route.to, args, ...(into ? { into } : {}) })); } }, el('b', null, labelOf(route)), el('span.t2', null, both(route.does)), ...fields, el('div.h-pie', null, el('button.h-btn', { type: 'button', onclick: () => (form ? box.close() : back()) }, form ? t('cancel') : t('back')), el('button.h-btn.h-btn-1', { type: 'submit' }, t('answer'))));
+    const f = el('form.pide', { onsubmit: (e) => { e.preventDefault(); const args = Object.fromEntries([...new FormData(f)].filter(([, v]) => v !== '')); act(() => (route.submit ? route.submit(args) : convert(on, { route: route.id, to: route.to, args, ...(into ? { into } : {}) }))); } }, el('b', null, labelOf(route)), both(route.does) ? el('span.t2', null, both(route.does)) : null, ...fields, el('div.h-pie', null, el('button.h-btn', { type: 'button', onclick: () => (form ? box.close() : back()) }, form ? t('cancel') : t('back')), el('button.h-btn.h-btn-1', { type: 'submit' }, t('answer'))));
     input.hidden = true; listing.replaceWith(f); asking = f; f.querySelector('.h-campo,.h-sel')?.focus();
   };
   const nameOf = (f) => { const [a, b] = f.split('/'); return b ? b.toUpperCase() : typeName(a); };
-  const foundRow = (x, detail, updated) => ({ id: 'thing:' + x.uri, uri: x.uri, group: t('found'), title: x.title || x.uri, detail: [appName(x.app), String(detail || '').replace(/\s+/g, ' ')].filter(Boolean).join(', '), after: updated ? when(updated) : '', icon: x.type || x.kind, always: true, weight: 0, run: () => openThing(x), alt: { run: () => preview(x) }, thing: x });
+  const foundRow = (x, detail, updated) => ({ id: 'thing:' + x.uri, uri: x.uri, group: t('found'), title: x.title || x.uri, detail: [appName(x.app), String(detail || '').replace(/\s+/g, ' ')].filter(Boolean).join(', '), after: updated ? when(updated) : '', icon: x.type || x.kind, always: true, weight: 0, run: () => openThing(x), alt: { title: t('look'), run: () => preview(x) }, thing: x });
   /** What has to be asked for: the page's providers, the family's things and, a little later, everything else it holds. */
   function later() {
     controller?.abort(); const mine = new AbortController(); controller = mine; const text = input.value.trim(); let open = 1;
@@ -1296,7 +1341,7 @@ export function palette({ things = null, query = '', form = null, into = null } 
     for (const [id, source] of providers) load((async () => source(text, on, mine.signal))(), (v) => fromProviders.set(id, (v || []).map((r, i) => ({ weight: 4, id: `${id}:${i}`, ...r }))));
     if (text.length >= 2) {
       load(ask(`/api/things?limit=8&q=${q(text)}`, { signal: mine.signal }), (d) => { const list = (d.things || []).map((x) => foundRow(asThing(x), x.summary, x.updated)); found = [...list, ...found.filter((r) => r.deep && !list.some((x) => x.uri === r.uri))]; });
-      load(new Promise((resolve) => { setTimeout(resolve, 220); }).then(() => (mine.signal.aborted ? { groups: [] } : ask('/api/search', { method: 'POST', body: { q: text, limit: 6 }, signal: mine.signal }))), (d) => {
+      if (!isOff('search')) load(new Promise((resolve) => { setTimeout(resolve, 220); }).then(() => (mine.signal.aborted ? { groups: [] } : ask('/api/search', { method: 'POST', body: { q: text, limit: 6 }, signal: mine.signal }))), (d) => {
         const seen = new Set(found.map((r) => r.uri)); const hits = (d.groups || []).flatMap((x) => (x.hits || x.results || []).slice(0, 5)).filter((h) => h.uri && parse(h.uri) && !seen.has(h.uri) && seen.add(h.uri));
         found = [...found, ...hits.slice(0, 12).map((h) => ({ ...foundRow(asThing({ uri: h.uri, title: h.title }), h.snippet), deep: true }))];
       });
@@ -1330,11 +1375,11 @@ async function saveAs(thing, type) { await ready; const a = el('a', { href: `${i
 
 // ------------------------------------------------------------------------------------------------------------ the tray
 
-let held = []; let trayBox = null; let trayOpen = false; let dragging = null; let trayFailed = false; let glow = 0;
-const trayPost = (what, body = {}) => ask('/api/tray/' + what, { method: 'POST', body }).then((d) => { setTray(d.items || []); return d; });
+let held = []; let trayBox = null; let trayOpen = false; let dragging = null; let glow = 0; let rev = '';
+const trayPost = (what, body = {}) => ask('/api/tray/' + what, { method: 'POST', body }).then((d) => { rev = d.rev || ''; setTray(d.items || []); return d; });
 export const tray = {
   items: () => held.map((x) => ({ ...x })),
-  async refresh() { try { const d = await ask('/api/tray'); trayFailed = false; setTray(d.items || []); } catch { trayFailed = true; } return tray.items(); },
+  async refresh() { try { const d = await ask('/api/tray' + (rev ? '?rev=' + q(rev) : '')); if (!d.same) { rev = d.rev || ''; setTray(d.items || []); } } catch { /* the Hub is off: asked again when the pointer comes back */ } return tray.items(); },
   async add(things) {
     const list = (Array.isArray(things) ? things : [things]).map(asThing).filter((x) => x && !(x.tray && !x.uri));
     if (list.length) try { await trayPost('add', { items: list.map(({ uri, title, type, text, url, path }) => ({ uri, title, type, text, url, path })) }); flash(); } catch (error) { complain(error); }
@@ -1352,11 +1397,20 @@ let channel = null; try { channel = new BroadcastChannel('hoard-tray'); channel.
 function setTray(items) { const same = JSON.stringify(items) === JSON.stringify(held); held = items; if (same) return; channel?.postMessage(1); dispatch('hoard-tray', { items: tray.items() }); drawTray(); }
 function flash() { trayOpen = true; drawTray(); clearTimeout(glow); glow = setTimeout(() => { if (!trayBox?.matches(':hover,:focus-within') && !dragging) tray.close(); }, 2600); }
 const heldThing = (item) => ({ ...(item.uri ? asThing({ uri: item.uri, title: item.title, type: item.type }) : { title: item.title || '', type: item.type || '', app: '', text: item.text, url: item.url, path: item.path }), tray: item.id, ...(item.preview ? { preview: prefixed(item.preview) } : {}) });
+/** On a phone the folded tray stands on the app's own bar of destinations, not over it. */
+function above() {
+  if (!coarse()) return '';
+  for (const node of doc.elementsFromPoint(Math.min(60, innerWidth / 4), innerHeight - 6)) {
+    if (node === host || !node.closest) continue; const bar = node.closest('nav,footer,[role=navigation],[role=toolbar],[role=tablist]'); const r = bar && bar.getBoundingClientRect();
+    if (r && r.height < 120 && r.bottom >= innerHeight - 2 && r.width > innerWidth * 0.7) return Math.round(innerHeight - r.top) + 'px';
+  }
+  return '';
+}
 function drawTray() {
   const wanted = !isOff('tray') && !isOff('trayUI') && (held.length > 0 || dragging);
   if (!wanted) { trayBox?.remove(); trayBox = null; toasts?.style.removeProperty('--sube'); return; }
   layer(); if (!trayBox) { trayBox = el('div.bandeja.h-suelto', { role: 'region', 'aria-label': t('tray') }); raiz.append(trayBox); wireTray(trayBox); }
-  const open = trayOpen || Boolean(dragging); trayBox.classList.toggle('abierta', open); toasts.style.setProperty('--sube', open ? '92px' : '26px');
+  const open = trayOpen || Boolean(dragging); trayBox.classList.toggle('abierta', open); trayBox.style.bottom = above(); toasts.style.setProperty('--sube', open ? '92px' : '26px');
   if (!open) { trayBox.replaceChildren(el('button.asa', { type: 'button', 'aria-expanded': 'false', onclick: () => tray.open() }, icon('tray'), t('tray'), el('span.t3', null, String(held.length)))); return; }
   const had = new Map([...trayBox.querySelectorAll('.pz')].map((n) => [n.dataset.id, n])); const pieces = held.map((item) => had.get(item.id) || piece(item));
   trayBox.replaceChildren(el('div.cosas', null, pieces.length ? pieces : el('div.suelta', null, icon('tray'), t('drop'))), el('div.lado', null, el('button.h-btn.h-btn-0.h-btn-i.h-btn-s', { type: 'button', title: t('fold'), 'aria-label': t('fold'), onclick: () => tray.close() }, icon('down')), held.length ? el('button.h-btn.h-btn-0.h-btn-i.h-btn-s', { type: 'button', title: t('clear'), 'aria-label': t('clear'), onclick: () => tray.clear() }, icon('trash')) : null));
@@ -1423,7 +1477,7 @@ const mineAlready = (thing, target) => (target.uri ? thing.uri === target.uri : 
 const oursOnly = (e) => [...(e.dataTransfer?.types || [])].includes(DRAG_TYPE) && !isOff('drag') && e.target !== host && info.app !== 'hub';
 function onDragOver(e) {
   if (!oursOnly(e)) return; let target = targetOf(e.target instanceof Element ? e.target : root); if (target.own) { light(null); hint(null); over = null; return; }
-  const thing = dragging?.things[0]; if (thing && mineAlready(thing, target)) { light(null); hint(null); over = null; return; }
+  const thing = dragging?.things?.[0]; if (thing && mineAlready(thing, target)) { light(null); hint(null); over = null; return; }
   const key = target.uri || target.to; if (over?.key === key) { if (over.none) return; e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'copy'; return; }
   e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'copy'; const now = { key, target }; over = now; light(target.node); const name = target.uri ? titleIn(target.node) : appName(info.app); hint(t('dropHere', name), !target.node); if (!thing) return;
   const settle = (routes, where) => { if (over !== now) return true; if (!routes.length) return false; now.target = where; light(where.node); hint(routes.length === 1 ? both(routes[0].does) || t('dropHere', name) : t('dropHere', where.uri ? name : appName(info.app)), !where.node); return true; };
@@ -1505,7 +1559,9 @@ doc.addEventListener('contextmenu', (e) => { if (long || press) e.preventDefault
 
 // ------------------------------------------------------------------------------------------------------------ start
 
-const api = { version: VERSION, preview, palette, tray, convert, ask: askFaustus, tonight, provide, toast, paint, ratio, selected, openThing, dragData, previewOf, ready, info: () => ({ ...info }), close: () => [...windows].reverse().forEach((w) => w.close()) };
+/** What another module of the family draws with (world.js, compare-view.js): the same nodes, look, windows, 3D and way to the Hub. */
+export const kit = { el, icon, ask, lang, both, shade, windowed, reduced, clock, bars, loadMesh, readMesh, Scene, appName, loadNames, mark, openThing, convert };
+const api = { version: VERSION, preview, palette, tray, convert, ask: askFaustus, tonight, provide, toast, paint, ratio, compare: compareWindow, selected, openThing, dragData, previewOf, ready, info: () => ({ ...info }), close: () => [...windows].reverse().forEach((w) => w.close()) };
 for (const [key, value] of Object.entries(api)) if (!(key in g)) g[key] = value;
 export default g;
 async function start() {
@@ -1514,6 +1570,7 @@ async function start() {
   for (const job of running()) if (Date.now() - job.at < 6 * 36e5) follow(job.id, job.title); else store.set('jobs', running().filter((x) => x.id !== job.id));
   if (isOff('tray')) return; tray.refresh();
   addEventListener('focus', () => tray.refresh()); doc.addEventListener('visibilitychange', () => { if (!doc.hidden) tray.refresh(); });
-  setInterval(() => { if (!doc.hidden && !trayFailed) tray.refresh(); }, 30000);
+  // Another window may have left something: it is asked when the pointer comes in, which is before anybody can look for it here.
+  let asked = Date.now(); root.addEventListener('mouseenter', () => { if (Date.now() - asked > 1500) { asked = Date.now(); tray.refresh(); } });
 }
 if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
