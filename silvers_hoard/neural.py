@@ -132,6 +132,9 @@ class NeuralAI:
             except SilverError as exc:
                 log.info("neural AI: %s", exc.message)
 
+    def running(self) -> bool:
+        return bool(self._proc and self._proc.poll() is None)
+
     def stop(self) -> dict[str, Any]:
         with self._lock:
             if self._proc and self._proc.poll() is None:

@@ -55,6 +55,7 @@
     "picture-viewer"
   ],
   "x-family": {
+    "hosted": true,
     "link_check": {"health_tool": "silver_link_health"},
     "isolated_instance": {
       "data_env": "SILVER_DATA_DIR",

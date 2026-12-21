@@ -201,7 +201,14 @@ class Services:
             pass
 
     def health(self) -> dict[str, Any]:
-        return {"engine": self.engine.status(), "counts": self.store.counts(), "master_ai": master_status()}
+        return {"engine": self.engine.status(), "counts": self.store.counts(), "master_ai": master_status(), "busy": self.busy()}
+
+    def busy(self) -> bool:
+        """Somebody is playing or a job is under way: the app must not be closed for lack of use. The battle engine by itself does
+        not count: it starts again with the app."""
+        return bool(self.store.jobs(status="running", limit=1) or self.store.jobs(status="queued", limit=1)
+                    or self.store.battles(status="running", limit=1) or self.store.battles(status="live", limit=1)
+                    or self.pvp.serving() or bool(self.cups._running) or self.neural.running())
 
     AI_LEVEL_TEXT = {
         "random": "Picks any legal move.",

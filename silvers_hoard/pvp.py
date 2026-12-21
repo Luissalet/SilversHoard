@@ -588,6 +588,9 @@ class Pvp:
                               hint="Another program may use it: change pvp_port in Settings.")
         self.port = port
 
+    def serving(self) -> bool:
+        return bool(self._server and self._server.started and not self._server.should_exit)
+
     def stop(self) -> None:
         if self._server:
             self._server.should_exit = True
