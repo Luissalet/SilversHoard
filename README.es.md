@@ -89,11 +89,28 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 
 Requisitos: Node.js 20 o superior, Python 3.11 o superior.
 
-```bash
-npm ci                       # motor y cliente
-npm run build                # interfaz y plantilla de la página jugable
-python -m venv venv && venv/Scripts/pip install -r requirements.txt   # venv/bin/pip en Linux y macOS
-venv/Scripts/python -m silvers_hoard    # http://127.0.0.1:5230
+Windows:
+
+```powershell
+git clone https://github.com/Luissalet/SilversHoard.git
+cd SilversHoard
+python -m venv venv
+npm ci                                 # motor y cliente
+npm run build                          # interfaz y plantilla de la página jugable
+venv\Scripts\python -m pip install -r requirements.txt
+venv\Scripts\python -m silvers_hoard   # http://127.0.0.1:5230
+```
+
+Linux y macOS:
+
+```sh
+git clone https://github.com/Luissalet/SilversHoard.git
+cd SilversHoard
+python3 -m venv venv
+npm ci                             # motor y cliente
+npm run build                      # interfaz y plantilla de la página jugable
+venv/bin/python -m pip install -r requirements.txt
+venv/bin/python -m silvers_hoard   # http://127.0.0.1:5230
 ```
 
 Extras opcionales: `requirements-master.txt` (IA maestra, con la compilación para la novena generación descrita en el archivo), `requirements-video.txt` (captura de vídeo y carteles con Playwright y un navegador compatible) y `requirements-icon.txt` (generación de iconos). Configura `neural_ai_python` en Ajustes para activar la IA neuronal con un entorno de Python independiente. Consulta `neural_ai` en el catálogo de herramientas para ver cómo configurarlo.

@@ -89,11 +89,28 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 
 Requirements: Node.js 20+, Python 3.11+.
 
-```bash
-npm ci                       # engine and client
-npm run build                # UI and playable-page template
-python -m venv venv && venv/Scripts/pip install -r requirements.txt   # venv/bin/pip on Linux and macOS
-venv/Scripts/python -m silvers_hoard    # http://127.0.0.1:5230
+Windows:
+
+```powershell
+git clone https://github.com/Luissalet/SilversHoard.git
+cd SilversHoard
+python -m venv venv
+npm ci                                 # engine and client
+npm run build                          # UI and playable-page template
+venv\Scripts\python -m pip install -r requirements.txt
+venv\Scripts\python -m silvers_hoard   # http://127.0.0.1:5230
+```
+
+Linux and macOS:
+
+```sh
+git clone https://github.com/Luissalet/SilversHoard.git
+cd SilversHoard
+python3 -m venv venv
+npm ci                             # engine and client
+npm run build                      # UI and playable-page template
+venv/bin/python -m pip install -r requirements.txt
+venv/bin/python -m silvers_hoard   # http://127.0.0.1:5230
 ```
 
 Optional extras: `requirements-master.txt` (master AI, with the generation 9 build described in the file), `requirements-video.txt` (video and poster capture with Playwright and a supported browser), and `requirements-icon.txt` (icon generation). Set `neural_ai_python` in Settings to enable the neural AI with a separate Python environment. See `neural_ai` in the tool catalogue for setup details.
