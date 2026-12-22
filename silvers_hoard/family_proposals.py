@@ -18,11 +18,11 @@ if TYPE_CHECKING:  # pragma: no cover
 
 MISSING = fam_proposals.MISSING
 STATS = (("hp", "HP"), ("atk", "Atk"), ("def", "Def"), ("spa", "SpA"), ("spd", "SpD"), ("spe", "Spe"))
-TRAINER_FIELDS = ("name", "title", "format", "ai_level", "ai_style", "avatar", "notes", "tags")
+TRAINER_FIELDS = ("name", "title", "owner", "format", "ai_level", "ai_style", "avatar", "notes", "tags", "favorite")
 GYM_FIELDS = ("name", "city", "type", "badge", "badge_color", "badge_image", "description", "format", "rules", "level_rules", "leader_id", "rt_arena", "backdrop", "map")
 LEAGUE_FIELDS = ("name", "description", "format", "rules", "level_rules", "champion_id", "badges_required")
 ARENA_FIELDS = ("name", "floor", "rocks", "weather", "weather_rules")
-MEMBER_FIELDS = ("species", "name", "item", "ability", "nature", "teraType", "gender", "level", "shiny")
+MEMBER_FIELDS = ("species", "name", "item", "ability", "nature", "teraType", "gender", "level", "shiny", "happiness", "hpType", "gigantamax", "dynamaxLevel", "pokeball")
 LABELS = {
     "name": "nombre", "title": "título", "owner": "dueño", "format": "formato", "ai_level": "nivel de la IA", "ai_style": "estilo de la IA", "avatar": "retrato",
     "notes": "notas", "tags": "etiquetas", "team": "equipo", "city": "ciudad", "type": "tipo", "badge": "medalla", "badge_color": "color de la medalla",
@@ -30,6 +30,7 @@ LABELS = {
     "rt_arena": "arena", "backdrop": "fondo", "map": "mapa", "gyms": "gimnasios", "elite_four": "Alto Mando", "champion_id": "campeón", "badges_required": "medallas necesarias",
     "floor": "suelo", "rocks": "rocas", "weather": "tiempo", "weather_rules": "efectos del tiempo", "species": "Pokémon", "item": "objeto", "ability": "habilidad",
     "nature": "naturaleza", "teraType": "teratipo", "gender": "sexo", "level": "nivel", "shiny": "variocolor", "evs": "EV", "ivs": "IV", "moves": "movimiento",
+    "favorite": "favorito", "happiness": "amistad", "hpType": "tipo de Poder Oculto", "gigantamax": "Gigamax", "dynamaxLevel": "nivel de Dinamax", "pokeball": "Poké Ball",
 }
 LINES = {"intro": "al empezar", "last": "con el último Pokémon", "last_low": "con el último, malherido", "win": "al ganar", "lose": "al perder", "after": "tras el combate",
          "on_ko": "al derribar", "on_faint": "al perder un Pokémon", "on_super": "con un golpe supereficaz", "on_switch": "al cambiar", "phase": "al cambiar de táctica",
@@ -63,8 +64,12 @@ def member_ids(team: list[dict[str, Any]]) -> list[str]:
     return out
 
 
+def _blank(value: Any) -> bool:
+    return value is None or value is False or value == ""     # 0 is a value: a friendship of 0 is what Frustration wants
+
+
 def member_view(one: dict[str, Any], ident: str) -> dict[str, Any]:
-    out: dict[str, Any] = {"id": ident, **{k: one[k] for k in MEMBER_FIELDS if one.get(k) not in (None, "", False)}}
+    out: dict[str, Any] = {"id": ident, **{k: one[k] for k in MEMBER_FIELDS if not _blank(one.get(k))}}
     out["moves"] = {str(i): m for i, m in enumerate(one.get("moves") or [], 1) if m}
     evs, ivs = _spread(one.get("evs"), 0), _spread(one.get("ivs"), 31)
     return {**out, **({"evs": evs} if evs else {}), **({"ivs": ivs} if ivs else {})}
@@ -73,7 +78,7 @@ def member_view(one: dict[str, Any], ident: str) -> dict[str, Any]:
 def member_of(view: dict[str, Any], base: Optional[dict[str, Any]] = None) -> dict[str, Any]:
     out = copy.deepcopy(base or {})
     for key in MEMBER_FIELDS:
-        if view.get(key) in (None, "", False):
+        if _blank(view.get(key)):
             out.pop(key, None)
         else:
             out[key] = view[key]
@@ -95,7 +100,8 @@ def _items(ids: Optional[list[str]]) -> list[dict[str, Any]]:
 def load_trainer(svc: "Services", ident: str) -> Any:
     t = svc.store.trainer(ident)
     team = t.get("team") or []
-    return {**{k: t.get(k) for k in TRAINER_FIELDS}, "dialogue": dict(t.get("dialogue") or {}), "team": [member_view(m, i) for m, i in zip(team, member_ids(team))]}
+    return {**{k: t.get(k) for k in TRAINER_FIELDS}, "favorite": bool(t.get("favorite")), "dialogue": dict(t.get("dialogue") or {}),
+            "team": [member_view(m, i) for m, i in zip(team, member_ids(team))]}
 
 
 def load_gym(svc: "Services", ident: str) -> Any:
@@ -138,7 +144,8 @@ def apply_trainer(svc: "Services", ref: fam_proposals.Ref, value: Any) -> Any:
         svc.trainer_update(ref.id, {"dialogue": {ref.parts[1]: "" if value is MISSING else value}})
         return None
     if head != "team":
-        svc.trainer_update(ref.id, {head: [] if value is MISSING and head == "tags" else "" if value is MISSING else value})
+        empty = {"tags": [], "favorite": False}.get(head, "")
+        svc.trainer_update(ref.id, {head: empty if value is MISSING else value})
         return None
     team = svc.store.trainer(ref.id).get("team") or []
     ids = member_ids(team)

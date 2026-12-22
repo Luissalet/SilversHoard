@@ -51,6 +51,27 @@ def test_member_round_trip_keeps_what_it_does_not_show():
     assert view["evs"] == "252 Atk / 4 SpD / 252 Spe" and view["moves"] == {"1": "Earthquake", "2": "Outrage"}
     assert family_proposals.member_of(view, one) == one
     assert family_proposals.member_ids([{"species": "Mr. Mime"}, {"species": "Mr. Mime"}]) == ["mr-mime", "mr-mime-2"]
+    rare = {"species": "Pikachu", "moves": ["Frustration"], "happiness": 0, "gigantamax": True, "dynamaxLevel": 0, "hpType": "Ice", "pokeball": "Luxury Ball"}
+    back = family_proposals.member_of(family_proposals.member_view(rare, "pikachu"))      # written again from what a change keeps
+    assert back == rare
+
+
+@needs_engine
+def test_a_favourite_waits_too_and_a_pokemon_comes_back_whole(call):
+    paste = TEAM + "\n\nPikachu @ Light Ball\nAbility: Static\nHappiness: 0\nPokeball: Luxury Ball\nGigantamax: Yes\n- Surf"
+    t = call("trainer_create", {"name": "Marina", "paste": paste})
+    mine = {"X-Agent-Session": "s2", "X-Hoard-Mode": "propose"}
+    call("trainer_update", {"id": t["id"], "favorite": True, "owner": "Bego", "team": t["team"][:2]}, **mine)
+    row = call("proposal_list", {"uri": f"hoard://silver/trainer/{t['id']}"})["proposals"][0]
+    whole = call("proposal_get", {"proposal": row["id"]})
+    changes = {c["path"]: c["n"] for c in (whole.get("proposal") or whole)["changes"]}
+    assert set(changes) == {"favorite", "owner", "team/pikachu"}
+    call("proposal_decide", {"proposal": row["id"], "keep": list(changes.values())})
+    now = call("trainer_get", {"id": t["id"]})
+    assert now["favorite"] and now["owner"] == "Bego" and len(now["team"]) == 2
+    call("proposal_undo", {"proposal": row["id"], "changes": list(changes.values())})
+    now = call("trainer_get", {"id": t["id"]})
+    assert not now["favorite"] and now["owner"] == t["owner"] and now["team"] == t["team"]
 
 
 @needs_engine
