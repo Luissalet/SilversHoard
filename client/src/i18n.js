@@ -1154,9 +1154,9 @@ export function initialLang() {
     const stored = localStorage.getItem("silver-lang");
     if (stored === "es" || stored === "en") return stored;
   } catch {
-    // storage may be blocked; English is the default
+    // storage may be blocked: the browser's language decides
   }
-  return "en";
+  return typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
 }
 
 // the real-time mode keeps its words next to its screen
