@@ -72,8 +72,6 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 - Espacio abre un vistazo de lo elegido; Ctrl K busca entrenadores y hace lo que corresponde a la selección (combatir, enfrentarlos, copa, copiar la crónica, llevarlo a otra app); las cosas se arrastran a la bandeja o sobre un entrenador o un gimnasio. Tema oscuro y claro.
 
 ### Pantallas y gestos
-- Inicio enseña las dos esquinas listas para combatir, los últimos combates con los dos equipos como acabaron y lo que está en marcha. Entrenadores e Historial son listas con lo elegido al lado: el equipo y las frases de un entrenador, o la imagen y la crónica de un combate.
-- Espacio abre un vistazo de lo elegido; Ctrl K busca entrenadores y hace lo que corresponde a la selección (combatir, enfrentarlos, copa, copiar la crónica, llevarlo a otra app); las cosas se arrastran a la bandeja o sobre un entrenador o un gimnasio. Tema oscuro y claro.
 
 ### Cambios de los agentes
 - Lo que un agente cambia en un entrenador, un gimnasio, una liga o una arena espera aparte, cosa a cosa: un movimiento, un objeto, una frase, el orden del gimnasio. Cada cambio se marca en su sitio, con Conservar y Descartar, y se puede deshacer.
