@@ -137,8 +137,8 @@ export default function EfectosPixel() {
             <div className="space-y-2">
               <EffectCanvas lib={lib} id={sel} type={form.tint && target ? target.type : type} color={form.color} big label={info.title} />
               <p className="help">
-                {lang === "en" ? info.category : lib.CATEGORY_ES[info.category]}, {info.loop ? tr("loop") : tr("once")}, {info.seconds} s, {info.size.join("×")} px
-                {info.on_body ? `, ${tr("on_body")}` : ""}
+                {lang === "en" ? info.category : lib.CATEGORY_ES[info.category]} · {info.loop ? tr("loop") : tr("once")} · {info.seconds} s · {info.size.join("×")} px
+                {info.on_body ? ` · ${tr("on_body")}` : ""}
               </p>
               <p className="help">{tr("desc_original")}: {info.desc}</p>
               <p className="help">{tr("options")}: {info.options.join(", ")}</p>
@@ -216,7 +216,7 @@ export default function EfectosPixel() {
                 data-testid={`pixelfx-card-${id}`} aria-pressed={sel === id}>
                 <EffectCanvas lib={lib} id={id} type={type} label={i.title} />
                 <div className="text-sm font-semibold">{i.title}</div>
-                <div className="help">{id}, {i.loop ? tr("loop") : tr("once")}{i.on_body ? `, ${tr("on_body_short")}` : ""}</div>
+                <div className="help">{id} · {i.loop ? tr("loop") : tr("once")}{i.on_body ? ` · ${tr("on_body_short")}` : ""}</div>
                 <div className="help">{n ? tr("moves_n", { n }) : tr("explorer_only")}</div>
               </button>
             );
@@ -234,7 +234,7 @@ export default function EfectosPixel() {
                 {pins.data.pins.map((p) => (
                   <tr key={p.move}>
                     <td>{lang === "en" ? p.name : NAMES_ES.moves?.[p.move] || p.name}</td>
-                    <td><button type="button" className="btn-link" onClick={() => select(p.effect)}>{p.effect}</button>{p.color ? ` (${p.color})` : p.tint ? ` (${tr("tint_short")})` : ""}{p.role ? `, ${tr(`role_${p.role}`)}` : ""}</td>
+                    <td><button type="button" className="btn-link" onClick={() => select(p.effect)}>{p.effect}</button>{p.color ? ` (${p.color})` : p.tint ? ` (${tr("tint_short")})` : ""}{p.role ? ` · ${tr(`role_${p.role}`)}` : ""}</td>
                     <td className="help">{p.auto?.effect || "—"}</td>
                     <td><Busy busy={busy[`unpin-${p.move}`]} className="btn" onClick={() => unpin(p.move)}>{tr("unpin")}</Busy></td>
                   </tr>

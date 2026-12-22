@@ -66,7 +66,7 @@ function ResultView({ r }) {
         {r.won ? t("friend_won", { name: r.challenger, target: loc(r.gym || r.trainer, lang) }) : t("friend_lost", { name: r.challenger, target: loc(r.gym || r.trainer, lang) })}{" "}
         {r.verified ? <>{t("friend_checked")}{" "}</> : r.verified_real_time > 0 && <>{t("friend_verified", { n: r.verified_real_time })}{" "}</>}
         {r.week && <>{t("friend_week", { week: r.week })}{" "}</>}
-        <a className="btn-link" href="#/amigos">{t("see_leaderboard")}</a>{", "}
+        <a className="btn-link" href="#/amigos">{t("see_leaderboard")}</a>{" · "}
         {r.battle_id && <a className="btn-link" href={`#/combate/${r.battle_id}`}>{t("replay")}</a>}
       </div>{r.team_paste && <ResultTeam key={r.battle_id} r={r} />}</>
     );
@@ -90,7 +90,7 @@ export default function Compartir() {
   };
   return (
     <div className="space-y-5">
-      <div className="page-head"><div className="min-w-0"><h1>{t("nav_share")}</h1></div></div>
+      <div className="page-head"><div className="min-w-0"><h1>{t("nav_share")}</h1><p className="help">{t("share_help")}</p></div></div>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="panel space-y-3">
           <h2>{t("import_paste")}</h2>
@@ -103,7 +103,7 @@ export default function Compartir() {
         </div>
         <div className="panel space-y-3">
           <h2>{t("import_file")}</h2>
-          <input ref={fileRef} type="file" className="field" aria-label={t("import_file")} accept=".hoardtrainer,.hoardgym,.hoardleague,.silverexercise,.html,.json,.txt,.sav,.srm" />
+          <input ref={fileRef} type="file" className="field" accept=".hoardtrainer,.hoardgym,.hoardleague,.silverexercise,.html,.json,.txt,.sav,.srm" />
           <Busy busy={busy.f} className="btn btn-primary" onClick={importFile}><Icon d={ICONS.upload} size={14} /> {t("import")}</Busy>
           <p className="help">{t("import_file_help")}</p>
         </div>

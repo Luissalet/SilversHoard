@@ -26,7 +26,7 @@ const ivText = (ivs) => {
 function VariantRow({ v, on, onPick, lang, t }) {
   const labels = lang === "en" ? v.labels : v.labels_es;
   const alt = lang === "en" ? v.labels_alt : v.labels_alt_es;
-  const title = [...labels, v.with ? `${lang === "en" ? "with" : "con"} ${v.with}` : ""].filter(Boolean).join(", ") || (lang === "en" ? v.game_name : v.game_name_es);
+  const title = [...labels, v.with ? `${lang === "en" ? "with" : "con"} ${v.with}` : ""].filter(Boolean).join(" · ") || (lang === "en" ? v.game_name : v.game_name_es);
   return (
     <button type="button" className={`char-variant ${on ? "is-on" : ""}`} aria-pressed={on} onClick={onPick}>
       <Avatar url={v.sprite_url} name={title} size={44} />
@@ -47,10 +47,10 @@ function VariantRow({ v, on, onPick, lang, t }) {
         <div className="char-mons">
           {v.sets.map((s, i) => (
             <span key={i} className="char-mon" title={[s.species, nameOf("ability", s.ability, lang), nameOf("item", s.item, lang), s.nature ? nameOf("nature", s.nature, lang) : "",
-              ivText(s.ivs), ...(s.moves || []).map((m) => nameOf("move", m, lang))].filter(Boolean).join(", ")}>
+              ivText(s.ivs), ...(s.moves || []).map((m) => nameOf("move", m, lang))].filter(Boolean).join(" · ")}>
               <MonIcon species={s.species} size={30} />
-              <b>{s.species}</b>&nbsp;{t("char_level", { n: s.level })}{s.item ? `, ${nameOf("item", s.item, lang)}` : ""}
-              {s.nature ? `, ${nameOf("nature", s.nature, lang)}` : ""}{s.ivs ? `, ${ivText(s.ivs)}` : ""}
+              <b>{s.species}</b>&nbsp;{t("char_level", { n: s.level })}{s.item ? ` · ${nameOf("item", s.item, lang)}` : ""}
+              {s.nature ? ` · ${nameOf("nature", s.nature, lang)}` : ""}{s.ivs ? ` · ${ivText(s.ivs)}` : ""}
             </span>
           ))}
         </div>
@@ -130,8 +130,8 @@ export default function Personaje({ param, query }) {
           <Avatar url={spriteUrl} name={name} size={112} />
         </button>
         <div className="min-w-0 space-y-1">
-          <h1>{name}{lang !== "en" && c.name !== c.name_es ? <span className="help">, {c.name}</span> : null}</h1>
-          <div className="help">{t("chars_teams_n", { n: c.variants.length })}, {t("chars_sprites_n", { n: c.sprites.length })}</div>
+          <h1>{name}{lang !== "en" && c.name !== c.name_es ? <span className="help"> · {c.name}</span> : null}</h1>
+          <div className="help">{t("chars_teams_n", { n: c.variants.length })} · {t("chars_sprites_n", { n: c.sprites.length })}</div>
           {art && <div className="help">{t("char_art_chosen", { label: art.title })}</div>}
           {!art && c.sprites.find((x) => x.id === spriteId)?.artist && (
             <div className="help"><a className="btn-link" href="#/creditos">{t("sprite_by", { name: c.sprites.find((x) => x.id === spriteId).artist })}</a></div>
@@ -146,7 +146,7 @@ export default function Personaje({ param, query }) {
             <button key={s.id} type="button" role="radio" aria-checked={!art && s.id === spriteId} className={`sprite-pick ${!art && s.id === spriteId ? "is-on" : ""}`}
               onClick={() => { if (!art && s.id === spriteId) setViewer({ index: looks.findIndex((x) => x.sprite === s.id) }); setArt(null); setSprite(s.id); }}
               onDoubleClick={() => setViewer({ index: looks.findIndex((x) => x.sprite === s.id) })}
-              title={`${s.artist ? `${s.id}, ${t("sprite_by", { name: s.artist })}` : s.id}, ${t("char_click_again")}`}>
+              title={`${s.artist ? `${s.id} · ${t("sprite_by", { name: s.artist })}` : s.id} · ${t("char_click_again")}`}>
               <img src={s.url} alt="" loading="lazy" className="pixelated" />
               <span>{lang === "en" ? s.label : s.label_es}</span>
             </button>
@@ -156,7 +156,7 @@ export default function Personaje({ param, query }) {
 
       <Section title={t("char_art")} count={arts.length || undefined} sub={t("char_art_help")}>
         <OfficialArtGrid query={c.name} selected={art?.file || ""} onLoaded={(r) => setArts((r.images || []).map((im) => ({ ...im, url: im.full, thumb: im.thumb,
-          title: lang === "en" ? im.label : im.label_es, sub: im.page, credit: "Pokémon Wiki (Fandom), © Nintendo, Creatures, GAME FREAK", href: im.page_url })))}
+          title: lang === "en" ? im.label : im.label_es, sub: im.page, credit: "Pokémon Wiki (Fandom) · © Nintendo, Creatures, GAME FREAK", href: im.page_url })))}
           onOpen={(i, items) => { const it = items[i]; if (art?.file === it.file) setViewer({ index: c.sprites.length + i }); setArt(it); }} />
       </Section>
 
@@ -177,7 +177,7 @@ export default function Personaje({ param, query }) {
         <div className="space-y-4">
           {groups.map((g) => (
             <div key={g.key} className="char-game">
-              <h3>{g.game} <span className="help">· {t("chars_gen_n", { n: g.gen })}{g.side ? `, ${t("char_side")}` : ""}</span></h3>
+              <h3>{g.game} <span className="help">· {t("chars_gen_n", { n: g.gen })}{g.side ? ` · ${t("char_side")}` : ""}</span></h3>
               {g.list.map((v) => <VariantRow key={v.id} v={v} on={v.id === variant?.id} onPick={() => { setVariantId(v.id); setSprite(""); }} lang={lang} t={t} />)}
             </div>
           ))}

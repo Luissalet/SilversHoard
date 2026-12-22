@@ -211,32 +211,15 @@ export function CopyButton({ text, label }) {
 }
 
 // ------------------------------------------------------------------ dialogs
-/** The focus goes inside a dialog when it opens and back to what opened it when it closes; Escape closes it. */
-function useDialogFocus(ref, onClose, first) {
-  const close = useRef(onClose);
-  close.current = onClose;
-  useEffect(() => {
-    const before = document.activeElement;
-    const onKey = (e) => {
-      if (e.key === "Escape") { e.stopPropagation(); close.current(); return; }
-      if (e.key !== "Tab" || !ref.current) return;
-      const stops = [...ref.current.querySelectorAll("a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex='0']")].filter((x) => x.offsetParent);
-      const end = e.shiftKey ? stops[0] : stops.at(-1);
-      if (stops.length && (document.activeElement === end || !ref.current.contains(document.activeElement))) { e.preventDefault(); (e.shiftKey ? stops.at(-1) : stops[0]).focus(); }
-    };
-    window.addEventListener("keydown", onKey);
-    const node = ref.current;
-    if (node && !node.contains(document.activeElement)) (first?.current || node.querySelector("input:not([type=checkbox]), select, textarea") || node.querySelector(".modal-foot button, button"))?.focus();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      if (before?.isConnected && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected || node?.contains(document.activeElement))) before.focus();
-    };
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
-}
-
 export function Modal({ title, onClose, children, wide, footer }) {
   const ref = useRef(null);
-  useDialogFocus(ref, onClose);
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
+    window.addEventListener("keydown", onKey);
+    const first = ref.current?.querySelector("input:not([type=checkbox]), select, textarea");
+    (first || ref.current?.querySelector("button"))?.focus();
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return (
     <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={`modal ${wide ? "modal-wide" : ""}`} ref={ref} role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}>
@@ -252,12 +235,15 @@ export function Modal({ title, onClose, children, wide, footer }) {
 }
 
 export function Drawer({ title, onClose, children, actions }) {
-  const ref = useRef(null);
-  useDialogFocus(ref, onClose);
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return (
     <>
       <div className="modal-backdrop" style={{ zIndex: 64 }} onMouseDown={onClose} aria-hidden="true" />
-      <div className="drawer space-y-3" ref={ref} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="drawer space-y-3" role="dialog" aria-modal="true" aria-label={title}>
         <div className="flex items-start gap-2">
           <h2 className="min-w-0 flex-1" style={{ overflowWrap: "anywhere" }}>{title}</h2>
           {actions}
@@ -280,17 +266,19 @@ export function Tabs({ tabs, value, onChange }) {
 }
 
 export function ConfirmDialog({ request, onClose }) {
-  return request ? <Confirm request={request} onClose={onClose} /> : null;
-}
-
-function Confirm({ request, onClose }) {
   const { t } = useApp();
-  const ref = useRef(null);
   const cancelRef = useRef(null);
-  useDialogFocus(ref, () => onClose(false), cancelRef);
+  useEffect(() => {
+    if (!request) return undefined;
+    cancelRef.current?.focus();
+    const onKey = (e) => { if (e.key === "Escape") onClose(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [request, onClose]);
+  if (!request) return null;
   return (
     <div className="modal-backdrop" style={{ zIndex: 90 }} onClick={() => onClose(false)}>
-      <div className="modal" ref={ref} role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" onClick={(e) => e.stopPropagation()}>
+      <div className="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head"><h2 id="confirm-title" className="flex-1">{request.title || t("confirm")}</h2></div>
         <div className="modal-body space-y-2">
           <p>{request.message}</p>

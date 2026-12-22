@@ -49,7 +49,7 @@ export default function Hub({ param, query }) {
       {!roomActive && (
         <>
           <div className="page-head">
-            <div className="min-w-0"><h1>{s("title")}</h1></div>
+            <div className="min-w-0"><h1>{s("title")}</h1><p className="help">{s("intro")}</p></div>
           </div>
           <div role="tablist" className="tabs">
             {[["courses", "tab_courses"], ["events", "tab_events"], ["friends", "tab_friends"], ["records", "tab_records"]].map(([id, key]) => (
@@ -60,40 +60,40 @@ export default function Hub({ param, query }) {
       )}
 
       {tab === "courses" && (
-        <div className="silver-lines">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {COURSES.map((c) => (
-            <div key={c.key} className="silver-line is-tall">
-              <div className="flex items-center gap-3 silver-line-name">
+            <div key={c.key} className="panel pk-coursecard">
+              <div className="flex items-center gap-3">
                 {c.medal ? <MedalBadge stat={c.medal} size={46} /> : <span className="pk-nomedal pk-nomedal-big" aria-hidden="true" />}
                 <div className="min-w-0 grow">
                   <h3>{s(`course_${c.key}`)}</h3>
-                  <div className="help">{c.medal ? s(`medal_${c.medal}`) : s("events_n", { n: 4 })}</div>
+                  <div className="help">{s("events_n", { n: c.events ? c.events.length : 4 })}{c.medal ? ` · ${s(`medal_${c.medal}`)}` : ""}</div>
                 </div>
               </div>
               {c.events ? (
-                <ul className="pk-evlist">{c.events.map((id) => <li key={id}><span>{EVENTS[id].names[en]}</span><span className="help">{EVENTS[id].stats.map((k) => s(`stat_${k}`)).join(", ")}</span></li>)}</ul>
-              ) : <p className="help h-crece">{s("course_supreme_help")}</p>}
-              <button type="button" className="btn" onClick={() => setSetup({ course: c })}>{s("pick")}</button>
+                <ul className="pk-evlist">{c.events.map((id) => <li key={id}>{EVENTS[id].names[en]}<span className="help"> — {EVENTS[id].stats.map((k) => s(`stat_${k}`)).join(" · ")}</span></li>)}</ul>
+              ) : <p className="help">{s("course_supreme_help")}</p>}
+              <button type="button" className="btn btn-primary" onClick={() => setSetup({ course: c })}>{s("pick")}</button>
             </div>
           ))}
         </div>
       )}
 
       {tab === "events" && (
-        <div className="silver-lines">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {Object.keys(EVENTS).map((id) => {
             const mod = EVENTS[id];
             return (
-              <div key={id} className="silver-line is-tall">
-                <div className="min-w-0 silver-line-name">
+              <div key={id} className="panel pk-coursecard">
+                <div className="min-w-0">
                   <h3>{mod.names[en]}</h3>
-                  <span className="help">{id === "hurdle_dash" ? s("race") : s("seconds_n", { n: mod.seconds })}</span>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {mod.stats.map((k) => <span key={k} className="chip" style={{ color: STAT_COLORS[k] }}>{s(`stat_${k}`)}</span>)}
+                    <span className="chip">{id === "hurdle_dash" ? s("race") : s("seconds_n", { n: mod.seconds })}</span>
+                  </div>
                 </div>
-                <div className="h-crece">
-                  <div className="pk-stats">{mod.stats.map((k) => <span key={k} style={{ "--stat": STAT_COLORS[k] }}>{s(`stat_${k}`)}</span>)}</div>
-                  <p className="help">{mod.help[en]}</p>
-                </div>
-                <button type="button" className="btn" onClick={() => setSetup({ eventId: id })}>{s("play_alone")}</button>
+                <p className="help">{mod.help[en]}</p>
+                <button type="button" className="btn btn-primary" onClick={() => setSetup({ eventId: id })}>{s("play_alone")}</button>
               </div>
             );
           })}

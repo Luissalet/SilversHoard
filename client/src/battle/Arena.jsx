@@ -1,7 +1,7 @@
 // The battle screen: the field with both sides (sprites on their platforms, HP cards, team dots, field effects, trainers and their
 // lines) and the log. Reads the state kept by useBattlePlayer; draws nothing it does not know.
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { L, STATUS_COLORS, STATUS_SHORT, STATUS_SHORT_EN, STAT_SHORT, TYPE_COLORS, TYPE_INK, nameOf, typeName, toID } from "./dex.js";
+import { L, STATUS_COLORS, STATUS_SHORT, STATUS_SHORT_EN, STAT_SHORT, TYPE_COLORS, nameOf, typeName, toID } from "./dex.js";
 import { battleT } from "./strings.js";
 import { combinationValues, withCombinations } from "./expert-combinations.js";
 import SoundButton from "./SoundControl.jsx";
@@ -397,5 +397,5 @@ export default function Arena({ player, seats = {}, me = "p1", sprites, lang = "
 
 export function TypeBadge({ type, lang }) {
   if (!type) return null;
-  return <span className="b-type" style={{ background: TYPE_INK[type] || "#777" }}>{typeName(type, lang)}</span>;
+  return <span className="b-type" style={{ background: TYPE_COLORS[type] || "#777" }}>{typeName(type, lang)}</span>;
 }

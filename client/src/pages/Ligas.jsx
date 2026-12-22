@@ -8,7 +8,6 @@ import { Empty, ErrorBox, Icon, ICONS, Spinner, useBusy, useLoad, useStored } fr
 import { useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, GymBadge } from "../components/silver.jsx";
 import { loc } from "../loc.js";
-import { thing } from "../gestures.js";
 import PlaceFilters, { matchesPlace } from "../components/PlaceFilters.jsx";
 
 const TABS = ["games", "own", "friend"];
@@ -16,12 +15,12 @@ const TABS = ["games", "own", "friend"];
 function LeagueCard({ lg, busy, onOpen }) {
   const { t, lang } = useApp();
   return (
-    <a href={lg.id ? `#/liga/${lg.id}` : "#/ligas"} className="league-card" {...(lg.id ? thing("league", lg.id, loc(lg, lang), "game") : {})} aria-busy={busy || undefined}
+    <a href={lg.id ? `#/liga/${lg.id}` : "#/ligas"} className="league-card" aria-busy={busy || undefined}
       onClick={(e) => { if (!lg.id) { e.preventDefault(); if (!busy) onOpen(lg); } }}>
-      <div className="league-row">
-        <div className="min-w-0"><b className="trunc block">{loc(lg, lang)}</b><div className="help trunc">{loc(lg, lang, "description")}</div></div>
+      <div className="min-w-0 flex-1 space-y-2">
+        <div><b className="text-[16px]">{loc(lg, lang)}</b><div className="help">{loc(lg, lang, "description")}</div></div>
         {lg.gym_list.length > 0 && <div className="flex flex-wrap gap-1">{lg.gym_list.map((g) => <GymBadge key={g.id} image={g.badge_image} color={g.badge_color} size={26} label={loc(g, lang, "badge")} />)}</div>}
-        <div className="league-people">
+        <div className="flex flex-wrap items-center gap-2">
           {lg.elite_list.map((e) => <Avatar key={e.id} url={e.avatar_url} name={loc(e, lang)} size={34} />)}
           {lg.champion && <span className="league-champ"><Avatar url={lg.champion.avatar_url} name={loc(lg.champion, lang)} size={44} /><span className="help">{loc(lg.champion, lang)}</span></span>}
         </div>
@@ -55,7 +54,7 @@ export default function Ligas() {
   return (
     <div className="space-y-4">
       <div className="page-head">
-        <div className="min-w-0"><h1>{t("nav_leagues")}</h1></div>
+        <div className="min-w-0"><h1>{t("nav_leagues")}</h1><p className="help">{t("leagues_help")}</p></div>
         <div className="flex flex-wrap gap-2">
           <a className="btn btn-primary" href="#/liga/nueva"><Icon d={ICONS.plus} size={14} /> {t("new_league")}</a>
         </div>

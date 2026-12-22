@@ -14,7 +14,7 @@ export default function TeamSelection({ pool, value, onChange }) {
       {pool.map((mon, i) => <label key={i} className={`pick ${selected.includes(i) ? "is-on" : ""}`}>
         <input type="checkbox" checked={selected.includes(i)} disabled={!selected.includes(i) && selected.length >= 6} onChange={() => toggle(i)} />
         <MonIcon species={mon.species} size={32} />
-        <span className="min-w-0"><b>{mon.name || mon.species}</b><span className="help block">{[mon.item && nameOf("item", mon.item, lang), ...(mon.moves || []).map((m) => nameOf("move", m, lang))].filter(Boolean).join(", ")}</span></span>
+        <span className="min-w-0"><b>{mon.name || mon.species}</b><span className="help block">{[mon.item && nameOf("item", mon.item, lang), ...(mon.moves || []).map((m) => nameOf("move", m, lang))].filter(Boolean).join(" · ")}</span></span>
       </label>)}
     </div>
   </fieldset>;

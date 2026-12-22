@@ -1,12 +1,11 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import "./theme.js";
 import App from "./App.jsx";
+import "./hoard-theme.css";
 import "./index.css";
 import "./battle/battle.css";
 import "./app.css";
 import "./arcade.css";
-import "./shell.css";
 import { installCopilot } from "./copilot-context.js";
 import { installSmoothArt } from "./smooth-art.js";
 import PosterArt from "./components/PosterArt.jsx";
@@ -14,7 +13,7 @@ import PosterArt from "./components/PosterArt.jsx";
 const poster = location.hash.split("?")[0] === "#/poster-render" && window.__SILVER_POSTER_DATA__?.schema === 1 ? window.__SILVER_POSTER_DATA__ : null;
 if (poster) document.body.classList.add("poster-rendering");
 else {
-  for (const url of ["/api/family/uri-links.js", "/api/family/related.js", "/api/family/proposals.js"]) {
+  for (const url of ["/api/family/uri-links.js", "/api/family/related.js"]) {
     const script = document.createElement("script");
     script.type = "module";
     script.src = url;

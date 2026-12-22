@@ -4,8 +4,7 @@
 export function loc(obj, lang, field = "name") {
   if (!obj) return "";
   const own = obj.i18n?.[lang === "en" ? "en" : "es"]?.[field];
-  const text = own ?? obj[field] ?? "";
-  return typeof text === "string" ? text.replaceAll(" · ", ", ") : text;
+  return own ?? obj[field] ?? "";
 }
 
 /** A battle's seat names for its log (useBattlePlayer's `names`): {p1: [saved, shown], p2: [...]}, shown in the reader's language. */

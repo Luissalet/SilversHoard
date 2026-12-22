@@ -37,7 +37,7 @@ const S = {
   neural_fallback: ["La red neuronal no juega este combate o no estaba en marcha: jugó como la experta.", "The neural network does not play this battle or was not running: it played as the expert."],
   neural: ["Lo eligió la red neuronal ({ms} ms); así lo valoraría la IA experta:", "The neural network chose it ({ms} ms); this is how the expert AI would weigh it:"],
   playouts: ["Turnos simulados (más alto, mejor; entre paréntesis, el peor caso)", "Turns played out (higher is better; worst case in brackets)"],
-  level: ["IA {level}, {style}", "{level} AI, {style}"],
+  level: ["IA {level} · {style}", "{level} AI · {style}"],
   advice: ["¿Qué haría la experta?", "What would the expert do?"],
   advice_title: ["La IA experta en tu lugar", "The expert AI in your place"],
   advice_none: ["Ahora no hay nada que elegir.", "Nothing to choose right now."],
@@ -106,7 +106,7 @@ function Note({ note, names, lang, advice, pair }) {
             {sl.threat?.frac > 0 && <p className="help">{s("threat", { move: nameOf("moves", sl.threat.move, lang), foe: mon(sl.threat.foe), pct: pct(sl.threat.frac) })} {sl.threat.ko ? s("threat_ko") : ""}</p>}
             {sl.faster?.length > 0 && <p className="help">{s("faster", { list: sl.faster.map(mon).join(", ") })}</p>}
             {alts.length > 0 && (
-              <p className="help">{s("also")}: {alts.map((o) => [option(o), effect(o)].filter(Boolean).join(" ")).join(", ")}</p>
+              <p className="help">{s("also")}: {alts.map((o) => [option(o), effect(o)].filter(Boolean).join(" ")).join(" · ")}</p>
             )}
           </div>
         );

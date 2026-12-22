@@ -6,8 +6,6 @@ import { useApp } from "../context.js";
 import { Busy, ErrorBox, Field, Icon, ICONS, Modal, Section, Spinner, Switch, useBusy, useLoad } from "../components/ui.jsx";
 import { useContextProvider, useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, ExportDialog, FormatSelect, GymBadge, JobProgress, RulesFields, TeamStrip, TrainerSelect, TypeChip, useJob, useTrainers } from "../components/silver.jsx";
-import { thing } from "../gestures.js";
-import Proposals from "../components/Proposals.jsx";
 import { loc } from "../loc.js";
 import { BADGE_SHAPES, TYPE_SHAPE } from "../components/badges.jsx";
 import { TYPE_COLORS, typeName } from "../battle/dex.js";
@@ -211,9 +209,9 @@ export default function Gimnasio({ param, query }) {
   const { data: g, error, reload } = useLoad(() => (isNew ? Promise.resolve(null) : api.call("gym_get", { id: param })), [param]);
   useCopilotRefresh(reload);
   const [edit, setEdit] = useState(isNew || query?.get("edit") === "1");
-  const [dialog, setDialog] = useState(query?.get("retar") === "1" ? "challenge" : "");
+  const [dialog, setDialog] = useState("");
   const [busy, run] = useBusy();
-  if (isNew) return <div className="space-y-4"><div className="page-head"><h1>{t("new_gym")}</h1></div><GymEditor onSaved={(x) => go(`#/gimnasio/${x.id}`)} onCancel={() => go("#/gimnasios")} /></div>;
+  if (isNew) return <div className="space-y-4"><h1>{t("new_gym")}</h1><GymEditor onSaved={(x) => go(`#/gimnasio/${x.id}`)} onCancel={() => go("#/gimnasios")} /></div>;
   if (error && !g) return <FamilyLoadError error={error} onRetry={reload} back="#/gimnasios" />;
   if (!g) return <Spinner />;
   const del = async () => {
@@ -223,11 +221,11 @@ export default function Gimnasio({ param, query }) {
   const stages = [...(g.gym_trainers || []), ...(g.leader ? [{ ...g.leader, is_leader: true }] : [])];
   return (
     <div className="space-y-4">
-      <div className="page-head is-tall" {...thing("gym", g.id, loc(g, lang), "game")}>
-        <span data-proposal-path="badge_image"><GymBadge image={g.badge_image} color={g.badge_color || "#c0c0c0"} size={72} label={loc(g, lang, "badge")} /></span>
+      <div className="page-head">
+        <GymBadge image={g.badge_image} color={g.badge_color || "#c0c0c0"} size={72} label={loc(g, lang, "badge")} />
         <div className="min-w-0">
-          <h1 className="trunc" data-proposal-path="name">{loc(g, lang)}</h1>
-          <div><span data-proposal-path="city">{loc(g, lang, "city")}</span>{loc(g, lang, "city") && loc(g, lang, "badge") ? ", " : ""}<span data-proposal-path="badge">{loc(g, lang, "badge")}</span></div>
+          <h1 className="trunc">{loc(g, lang)}</h1>
+          <div className="help">{[loc(g, lang, "city"), loc(g, lang, "badge")].filter(Boolean).join(" · ")}</div>
           <div className="mt-1 flex flex-wrap gap-1.5">{g.type && <TypeChip type={g.type} />}<span className="chip">{g.format}</span>
             {g.level_rules?.level && <span className="chip">{t("level_fixed")}: {g.level_rules.level}</span>}{g.level_rules?.level_cap && <span className="chip">{t("level_cap")}: {g.level_rules.level_cap}</span>}
             {g.rt_arena && <span className="chip chip-rt">{t("gym_rt_arena")}: {g.rt_arena_name || t(`rt_arena_${g.rt_arena}`)}</span>}
@@ -238,18 +236,17 @@ export default function Gimnasio({ param, query }) {
           <button type="button" className="btn btn-primary" onClick={() => setDialog("challenge")}><Icon d={ICONS.play} size={14} /> {t("challenge")}</button>
           <button type="button" className="btn" onClick={() => setDialog("export")}><Icon d={ICONS.send} size={14} /> {t("send_friend")}</button>
           <button type="button" className="btn" onClick={() => setEdit((e) => !e)}><Icon d={ICONS.pencil} size={14} /> {t("edit")}</button>
-          <Busy busy={busy.del} className="btn btn-danger" onClick={del} aria-label={t("to_trash")} title={t("to_trash")}><Icon d={ICONS.trash} size={14} /></Busy>
+          <Busy busy={busy.del} className="btn btn-danger" onClick={del}><Icon d={ICONS.trash} size={14} /></Busy>
         </div>
       </div>
-      {loc(g, lang, "description") && <p className="max-w-3xl family-text" id="gym-text" data-proposal-path="description"><FamilyText>{loc(g, lang, "description")}</FamilyText></p>}
-      <Proposals uri={`hoard://silver/gym/${g.id}`} onApplied={() => { reload(); changed(); }} />
+      {loc(g, lang, "description") && <p className="help max-w-3xl family-text"><FamilyText>{loc(g, lang, "description")}</FamilyText></p>}
       {edit ? <GymEditor gym={g} onSaved={() => { setEdit(false); reload(); }} onCancel={() => setEdit(false)} /> : (
         <Section title={t("gym_order")} count={stages.length}>
           <div className="stage-list">
             {stages.map((tr, i) => (
-              <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`} {...thing("trainer", tr.id, loc(tr, lang), "character")} data-proposal-path={tr.is_leader ? "leader_id" : `trainers/${tr.id}`}>
+              <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`}>
                 <span className="stage-n">{i + 1}</span>
-                <Avatar url={tr.avatar_url} name={loc(tr, lang)} size={96} />
+                <Avatar url={tr.avatar_url} name={loc(tr, lang)} size={64} />
                 <div className="min-w-0 flex-1"><b className="trunc block">{loc(tr, lang)}</b><span className="help">{tr.is_leader ? t("leader") : loc(tr, lang, "title") || t("gym_trainer")}</span><TeamStrip species={tr.species} size={28} /></div>
               </a>
             ))}

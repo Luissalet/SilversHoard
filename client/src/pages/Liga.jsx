@@ -7,10 +7,8 @@ import { Busy, ErrorBox, Field, Icon, ICONS, Section, Spinner, useBusy, useLoad 
 import { useContextProvider, useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, ExportDialog, FormatSelect, GymBadge, MonIcon, TeamStrip, TrainerSelect, useTrainers } from "../components/silver.jsx";
 import { ChallengeDialog } from "./Gimnasio.jsx";
-import { GymTable } from "./Gimnasios.jsx";
+import { GymCard } from "./Gimnasios.jsx";
 import { loc } from "../loc.js";
-import { thing } from "../gestures.js";
-import Proposals from "../components/Proposals.jsx";
 
 function LeagueEditor({ lg, onSaved, onCancel }) {
   const { t, lang, notify, changed } = useApp();
@@ -72,7 +70,7 @@ export default function Liga({ param }) {
   const [edit, setEdit] = useState(false);
   const [dialog, setDialog] = useState("");
   const [busy, run] = useBusy();
-  if (isNew) return <div className="space-y-4"><div className="page-head"><h1>{t("new_league")}</h1></div><LeagueEditor onSaved={(x) => go(`#/liga/${x.id}`)} onCancel={() => go("#/ligas")} /></div>;
+  if (isNew) return <div className="space-y-4"><h1>{t("new_league")}</h1><LeagueEditor onSaved={(x) => go(`#/liga/${x.id}`)} onCancel={() => go("#/ligas")} /></div>;
   if (error && !lg) return <FamilyLoadError error={error} onRetry={reload} back="#/ligas" />;
   if (!lg) return <Spinner />;
   const del = async () => {
@@ -81,24 +79,23 @@ export default function Liga({ param }) {
   };
   return (
     <div className="space-y-5">
-      <div className="page-head is-tall" {...thing("league", lg.id, loc(lg, lang), "game")}>
-        <div className="min-w-0"><h1 data-proposal-path="name">{loc(lg, lang)}</h1><p className="family-text" data-proposal-path="description"><FamilyText>{loc(lg, lang, "description")}</FamilyText></p>
-          <p className="help">{lg.format}, {t("badges_needed", { n: lg.badges_required })}</p></div>
+      <div className="page-head">
+        <div className="min-w-0"><h1>{loc(lg, lang)}</h1><p className="help family-text"><FamilyText>{loc(lg, lang, "description")}</FamilyText></p>
+          <div className="mt-1 flex flex-wrap gap-1.5"><span className="chip">{lg.format}</span><span className="chip">{t("badges_needed", { n: lg.badges_required })}</span></div></div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={() => setDialog("challenge")}><Icon d={ICONS.play} size={14} /> {t("challenge_league")}</button>
           <button type="button" className="btn" onClick={() => setDialog("export")}><Icon d={ICONS.send} size={14} /> {t("send_friend")}</button>
           <button type="button" className="btn" onClick={() => setEdit((e) => !e)}><Icon d={ICONS.pencil} size={14} /> {t("edit")}</button>
-          <Busy busy={busy.del} className="btn btn-danger" onClick={del} aria-label={t("to_trash")} title={t("to_trash")}><Icon d={ICONS.trash} size={14} /></Busy>
+          <Busy busy={busy.del} className="btn btn-danger" onClick={del}><Icon d={ICONS.trash} size={14} /></Busy>
         </div>
       </div>
-      <Proposals uri={`hoard://silver/league/${lg.id}`} onApplied={() => { reload(); changed(); }} />
       {edit && <LeagueEditor lg={lg} onSaved={() => { setEdit(false); reload(); }} onCancel={() => setEdit(false)} />}
-      <Section title={t("league_gyms")} count={lg.gym_list.length}><GymTable gyms={lg.gym_list} /></Section>
+      <Section title={t("league_gyms")} count={lg.gym_list.length}><div className="gym-grid">{lg.gym_list.map((g) => <GymCard key={g.id} g={g} />)}</div></Section>
       <Section title={t("elite_and_champion")}>
         <div className="stage-list">
           {[...lg.elite_list, ...(lg.champion ? [{ ...lg.champion, is_leader: true }] : [])].map((tr, i) => (
-            <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`} {...thing("trainer", tr.id, loc(tr, lang), "character")} data-proposal-path={tr.is_leader ? "champion_id" : `elite_four/${tr.id}`}>
-              <span className="stage-n">{i + 1}</span><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={96} />
+            <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`}>
+              <span className="stage-n">{i + 1}</span><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={64} />
               <div className="min-w-0 flex-1"><b className="trunc block">{loc(tr, lang)}</b><span className="help">{tr.is_leader ? t("champion") : t("elite_member")}</span><TeamStrip species={tr.species} size={28} /></div>
             </a>
           ))}

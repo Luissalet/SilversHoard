@@ -20,7 +20,7 @@ export function PracticeSuggestions({battle, side}) {
   const label = o => {
     if (o.kind === "switch") return t("suggest_switch_to",{name:o.name});
     const move = nameOf("move",o.name,lang);
-    return `${move}${o.gimmick?`, ${t(`suggest_${o.gimmick}`)}`:""}${o.target?` → ${o.target}`:""}`;
+    return `${move}${o.gimmick?` · ${t(`suggest_${o.gimmick}`)}`:""}${o.target?` → ${o.target}`:""}`;
   };
   return <div className="space-y-3 border-t border-line pt-4">
     <h3>{t("suggest_title")}</h3><p className="help max-w-prose">{t("suggest_help")}</p>
@@ -29,7 +29,7 @@ export function PracticeSuggestions({battle, side}) {
     {result && <p className="help" role="status">{t("suggest_range",{from:result.start_turn,to:result.end_turn,n:result.analysed,skipped:result.skipped})} {!result.next_turn && t("suggest_finished")}</p>}
     {result && !items.length && <p className="help">{t("suggest_empty")}</p>}
     {items.map(item=><article key={item.id} className="space-y-3 py-3 border-b border-line">
-      <h4>{t("training_position",{n:item.turn,side:item.side.toUpperCase()})}, {item.slots.map(s=>s.mon).join(" / ")}</h4>
+      <h4>{t("training_position",{n:item.turn,side:item.side.toUpperCase()})} · {item.slots.map(s=>s.mon).join(" / ")}</h4>
       <dl className="grid gap-2 sm:grid-cols-2"><div><dt className="help">{t("suggest_played")}</dt><dd>{item.slots.map(s=>label(s.actual)).join(" + ")}</dd></div><div><dt className="help">{t("suggest_alternative")}</dt><dd>{item.slots.map(s=>label(s.recommended)).join(" + ")}</dd></div></dl>
       <p className="help">{t(`suggest_reason_${item.reason}`)} {t("suggest_gap",{n:item.heuristic_gap})}</p>
       <div className="flex flex-wrap gap-2"><Busy busy={busy[item.id]} onClick={()=>run(item.id,async()=>{const b=await api.call("battle_practice",{id:battle.id,turn:item.turn,side});changed();go(`#/combate/${b.id}`);})}>{t("practice_start")}</Busy><button className="btn" onClick={()=>setItems(old=>old.filter(s=>s.id !== item.id))}>{t("suggest_discard")}</button></div>
@@ -39,7 +39,7 @@ export function PracticeSuggestions({battle, side}) {
 }
 
 function goalText(t, e) {
-  return e.goal === "survive" ? t("training_survival", {n:e.target_turns}) : e.target_turns ? t("training_within", {n:e.target_turns}) : `${t("training_win")}, ${t("training_untimed")}`;
+  return e.goal === "survive" ? t("training_survival", {n:e.target_turns}) : e.target_turns ? t("training_within", {n:e.target_turns}) : `${t("training_win")} · ${t("training_untimed")}`;
 }
 
 export function SaveExercise({ battle, turn, side }) {
@@ -69,7 +69,7 @@ function ExerciseItem({ exercise:e, selected, onSelect }) {
   const [busy, run] = useBusy();
   return <article className="space-y-3 py-4 border-b border-line last:border-b-0">
     <label className="flex gap-2 items-center"><input type="checkbox" checked={selected} onChange={v=>onSelect(e.id,v.target.checked)} />{t("pack_include",{name:e.title})}</label>
-    <div><h3>{e.title}</h3><p className="help">{goalText(t,e)}, {t("training_position",{n:e.turn,side:e.side.toUpperCase()})}, {e.format}</p></div>
+    <div><h3>{e.title}</h3><p className="help">{goalText(t,e)} · {t("training_position",{n:e.turn,side:e.side.toUpperCase()})} · {e.format}</p></div>
     {e.pack && <p className="help">{t("pack_member",{name:e.pack.title,theme:t(`pack_${e.pack.theme}`),index:e.pack.index,total:e.pack.total})}</p>}
     <label className="flex gap-2 items-center"><input type="checkbox" checked={adaptive} onChange={v=>setAdaptive(v.target.checked)} />{t("training_adaptive")}</label>
     {adaptive ? <p className="help max-w-prose">{t("training_recommendation",{level:t(`lvl_${e.recommendation.level}`),passed:e.recommendation.passed,n:e.recommendation.samples})}</p> : <Field label={t("training_manual")} className="max-w-xs"><select className="field" value={level} onChange={v=>setLevel(v.target.value)}>{["random","easy","normal","hard","expert","master"].map(l=><option key={l} value={l}>{t(`lvl_${l}`)}</option>)}</select></Field>}
@@ -79,7 +79,7 @@ function ExerciseItem({ exercise:e, selected, onSelect }) {
       <Busy busy={busy.archive} onClick={()=>run("archive",async()=>{await api.call("exercise_archive",{id:e.id,archived:!e.archived});changed();})}>{t(e.archived?"training_restore":"training_archive")}</Busy>
     </div>
     {share && <div className="space-y-2"><Field label={t("training_share")}><textarea className="field font-mono" rows={4} readOnly value={share.code} onFocus={v=>v.target.select()} /></Field><a className="btn-link" href={share.url} download={share.file}>{t("training_file")}</a></div>}
-    {!!e.attempts.length && <details><summary className="btn-link">{t("training_attempts")} ({e.attempts.length})</summary><ol className="space-y-2 mt-2">{e.attempts.map(a=><li key={a.id}><a className="btn-link" href={`#/combate/${a.id}`}>{t(a.passed?"training_passed":a.status === "ended"?"training_failed":"training_pending")}</a>, {t(`lvl_${a.ai_level}`)}</li>)}</ol></details>}
+    {!!e.attempts.length && <details><summary className="btn-link">{t("training_attempts")} ({e.attempts.length})</summary><ol className="space-y-2 mt-2">{e.attempts.map(a=><li key={a.id}><a className="btn-link" href={`#/combate/${a.id}`}>{t(a.passed?"training_passed":a.status === "ended"?"training_failed":"training_pending")}</a> · {t(`lvl_${a.ai_level}`)}</li>)}</ol></details>}
   </article>;
 }
 

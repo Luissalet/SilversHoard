@@ -57,7 +57,7 @@ export default function DailyChallenge({ initialDay = "" }) {
     <p className="help">{t("daily_intro")}</p>
     <div className="flex flex-wrap items-end gap-2">
       <Field label={t("daily_date")}><input type="date" className="field" value={day || data?.current_day || ""} onChange={(e) => setDay(e.target.value)} /></Field>
-      <button className="btn" type="button" disabled={!day || day === data?.current_day} onClick={() => setDay("")}>{t("daily_today")}</button>
+      <button className="btn" type="button" onClick={() => setDay("")}>{t("daily_today")}</button>
       {(data?.days || []).filter((d) => d !== (day || data.day)).slice(-7).reverse().map((d) =>
         <button type="button" className="btn btn-sm" key={d} onClick={() => setDay(d)}>{d}</button>)}
     </div>

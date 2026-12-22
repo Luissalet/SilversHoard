@@ -8,7 +8,7 @@ import { useApp } from "../context.js";
 import { Bar, Busy, ErrorBox, Spinner, useBusy, useLoad } from "../components/ui.jsx";
 import { usePoll } from "../components/hooks.js";
 import { Avatar, MonIcon } from "../components/silver.jsx";
-import { L, TYPE_COLORS, TYPE_INK, nameOf, typeName } from "../battle/dex.js";
+import { L, TYPE_COLORS, nameOf, typeName } from "../battle/dex.js";
 import "./frontera.css";
 
 const S = {
@@ -16,7 +16,7 @@ const S = {
   not_found: ["No se encuentra esta racha.", "This streak was not found."],
   not_frontier: ["Esta racha no es de la Sala, la Ruleta ni el Castillo Batalla.", "This streak is not at the Battle Hall, Arcade or Castle."],
   streak: ["Racha: {n}", "Streak: {n}"],
-  round: ["Ronda {r}, combate {b} de {n}", "Round {r}, battle {b} of {n}"],
+  round: ["Ronda {r} · combate {b} de {n}", "Round {r} · battle {b} of {n}"],
   bp: ["{n} PB", "{n} BP"],
   over: ["La racha ha terminado.", "This streak is over."],
   abandoned: ["Abandonaste esta racha.", "You gave up this streak."],
@@ -50,10 +50,10 @@ const S = {
   hall_matron: ["En este combate te espera la Dama Salón Argenta con un Pokémon a tu nivel. Elige un tipo igualmente: es el que sube de rango si ganas.",
     "Hall Matron Argenta waits in this battle with a Pokémon at your level. Pick a type anyway: it is the one ranked up if you win."],
   rank: ["Rango {n}", "Rank {n}"],
-  rank_max: ["Rango 10, cerrado", "Rank 10, closed"],
+  rank_max: ["Rango 10 · cerrado", "Rank 10 · closed"],
   fight_type: ["Combatir contra tipo {t}", "Battle a {t} type"],
   empty_cell: ["Casilla vacía", "Empty cell"],
-  matron_cell: ["???, Argenta", "???, Argenta"],
+  matron_cell: ["??? · Argenta", "??? · Argenta"],
   // Arcade
   arcade_title: ["Ruleta del combate {n}", "Roulette of battle {n}"],
   arcade_help: ["Pulsa para girar y vuelve a pulsar para parar (Espacio, Intro, clic o A); a los 15 segundos se para sola. El evento de la casilla se aplica al siguiente combate.",
@@ -195,7 +195,7 @@ function MonCard({ m, lang, s, castle, children }) {
         <MonIcon species={m.species} size={44} />
         <div className="min-w-0 flex-1">
           <b className="trunc">{m.species}</b>
-          <div className="help trunc">{s("level", { n: m.level })}, {m.item ? nameOf("item", m.item, lang) : s("no_item")}{st ? `, ${L(st, lang)}` : ""}</div>
+          <div className="help trunc">{s("level", { n: m.level })} · {m.item ? nameOf("item", m.item, lang) : s("no_item")}{st ? ` · ${L(st, lang)}` : ""}</div>
         </div>
       </div>
       {castle && (
@@ -221,9 +221,9 @@ function RivalCard({ fv, s, lang }) {
       <Avatar url={r.avatar_url} name={r.name} size={72} />
       {r.pair && <Avatar url={r.pair.avatar_url} name={r.pair.name} size={72} />}
       <div className="min-w-0">
-        <span className="label">{s("next_rival")}, {s("battle_n", { n: r.number })}</span>
+        <span className="label">{s("next_rival")} · {s("battle_n", { n: r.number })}</span>
         <h3 className="trunc">{lang === "en" ? r.name_en || r.name : r.name}</h3>
-        {r.type && <div className="help"><span className="b-type" style={{ background: TYPE_INK[r.type] }}>{typeName(r.type, lang)}</span> {s("rank", { n: r.rank })}, {s("level", { n: r.level })}</div>}
+        {r.type && <div className="help"><span className="b-type" style={{ background: TYPE_COLORS[r.type] }}>{typeName(r.type, lang)}</span> {s("rank", { n: r.rank })} · {s("level", { n: r.level })}</div>}
         {r.boss && <div className="chip chip-accent">{s("brain_next")}</div>}
       </div>
     </div>
@@ -343,7 +343,7 @@ function ArcadeBoard({ run, fv, s, lang, onStopped }) {
         </div>
         <div className="space-y-2 fr-arcade-side">
           <Busy busy={busy.s} className="btn btn-primary fr-big" onClick={press}>{phase === "spinning" ? s("stop") : s("spin")}</Busy>
-          <div className="help">{s("speed", { n: board.speed })}{board.random_motion ? `, ${s("random_motion")}` : ""}</div>
+          <div className="help">{s("speed", { n: board.speed })}{board.random_motion ? ` · ${s("random_motion")}` : ""}</div>
           <div className="help">{s("odds", { p: fv.bp_gain })}</div>
           <div className="fr-odds">
             {odds.map((p, c) => <span key={c} className={`fr-odd c${c}`}>{s(`colour_${c}`)} <b className="num">{p} %</b></span>)}
@@ -409,16 +409,16 @@ function CastlePanel({ run, fv, s, lang, refresh, go }) {
           {fv.party.map((m, i) => (
             <MonCard key={i} m={m} lang={lang} s={s} castle>
               <div className="flex flex-wrap gap-1 mt-2">
-                <Busy busy={busy[`heal_hp${i}`]} className="btn btn-sm" disabled={m.hp >= m.maxhp || fv.cp < cost("heal_hp")} onClick={() => svc("heal_hp", i)}>{s("heal_hp")}, {s("cost", { c: cost("heal_hp") })}</Busy>
-                {heal >= 2 && <Busy busy={busy[`heal_pp${i}`]} className="btn btn-sm" disabled={fv.cp < cost("heal_pp")} onClick={() => svc("heal_pp", i)}>{s("heal_pp")}, {s("cost", { c: cost("heal_pp") })}</Busy>}
-                {heal >= 3 && <Busy busy={busy[`heal_all${i}`]} className="btn btn-sm" disabled={fv.cp < cost("heal_all")} onClick={() => svc("heal_all", i)}>{s("heal_all")}, {s("cost", { c: cost("heal_all") })}</Busy>}
+                <Busy busy={busy[`heal_hp${i}`]} className="btn btn-sm" disabled={m.hp >= m.maxhp || fv.cp < cost("heal_hp")} onClick={() => svc("heal_hp", i)}>{s("heal_hp")} · {s("cost", { c: cost("heal_hp") })}</Busy>
+                {heal >= 2 && <Busy busy={busy[`heal_pp${i}`]} className="btn btn-sm" disabled={fv.cp < cost("heal_pp")} onClick={() => svc("heal_pp", i)}>{s("heal_pp")} · {s("cost", { c: cost("heal_pp") })}</Busy>}
+                {heal >= 3 && <Busy busy={busy[`heal_all${i}`]} className="btn btn-sm" disabled={fv.cp < cost("heal_all")} onClick={() => svc("heal_all", i)}>{s("heal_all")} · {s("cost", { c: cost("heal_all") })}</Busy>}
               </div>
               {!m.item && (
                 <div className="flex flex-wrap gap-1 mt-2 items-center">
                   <select className="field fr-select" value={rent[i] || ""} onChange={(e) => setRent((r) => ({ ...r, [i]: e.target.value }))} aria-label={s("rent_pick")}>
                     <option value="">{s("rent_pick")}</option>
-                    <optgroup label={s("berries")}>{(fv.berries || []).map((x) => <option key={x.item} value={`b:${x.item}`}>{nameOf("item", x.item, lang)}, {s("cost", { c: x.cost })}</option>)}</optgroup>
-                    {rental >= 2 && <optgroup label={s("items")}>{(fv.items || []).map((x) => <option key={x.item} value={`i:${x.item}`}>{nameOf("item", x.item, lang)}, {s("cost", { c: x.cost })}</option>)}</optgroup>}
+                    <optgroup label={s("berries")}>{(fv.berries || []).map((x) => <option key={x.item} value={`b:${x.item}`}>{nameOf("item", x.item, lang)} · {s("cost", { c: x.cost })}</option>)}</optgroup>
+                    {rental >= 2 && <optgroup label={s("items")}>{(fv.items || []).map((x) => <option key={x.item} value={`i:${x.item}`}>{nameOf("item", x.item, lang)} · {s("cost", { c: x.cost })}</option>)}</optgroup>}
                   </select>
                   <Busy busy={busy[`rent${i}`]} className="btn btn-sm" disabled={!rent[i]} onClick={() => run_(`rent${i}`, async () => {
                     const [kind, item] = rent[i].split(/:(.*)/s);
@@ -438,17 +438,17 @@ function CastlePanel({ run, fv, s, lang, refresh, go }) {
                 {x.species ? <MonIcon species={x.species} size={44} /> : <span className="fr-ball" aria-hidden="true" />}
                 <div className="min-w-0 flex-1">
                   <b className="trunc">{x.species || s("unknown")}</b>
-                  <div className="help trunc">{s("level", { n: x.level })}{x.item ? `, ${nameOf("item", x.item, lang)}` : ""}{x.ability ? `, ${nameOf("ability", x.ability, lang)}` : ""}{x.nature ? `, ${nameOf("nature", x.nature, lang)}` : ""}</div>
+                  <div className="help trunc">{s("level", { n: x.level })}{x.item ? ` · ${nameOf("item", x.item, lang)}` : ""}{x.ability ? ` · ${nameOf("ability", x.ability, lang)}` : ""}{x.nature ? ` · ${nameOf("nature", x.nature, lang)}` : ""}</div>
                 </div>
               </div>
-              {x.stats && <div className="help num mt-1">{Object.entries(x.stats).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(", ")}</div>}
+              {x.stats && <div className="help num mt-1">{Object.entries(x.stats).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(" · ")}</div>}
               {x.moves && <div className="flex flex-wrap gap-1 mt-1">{x.moves.map((m) => <span key={m.name} className="chip">{nameOf("move", m.name, lang)} <span className="num">{m.pp}</span></span>)}</div>}
               <div className="flex flex-wrap gap-1 mt-2">
-                {!x.seen?.species && <Busy busy={busy[`opp_check${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_check")} onClick={() => svc("opp_check", x.index)}>{s("check")}, {s("cost", { c: cost("opp_check") })}</Busy>}
-                {x.seen?.species && !x.seen?.stats && <Busy busy={busy[`opp_stats${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_stats")} onClick={() => svc("opp_stats", x.index)}>{s("summary")}, {s("cost", { c: cost("opp_stats") })}</Busy>}
-                {x.seen?.species && !x.seen?.moves && info >= 2 && <Busy busy={busy[`opp_moves${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_moves")} onClick={() => svc("opp_moves", x.index)}>{s("moves")}, {s("cost", { c: cost("opp_moves") })}</Busy>}
-                {x.level !== 55 && <Busy busy={busy[`opp_level_up${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_level_up")} onClick={() => svc("opp_level_up", x.index)}>{s("level_up")}, {s("cost", { c: cost("opp_level_up") })}</Busy>}
-                {x.level !== 45 && <Busy busy={busy[`opp_level_down${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_level_down")} onClick={() => svc("opp_level_down", x.index)}>{s("level_down")}, {s("cost", { c: cost("opp_level_down") })}</Busy>}
+                {!x.seen?.species && <Busy busy={busy[`opp_check${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_check")} onClick={() => svc("opp_check", x.index)}>{s("check")} · {s("cost", { c: cost("opp_check") })}</Busy>}
+                {x.seen?.species && !x.seen?.stats && <Busy busy={busy[`opp_stats${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_stats")} onClick={() => svc("opp_stats", x.index)}>{s("summary")} · {s("cost", { c: cost("opp_stats") })}</Busy>}
+                {x.seen?.species && !x.seen?.moves && info >= 2 && <Busy busy={busy[`opp_moves${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_moves")} onClick={() => svc("opp_moves", x.index)}>{s("moves")} · {s("cost", { c: cost("opp_moves") })}</Busy>}
+                {x.level !== 55 && <Busy busy={busy[`opp_level_up${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_level_up")} onClick={() => svc("opp_level_up", x.index)}>{s("level_up")} · {s("cost", { c: cost("opp_level_up") })}</Busy>}
+                {x.level !== 45 && <Busy busy={busy[`opp_level_down${x.index}`]} className="btn btn-sm" disabled={fv.cp < cost("opp_level_down")} onClick={() => svc("opp_level_down", x.index)}>{s("level_down")} · {s("cost", { c: cost("opp_level_down") })}</Busy>}
               </div>
             </div>
           ))}
@@ -474,8 +474,8 @@ function History({ run, s, lang }) {
             <span className="num fr-stage-n">{st.number}</span>
             <span className="trunc">{lang === "en" ? st.name_en || st.name : st.name}</span>
             <span className="help trunc">
-              {st.type ? `${typeName(st.type, lang)}, ` : ""}{st.arcade ? `${evName(st.arcade.event, lang)}, ` : ""}
-              {st.after?.cp ? `${s("cp_won", { n: st.after.cp.total })}, ` : ""}{st.after?.bp ? `${s("bp", { n: st.after.bp })}, ` : ""}
+              {st.type ? `${typeName(st.type, lang)} · ` : ""}{st.arcade ? `${evName(st.arcade.event, lang)} · ` : ""}
+              {st.after?.cp ? `${s("cp_won", { n: st.after.cp.total })} · ` : ""}{st.after?.bp ? `${s("bp", { n: st.after.bp })} · ` : ""}
               {st.skipped ? s("skipped") : st.result === "won" ? s("won") : st.result === "lost" ? s("lost") : s("pending")}
             </span>
           </a>

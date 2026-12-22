@@ -38,7 +38,7 @@ function Board({ board, t, busy, onRemove }) {
       <div className="row-item lb-head">
         {board.kind === "gym" && <GymBadge image={board.badge_image} color={board.badge_color || "#c0c0c0"} size={30} label={board.badge} />}
         <a className="min-w-0 flex-1 trunc btn-link" href={href}><b>{daily ? `${t("daily_title")} ${board.target_id.replace(/^daily-v1-/, "")}` : board.target_name}</b></a>
-        <span className="help">{t(daily ? "daily_title" : board.kind === "gym" ? "lb_gym" : "lb_trainer")}, {t(board.results === 1 ? "lb_result" : "lb_results", { n: board.results })}</span>
+        <span className="help">{t(daily ? "daily_title" : board.kind === "gym" ? "lb_gym" : "lb_trainer")} · {t(board.results === 1 ? "lb_result" : "lb_results", { n: board.results })}</span>
       </div>
       {board.entries.map((e) => <Entry key={e.id} e={e} t={t} busy={busy} onRemove={onRemove} />)}
     </div>
@@ -64,7 +64,7 @@ export default function Amigos() {
   ));
   return (
     <div className="space-y-5">
-      <div className="page-head"><div className="min-w-0"><h1>{t("nav_friends")}</h1></div></div>
+      <div className="page-head"><div className="min-w-0"><h1>{t("nav_friends")}</h1><p className="help">{t("friends_help")}</p></div></div>
       {(weekly.error || all.error) && <ErrorBox error={weekly.error || all.error} onRetry={() => { weekly.reload(); all.reload(); }} />}
       <Section title={t("weekly_title", { week: shown })} actions={weeks.length > 1 && (
         <select className="field w-auto" value={week === "current" ? current : week} aria-label={t("weekly_pick")}

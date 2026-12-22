@@ -42,7 +42,7 @@ export function ImageViewer({ items, index = 0, onClose, actions, onIndex }) {
           <div className="min-w-0 flex-1">
             <b className="trunc block">{item.title || t("viewer_title")}</b>
             <span className="help trunc block">
-              {[item.sub, nat ? `${nat.w} × ${nat.h} px` : "", list.length > 1 ? `${i + 1} / ${list.length}` : ""].filter(Boolean).join(", ")}
+              {[item.sub, nat ? `${nat.w} × ${nat.h} px` : "", list.length > 1 ? `${i + 1} / ${list.length}` : ""].filter(Boolean).join(" · ")}
             </span>
           </div>
           <a className="btn btn-sm btn-icon btn-ghost" href={item.url} download target="_blank" rel="noreferrer" title={t("viewer_open")} aria-label={t("viewer_open")}>
@@ -61,7 +61,7 @@ export function ImageViewer({ items, index = 0, onClose, actions, onIndex }) {
         </div>
         {(item.credit || item.href) && (
           <div className="help viewer-credit">
-            {item.credit}{item.href ? <>, <a className="btn-link" href={item.href} target="_blank" rel="noreferrer">{t("viewer_source")} ↗</a></> : null}
+            {item.credit}{item.href ? <> · <a className="btn-link" href={item.href} target="_blank" rel="noreferrer">{t("viewer_source")} ↗</a></> : null}
           </div>
         )}
         {actions && <div className="viewer-actions">{actions(item, i)}</div>}

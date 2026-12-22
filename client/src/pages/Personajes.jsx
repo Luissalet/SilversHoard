@@ -15,7 +15,7 @@ export default function Personajes({ query }) {
   return (
     <div className="space-y-5">
       <div className="page-head">
-        <div className="min-w-0"><h1>{t("nav_canon")}</h1></div>
+        <div className="min-w-0"><h1>{t("nav_canon")}</h1><p className="help">{tab === "all" ? t("chars_help") : t("canon_help")}</p></div>
       </div>
       <Tabs tabs={[{ id: "all", label: t("chars_tab") }, { id: "exact", label: t("chars_exact_tab") }]} value={tab} onChange={setTab} />
       {tab === "all" ? (game ? <GameView game={game} category={query?.get("cat") || ""} /> : <AllCharacters />) : <ExactTeams />}
@@ -32,7 +32,7 @@ function CharacterCard({ c, href }) {
       <Avatar url={c.avatar_url} name={c.name} size={72} />
       <div className="min-w-0 flex-1 space-y-1">
         <b className="trunc block">{lang === "en" ? c.name : c.name_es}</b>
-        <div className="help">{t("chars_teams_n", { n: c.teams })}, {t("chars_sprites_n", { n: c.sprites })}{c.installed ? `, ${t("chars_made_n", { n: c.installed })}` : ""}</div>
+        <div className="help">{t("chars_teams_n", { n: c.teams })} · {t("chars_sprites_n", { n: c.sprites })}{c.installed ? ` · ${t("chars_made_n", { n: c.installed })}` : ""}</div>
         <TeamStrip species={c.species} size={26} />
         <div className="char-gens">{c.gens.map((g) => <span key={g} className="chip">{t("chars_gen_n", { n: g })}</span>)}</div>
       </div>
@@ -44,10 +44,10 @@ function GameCard({ g }) {
   const { t, lang } = useApp();
   return (
     <a className={`game-card gen-${g.gen}`} href={`#/personajes?game=${g.id}`}>
-      <div className="game-card-faces" data-look="data" aria-hidden="true">{g.faces.map((f, i) => <img key={i} src={f} alt="" className="pixelated" loading="lazy" />)}</div>
+      <div className="game-card-faces" aria-hidden="true">{g.faces.map((f, i) => <img key={i} src={f} alt="" className="pixelated" loading="lazy" />)}</div>
       <div className="min-w-0 space-y-1">
         <b className="block">{lang === "en" ? g.name : g.name_es}</b>
-        <div className="help">{t("chars_gen_n", { n: g.gen })}, {t("game_chars_n", { n: g.characters })}, {t("chars_teams_n", { n: g.teams })}</div>
+        <div className="help">{t("chars_gen_n", { n: g.gen })} · {t("game_chars_n", { n: g.characters })} · {t("chars_teams_n", { n: g.teams })}</div>
         <div className="char-gens">{CATEGORY_KEYS.filter((k) => g.categories[k]).map((k) => <span key={k} className="chip">{t(`cat_${k}`)} {g.categories[k]}</span>)}</div>
       </div>
     </a>
@@ -121,7 +121,7 @@ function GameView({ game, category }) {
         <>
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-[20px]">{lang === "en" ? card.name : card.name_es}</h2>
-            <span className="help">{t("chars_gen_n", { n: card.gen })}, {t("game_chars_n", { n: card.characters })}, {t("chars_teams_n", { n: card.teams })}</span>
+            <span className="help">{t("chars_gen_n", { n: card.gen })} · {t("game_chars_n", { n: card.characters })} · {t("chars_teams_n", { n: card.teams })}</span>
           </div>
           <div className="seg" role="group" aria-label={t("chars_category")}>
             <button type="button" aria-pressed={!category} onClick={() => go(`#/personajes?game=${game}`)}>{t("all")}</button>
@@ -151,7 +151,7 @@ function ExactTeams() {
   const installTrainer = (key) => run(key, async () => { const r = await api.call("canon_install", { trainer_key: key }); notify(t("installed")); changed(); reload(); return r; });
   const installLeague = (key) => run(key, async () => { const r = await api.call("canon_install", { league_key: key, lang }); notify(t("league_installed")); changed(); go(`#/liga/${r.league.id}`); });
   const groups = {};
-  for (const tr of data?.trainers || []) (groups[`${tr.game}, ${tr.region}`] ||= []).push(tr);
+  for (const tr of data?.trainers || []) (groups[`${tr.game} · ${tr.region}`] ||= []).push(tr);
   return (
     <div className="space-y-5">
       <Section title={t("leagues_ready")}>
@@ -159,7 +159,7 @@ function ExactTeams() {
           {(data?.leagues || []).map((lg) => (
             <div key={lg.key} className="league-card">
               <div className="min-w-0 flex-1 space-y-2">
-                <div><b className="text-[16px]">{lang === "en" ? lg.name : lg.name_es}</b><div className="help">{lg.game}, {lg.region}</div></div>
+                <div><b className="text-[16px]">{lang === "en" ? lg.name : lg.name_es}</b><div className="help">{lg.game} · {lg.region}</div></div>
                 <div className="flex flex-wrap gap-1">{lg.gyms.map((g) => <GymBadge key={g.leader} color={TYPE_COLORS[g.type] || "#c0c0c0"} size={26} label={lang === "en" ? g.badge : g.badge_es} />)}</div>
               </div>
               {lg.installed_id ? <a className="btn" href={`#/liga/${lg.installed_id}`}>{t("open")}</a>
@@ -180,8 +180,8 @@ function ExactTeams() {
               <div key={tr.key} className="trainer-card">
                 <Avatar url={tr.avatar_url} name={tr.name} size={72} />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <b className="trunc block">{lang === "en" ? tr.name : tr.name_es}{tr.variant ? <span className="help">, {lang === "en" ? tr.variant : tr.variant_es || tr.variant}</span> : null}</b>
-                  <div className="help">{lang === "en" ? tr.class : tr.class_es}, {t("lv")} {Math.max(...tr.levels)}{tr.double ? `, ${t("doubles")}` : ""}</div>
+                  <b className="trunc block">{lang === "en" ? tr.name : tr.name_es}{tr.variant ? <span className="help"> · {lang === "en" ? tr.variant : tr.variant_es || tr.variant}</span> : null}</b>
+                  <div className="help">{lang === "en" ? tr.class : tr.class_es} · {t("lv")} {Math.max(...tr.levels)}{tr.double ? ` · ${t("doubles")}` : ""}</div>
                   <TeamStrip species={tr.species} size={28} />
                   {tr.installed_id ? <a className="btn btn-sm" href={`#/entrenador/${tr.installed_id}`}>{t("open")}</a>
                     : <Busy busy={busy[tr.key]} className="btn btn-sm" onClick={() => installTrainer(tr.key)}>{t("add_trainer")}</Busy>}

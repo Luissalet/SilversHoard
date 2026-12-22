@@ -66,10 +66,10 @@ export default function VideoExport({ battle = null, tool = "battle_video", args
         <Modal title={s("title")} onClose={() => setOpen(false)}>
           <div className="space-y-3">
             <p className="help">{help || s("help")}</p>
-            {missing.length > 0 && <div className="banner banner-info">{s("missing", { what: missing.join(", ") })}, {status.hint}</div>}
+            {missing.length > 0 && <div className="banner banner-info">{s("missing", { what: missing.join(", ") })} · {status.hint}</div>}
             <FormatPicker aspect={aspect} onChange={(value) => { setAspect(value); if (value === "portrait") setSize("1080p"); }} lang={lang} />
             <div className="flex flex-wrap items-center gap-3">
-              <span className="help video-frame-note">{dimensions.width} × {dimensions.height}, {aspect === "portrait" ? "9:16" : "16:9"}</span>
+              <span className="help video-frame-note">{dimensions.width} × {dimensions.height} · {aspect === "portrait" ? "9:16" : "16:9"}</span>
               <a className="btn btn-sm" href={preview} target="_blank" rel="noreferrer">{s("preview")}</a>
             </div>
             {aspect === "portrait" && <p className="help">{s("safe")}</p>}
@@ -97,7 +97,7 @@ export default function VideoExport({ battle = null, tool = "battle_video", args
                 <video className="video-preview" src={api.exportUrl(result.file) + "?download=false"} controls preload="metadata" />
                 <div className="flex flex-wrap items-center gap-2">
                   <a className="btn btn-sm" href={api.exportUrl(result.file)} download={result.file}><Icon d={ICONS.download} size={14} /> {s("download")}</a>
-                  <span className="help">{result.file}, {Math.round(result.bytes / 1024 / 1024 * 10) / 10} MB, {result.seconds} s{result.sound ? "" : `, ${s("no_sound")}`}</span>
+                  <span className="help">{result.file} · {Math.round(result.bytes / 1024 / 1024 * 10) / 10} MB · {result.seconds} s{result.sound ? "" : ` · ${s("no_sound")}`}</span>
                   {result.lumiere && (result.lumiere.error ? <span className="help">{s("not_sent", { e: result.lumiere.error })}</span> : <span className="chip chip-ok">{s("sent")}</span>)}
                 </div>
               </div>

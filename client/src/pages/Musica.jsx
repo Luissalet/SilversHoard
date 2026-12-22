@@ -70,7 +70,7 @@ export default function Musica() {
     onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
     onDrop={(e) => { e.preventDefault(); setDragging(false); upload(e.dataTransfer.files); }}>
     <header className="page-head">
-      <div><h1>{t("title")}</h1></div>
+      <div><h1>{t("title")}</h1><p className="help">{t("help")}</p></div>
       <label className={`btn btn-primary music-upload ${progress ? "music-disabled" : ""}`}>
         {progress || t("add")}<input type="file" accept=".mp3,audio/mpeg" multiple disabled={!!progress} aria-label={t("add")}
           onChange={(e) => { upload(e.target.files); e.target.value = ""; }} />
@@ -112,7 +112,7 @@ export default function Musica() {
           {!shown.length && <p className="help music-empty">{query ? t("noResults") : playlist ? t("playlistEmpty") : view === "archived" ? t("archiveEmpty") : t("empty")}</p>}
           <ol className="music-songs">
             {shown.map(({ track, index }) => <li key={`${track.id}:${index}`} className="music-song">
-              <div className="music-song-info"><strong>{track.title}</strong><span className="help">{track.source === "local" ? `${t("personal")}, ${(track.bytes / 1048576).toFixed(1)} MB` : track.source === "showdown" ? "Showdown" : "PokéRogue"}</span></div>
+              <div className="music-song-info"><strong>{track.title}</strong><span className="help">{track.source === "local" ? `${t("personal")} · ${(track.bytes / 1048576).toFixed(1)} MB` : track.source === "showdown" ? "Showdown" : "PokéRogue"}</span></div>
               {editing === `${track.id}:${index}` ? <Rename value={track.title} label={t("songName")} t={t} cancel={() => setEditing("")}
                 save={(title) => player.updateTrack(track.id, { title }).then(() => setEditing("")).catch(() => {})} /> : <div className="music-song-actions">
                 {track.archived ? <button className="btn btn-sm" disabled={s.saving} onClick={() => quietly(player.updateTrack(track.id, { archived: false }))}>{t("restore")}</button> : <>

@@ -4,7 +4,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
-import { TYPE_COLORS, TYPE_INK, nameOf, typeName } from "../battle/dex.js";
+import { TYPE_COLORS, nameOf, typeName } from "../battle/dex.js";
 import { Busy, Field, Icon, ICONS, Modal, useBusy, useStored } from "./ui.jsx";
 import { MonIcon } from "./silver.jsx";
 import DamageCalc from "./DamageCalc.jsx";
@@ -52,7 +52,7 @@ function MoveSlots({ set, moves, lang, t, id, onChange }) {
               onClick={() => setOpen(i)} aria-label={`${t("tb_move")} ${i + 1}: ${name || t("tb_move_pick")}`}>
               {name ? <>
                 <b className="trunc">{nameOf("move", info?.name || name, lang)}</b>
-                <span className="tb-move-meta">{info ? `${typeName(info.type, lang)}, ${catLabel(info.category, lang)}${info.power ? `, ${info.power}` : ""}` : t("tb_move_custom")}</span>
+                <span className="tb-move-meta">{info ? `${typeName(info.type, lang)} · ${catLabel(info.category, lang)}${info.power ? ` · ${info.power}` : ""}` : t("tb_move_custom")}</span>
               </> : <span className="help">+ {t("tb_move_pick")}</span>}
             </button>
           );
@@ -122,7 +122,7 @@ function MovePicker({ slot, set, moves, lang, t, id, onPick, onClose }) {
               return (
                 <button key={m.name} type="button" role="option" aria-selected={on} className={`tb-move-row ${on ? "is-on" : ""}`} disabled={used}
                   style={{ "--type": TYPE_COLORS[m.type] || "#777" }} onClick={() => onPick(m.name)} title={descOf(m)}>
-                  <span className="b-type" style={{ background: TYPE_INK[m.type] }}>{typeName(m.type, lang)}</span>
+                  <span className="b-type" style={{ background: TYPE_COLORS[m.type] }}>{typeName(m.type, lang)}</span>
                   <b className="trunc">{nameOf("move", m.name, lang)}</b>
                   <span className="help">{catLabel(m.category, lang)}</span>
                   <span className="num">{m.power || "—"}</span>
@@ -217,8 +217,8 @@ function SetEditor({ set, index, gen, format, onChange, onRemove, lang, t, evMod
         <SmogonSets species={set.species} format={format} onApply={(x) => onChange({ ...set, ...x })} />
         <button type="button" className="btn btn-sm btn-icon btn-ghost" onClick={onRemove} aria-label={t("remove")}><Icon d={ICONS.trash} size={14} /></button>
       </div>
-      {sp && <div className="flex flex-wrap items-center gap-1">{sp.types.map((x) => <span key={x} className="b-type" style={{ background: TYPE_INK[x] }}>{typeName(x, lang)}</span>)}
-        <span className="help num">{STATS.map((k) => `${lang === "en" ? STAT_LABEL[k][1] : STAT_LABEL[k][0]} ${sp.base_stats[k]}`).join(", ")}</span></div>}
+      {sp && <div className="flex flex-wrap items-center gap-1">{sp.types.map((x) => <span key={x} className="b-type" style={{ background: TYPE_COLORS[x] }}>{typeName(x, lang)}</span>)}
+        <span className="help num">{STATS.map((k) => `${lang === "en" ? STAT_LABEL[k][1] : STAT_LABEL[k][0]} ${sp.base_stats[k]}`).join(" · ")}</span></div>}
       <div className="grid gap-2 sm:grid-cols-4">
         <Field label={t("lv")}><input className="field" type="number" min={1} max={100} value={set.level} onChange={(e) => upd("level", Number(e.target.value) || 100)} /></Field>
         <Field label={t("tb_item")}>

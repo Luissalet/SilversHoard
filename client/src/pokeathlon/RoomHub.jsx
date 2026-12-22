@@ -79,7 +79,7 @@ export default function RoomHub({ stats, onActive = null }) {
               <li key={r.id} className="pk-roomrow">
                 <div className="min-w-0 grow">
                   <strong>{roomTitle(r)}</strong>
-                  <div className="help trunc">{r.seats.filter((x) => x.name).map((x) => x.name).join(", ")}, {s(`room_status_${r.status}`)}{r.spectators ? `, ${s("room_spectators", { n: r.spectators })}` : ""}</div>
+                  <div className="help trunc">{r.seats.filter((x) => x.name).map((x) => x.name).join(", ")} · {s(`room_status_${r.status}`)}{r.spectators ? ` · ${s("room_spectators", { n: r.spectators })}` : ""}</div>
                 </div>
                 {r.status !== "ended" && <button type="button" className="btn btn-sm btn-primary" onClick={() => setActive(r)}>{s("room_enter")}</button>}
                 <button type="button" className="btn btn-sm" onClick={() => close(r.id)}>{s("room_close")}</button>

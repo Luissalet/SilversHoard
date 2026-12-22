@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
-import { TYPE_COLORS, TYPE_INK, nameOf, spriteId, typeName } from "../battle/dex.js";
+import { TYPE_COLORS, nameOf, spriteId, typeName } from "../battle/dex.js";
 import { Bar, Busy, CopyButton, Field, Icon, ICONS, Modal, Spinner, Tabs, useBusy } from "./ui.jsx";
 import { ImageViewer } from "./viewer.jsx";
 import { usePoll } from "./hooks.js";
@@ -31,7 +31,7 @@ export function MonIcon({ species, spriteid, size = 40, title }) {
   if (!species && !spriteid) return null;
   const src = stage === 0 ? sprites.pokemon(species, { spriteid: id }) : sprites.fallback(species, { spriteid: id });
   if (stage > 1) return <span className="mon-missing" style={{ width: size, height: size }} title={title || species}>{String(species).slice(0, 2)}</span>;
-  return <img src={src} alt={title || species} title={title || species} width={size} height={size} style={{ width: size, height: size }} className={`mon-icon ${sprites.pixelated ? "pixelated" : ""}`}
+  return <img src={src} alt={title || species} title={title || species} width={size} height={size} className={`mon-icon ${sprites.pixelated ? "pixelated" : ""}`}
     onError={() => setStage((s) => s + 1)} draggable={false} loading="lazy" />;
 }
 
@@ -47,49 +47,34 @@ export function TeamStrip({ species = [], size = 36, max = 6 }) {
 export function TypeChip({ type }) {
   const { lang } = useApp();
   if (!type) return null;
-  return <span className="b-type" style={{ background: TYPE_INK[type] || "#777" }}>{typeName(type, lang)}</span>;
+  return <span className="b-type" style={{ background: TYPE_COLORS[type] || "#777" }}>{typeName(type, lang)}</span>;
 }
 
 const STAT_SHORT = { hp: ["PS", "HP"], atk: ["Atq", "Atk"], def: ["Def", "Def"], spa: ["AtE", "SpA"], spd: ["DfE", "SpD"], spe: ["Vel", "Spe"] };
 const statShort = (k, lang) => (STAT_SHORT[k] || [k, k])[lang === "en" ? 1 : 0];
 
-/** The names a proposal gives to the Pokémon of a team (family_proposals.member_ids): `garchomp`, `garchomp-2`. */
-export function memberIds(species) {
-  const seen = {};
-  return species.map((s) => {
-    const slug = String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "pokemon";
-    seen[slug] = (seen[slug] || 0) + 1;
-    return seen[slug] === 1 ? slug : `${slug}-${seen[slug]}`;
-  });
-}
-
-export function TeamCards({ summary = [], species = null }) {
+export function TeamCards({ summary = [] }) {
   const { lang, t } = useApp();
-  const ids = memberIds(species || summary.map((m) => m.species));
-  const at = (i, ...rest) => ({ "data-proposal-path": ["team", ids[i], ...rest].join("/") });
   return (
     <div className="team-cards">
       {summary.map((m, i) => (
-        <div key={i} className={`team-card ${m.exists ? "" : "is-unknown"}`} {...at(i)}>
+        <div key={i} className={`team-card ${m.exists ? "" : "is-unknown"}`}>
           <MonIcon species={m.species} spriteid={m.sprite_id} size={72} />
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-baseline gap-1.5">
               <b className="trunc">{m.nickname || m.species}</b>
               {m.nickname && <span className="help">{m.species}</span>}
-              <span className="help" {...at(i, "level")}>{t("lv")} {m.level}</span>
+              <span className="help">{t("lv")} {m.level}</span>
             </div>
-            <div className="flex flex-wrap gap-1">{(m.types || []).map((ty) => <TypeChip key={ty} type={ty} />)}{m.tera_type && <span className="chip" title={t("tera_type")} {...at(i, "teraType")}>Tera {typeName(m.tera_type, lang)}</span>}</div>
-            <div className="team-card-facts help">
-              {m.ability && <span className="trunc" {...at(i, "ability")}>{nameOf("ability", m.ability, lang)}</span>}
-              {(m.item || ids) && <span className="trunc" {...at(i, "item")}>{m.item ? nameOf("item", m.item, lang) : t("no_item")}</span>}
-            </div>
+            <div className="flex flex-wrap gap-1">{(m.types || []).map((ty) => <TypeChip key={ty} type={ty} />)}{m.tera_type && <span className="chip" title={t("tera_type")}>Tera {typeName(m.tera_type, lang)}</span>}</div>
+            <div className="help trunc">{[m.ability && nameOf("ability", m.ability, lang), m.item && nameOf("item", m.item, lang)].filter(Boolean).join(" · ")}</div>
             <div className="move-list">
               {(m.moves || []).map((mv, j) => (
-                <span key={j} className="move-pill" style={{ "--type": TYPE_COLORS[mv.type] || "#777" }} title={mv.power ? `${mv.power}` : ""} {...at(i, "moves", j + 1)}>{nameOf("move", mv.name, lang)}</span>
+                <span key={j} className="move-pill" style={{ "--type": TYPE_COLORS[mv.type] || "#777" }} title={mv.power ? `${mv.power}` : ""}>{nameOf("move", mv.name, lang)}</span>
               ))}
             </div>
-            {m.points_total > 0 && <div className="sp-line" title={Object.entries(m.stats || {}).map(([k, v]) => `${statShort(k, lang)} ${v}`).join(", ")}>
-              {t("sp_line", { list: Object.entries(m.points).filter(([, v]) => v).map(([k, v]) => `${v} ${statShort(k, lang)}`).join(", ") })}</div>}
+            {m.points_total > 0 && <div className="sp-line" title={Object.entries(m.stats || {}).map(([k, v]) => `${statShort(k, lang)} ${v}`).join(" · ")}>
+              {t("sp_line", { list: Object.entries(m.points).filter(([, v]) => v).map(([k, v]) => `${v} ${statShort(k, lang)}`).join(" · ") })}</div>}
           </div>
         </div>
       ))}
@@ -139,7 +124,7 @@ export function TrainerFilters({ games = [], origin, setOrigin, game, setGame, r
   </div>;
 }
 
-export function TrainerSelect({ value, onChange, label, allowNone = false, exclude = [], id, open }) {
+export function TrainerSelect({ value, onChange, label, allowNone = false, exclude = [], id }) {
   const { t, lang, changed } = useApp();
   const list = useTrainers([value]);   // re-read when the value changes: a trainer made a moment ago is not in the cached list yet
   const catalog = useCharacterCatalog();
@@ -186,7 +171,7 @@ export function TrainerSelect({ value, onChange, label, allowNone = false, exclu
   return (
     <div className="trainer-select space-y-1.5">
       {label && <span className="label">{label}</span>}
-      <details className="trainer-picker" ref={details} open={open}>
+      <details className="trainer-picker" ref={details}>
         <summary id={id} aria-label={label ? `${label}: ${loc(current, lang) || t("choose_trainer")}` : undefined} className="trainer-picker-summary"><Avatar url={current?.avatar_url} name={loc(current, lang)} size={48} /><span className="trainer-picker-name">{loc(current, lang) || t("choose_trainer")}{current?.title && <small className="help block">{loc(current, lang, "title")}</small>}</span></summary>
         <div className="trainer-picker-body space-y-3">
           <input className="field" placeholder={t("search_trainers")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("search_trainers")} />
@@ -202,8 +187,8 @@ export function TrainerSelect({ value, onChange, label, allowNone = false, exclu
             <Busy busy={busy} className="btn btn-primary" disabled={!variant} onClick={install}>{t("trainer_use_team")}</Busy>
           </div>}
           <div className="trainer-picker-results">
-            {shown.length > 0 && <><p className="label">{t("trainer_saved")}, {shown.length}</p><div className="trainer-picker-grid">{shown.map((tr) => <button type="button" key={tr.id} className="trainer-choice" aria-pressed={value === tr.id} onClick={() => pick(tr.id)}><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={56} /><span><b>{loc(tr, lang)}</b><small>{loc(tr, lang, "title")}</small></span></button>)}</div></>}
-            {characters.length > 0 && <><p className="label">{t("from_games")}, {characters.length}</p><div className="trainer-picker-grid">{characters.map((c) => <button type="button" key={c.key} className="trainer-choice" onClick={() => openCharacter(c)}><Avatar url={c.avatar_url} name={c.name} size={56} /><span><b>{lang === "en" ? c.name : c.name_es}</b>{c.name !== c.name_es && <small>{lang === "en" ? c.name_es : c.name}</small>}<small>{t("chars_teams_n", { n: c.teams })}</small></span></button>)}</div></>}
+            {shown.length > 0 && <><p className="label">{t("trainer_saved")} · {shown.length}</p><div className="trainer-picker-grid">{shown.map((tr) => <button type="button" key={tr.id} className="trainer-choice" aria-pressed={value === tr.id} onClick={() => pick(tr.id)}><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={56} /><span><b>{loc(tr, lang)}</b><small>{loc(tr, lang, "title")}</small></span></button>)}</div></>}
+            {characters.length > 0 && <><p className="label">{t("from_games")} · {characters.length}</p><div className="trainer-picker-grid">{characters.map((c) => <button type="button" key={c.key} className="trainer-choice" onClick={() => openCharacter(c)}><Avatar url={c.avatar_url} name={c.name} size={56} /><span><b>{lang === "en" ? c.name : c.name_es}</b>{c.name !== c.name_es && <small>{lang === "en" ? c.name_es : c.name}</small>}<small>{t("chars_teams_n", { n: c.teams })}</small></span></button>)}</div></>}
             {!shown.length && !characters.length && <p className="help">{catalog.data ? t("chars_none") : t("loading")}</p>}
           </div>
         </div>
@@ -364,7 +349,7 @@ export function ExportDialog({ kind, id, name, onClose }) {
       {Object.values(busy).some(Boolean) && <div className="flex items-center gap-2"><Spinner /> <span className="help">{t("working")}</span></div>}
       {result && (result.fmt === "page" || result.fmt === "file") && (
         <div className="banner banner-info flex flex-wrap items-center gap-2">
-          <span className="min-w-0 flex-1 trunc">{result.file}, {Math.round(result.bytes / 1024)} KB{result.week ? `, ${t("weekly_this", { week: result.week })}` : ""}</span>
+          <span className="min-w-0 flex-1 trunc">{result.file} · {Math.round(result.bytes / 1024)} KB{result.week ? ` · ${t("weekly_this", { week: result.week })}` : ""}</span>
           <a className="btn btn-primary btn-sm" href={api.exportUrl(result.file)} download={result.file}><Icon d={ICONS.download} size={14} /> {t("download")}</a>
           {result.fmt === "page" && <a className="btn btn-sm" href={`${api.exportUrl(result.file)}?download=false`} target="_blank" rel="noreferrer"><Icon d={ICONS.external} size={14} /> {t("open_page")}</a>}
         </div>
@@ -395,7 +380,7 @@ export async function fetchPicture(url) {
   return blob;
 }
 
-const ART_CREDIT = "Pokémon Wiki (Fandom), © Nintendo, Creatures, GAME FREAK";
+const ART_CREDIT = "Pokémon Wiki (Fandom) · © Nintendo, Creatures, GAME FREAK";
 
 /** "Sprite by X" for a Showdown sprite, "Art: X" for official art or a picture of your own with a credit. */
 export function creditLabel(t, tr) {
@@ -447,7 +432,7 @@ export function OfficialArtGrid({ query: initial = "", onOpen, selected = "", co
       <div className="sprite-grid art-grid">
         {items.map((it, i) => (
           <button key={it.file} type="button" className={`sprite-pick art-pick ${selected === it.file ? "is-on" : ""}`} aria-pressed={selected === it.file}
-            onClick={() => onOpen?.(i, items)} title={`${it.title}, ${it.width} × ${it.height}`}>
+            onClick={() => onOpen?.(i, items)} title={`${it.title} · ${it.width} × ${it.height}`}>
             <img src={it.thumb} alt={it.title} loading="lazy" referrerPolicy="no-referrer" />
             <span className="trunc">{it.title}</span>
           </button>
@@ -471,7 +456,7 @@ function OwnImages({ trainer, onOpen }) {
   }, [q, kind]);
   const items = (data?.images || []).map((im) => ({
     ...im, title: im.trainers.length ? im.trainers.join(", ") : im.title || t(`kind1_${im.kind}`),
-    sub: [t(`kind1_${im.kind}`), im.title && im.trainers.length ? im.title : "", im.in_use.length ? t("in_use_by", { names: im.in_use.join(", ") }) : ""].filter(Boolean).join(", "),
+    sub: [t(`kind1_${im.kind}`), im.title && im.trainers.length ? im.title : "", im.in_use.length ? t("in_use_by", { names: im.in_use.join(", ") }) : ""].filter(Boolean).join(" · "),
   }));
   return (
     <div className="space-y-2">
@@ -637,7 +622,7 @@ export function AvatarDialog({ trainer, onClose, onSaved, initialTab = "" }) {
             <div className="sprite-grid">
               {spriteItems.map((it, i) => (
                 <button key={it.avatar} type="button" className={`sprite-pick ${trainer.avatar === it.avatar ? "is-on" : ""}`} onClick={() => setViewer({ items: spriteItems, index: i })}
-                  onDoubleClick={() => choose(it.avatar)} title={`${it.title}, ${it.sub}`} disabled={busy.save}>
+                  onDoubleClick={() => choose(it.avatar)} title={`${it.title} · ${it.sub}`} disabled={busy.save}>
                   <img src={it.url} alt={it.title} loading="lazy" className="pixelated" />
                   <span className="trunc">{it.title}</span>
                 </button>
@@ -784,7 +769,7 @@ function PosesPanel({ trainer, onSaved }) {
       {job && <JobProgress job={job} />}
       {Object.entries(candidates).filter(([, list]) => list.length > 1).map(([pose, list]) => (
         <div key={pose} className="space-y-1">
-          <b>{t(`pose_${pose}`)}, {t("avatar_candidates")}</b>
+          <b>{t(`pose_${pose}`)} · {t("avatar_candidates")}</b>
           <div className="candidate-grid">
             {list.map((c) => (
               <button key={c.file} type="button" className={`sprite-pick ${info.poses[pose]?.endsWith(c.file) ? "is-on" : ""}`} onClick={() => pick(pose, c.avatar)}>

@@ -32,7 +32,7 @@ const CUP = {
   cup_round_32: ["Dieciseisavos", "Round of 32"],
   cup_round_64: ["Treintaidosavos", "Round of 64"],
   cup_champion: ["Campeón", "Champion"],
-  cup_champion_is: ["{name} gana la copa", "{name} wins the cup"],
+  cup_champion_is: ["¡{name} gana la copa!", "{name} wins the cup!"],
   cup_tbd: ["Por decidir", "To be decided"],
   cup_bye: ["Pase directo", "Bye"],
   cup_played: ["{n} de {total} combates", "{n} of {total} matches"],

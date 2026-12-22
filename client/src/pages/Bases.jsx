@@ -75,7 +75,7 @@ export default function Bases() {
   const challenge = () => action("battle", async () => { const b = await api.call("secret_base_battle", { id: base.id, trainer_id: guest }); go(`#/combate/${b.id}`); });
   const near = Math.abs(position[0] - 3) + Math.abs(position[1] - 1) <= 1;
   return <div className="space-y-4">
-    <div className="page-head"><div><h1>{t("nav_bases")}</h1></div>
+    <div className="page-head"><div><h1>{t("nav_bases")}</h1><p className="help">{t("base_help")}</p></div>
       <button type="button" className="btn" onClick={() => { setBase({ ...EMPTY, decorations: [] }); setEditing(true); setDirty(false); setShared(""); }}>{t("base_new")}</button></div>
     {error && <ErrorBox error={error} />}{list.error && <ErrorBox error={list.error} onRetry={list.reload} />}
     <div className="base-workspace">
@@ -89,7 +89,7 @@ export default function Bases() {
             const [w, h] = item ? footprint(item.kind) : [1, 1];
             const isHost = x === 3 && y === 1, entrance = x === 3 && y === 7, player = !editing && x === position[0] && y === position[1];
             const label = item ? labelOf(item.kind) : t(isHost ? "base_host" : entrance ? "base_entrance" : "base_empty");
-            return <button type="button" key={i} className={`base-tile ${entrance ? "is-entrance" : ""} ${player ? "is-player" : ""}`} disabled={editing && (isHost || entrance)} onClick={() => tile(x, y)} aria-label={t("base_cell", { x: x + 1, y: y + 1, item: player ? t("base_player") : label })}>
+            return <button type="button" key={i} className={`base-tile ${entrance ? "is-entrance" : ""} ${player ? "is-player" : ""}`} onClick={() => tile(x, y)} aria-label={t("base_cell", { x: x + 1, y: y + 1, item: player ? t("base_player") : label })}>
               {isHost ? <Avatar url={host?.avatar_url} name={base.owner_name || host?.name || "?"} size={36} /> : player ? <Avatar url={trainers.find((tr) => tr.id === guest)?.avatar_url} name={t("base_player")} size={32} /> : item?.kind === "doll" ? <MonIcon species={item.species} size={36} /> : anchor ? <span className="base-furniture" style={{ width: `${w * 100}%`, height: `${h * 100}%` }}><LeisureArt kind={item.kind} size={32 * Math.max(w, h)} /></span> : entrance ? <Icon d={ICONS.external} size={22} /> : null}
             </button>;
           })}
@@ -100,7 +100,7 @@ export default function Bases() {
           <div className="leisure-palette base-palette" role="group" aria-label={t("base_edit")}>{filtered.map((d) => <button type="button" key={d.id} className="btn" aria-pressed={tool === d.id} onClick={() => setTool(d.id)}><LeisureArt kind={d.id} size={32} /><span>{labelOf(d.id)}<small className="help block">{d.footprint?.join(" × ") || "1 × 1"}</small></span></button>)}
             <button type="button" className="btn" aria-pressed={tool === "erase"} onClick={() => setTool("erase")}><Icon d={ICONS.trash} />{t("base_erase")}</button></div>
           {tool === "doll" && <Field label="Pokémon"><input className="field" value={species} onChange={(e) => setSpecies(e.target.value)} /></Field>}
-          <p className="help">{base.decorations.length}/16, {labelOf(tool)} {tool !== "erase" && footprint(tool).join(" × ")}</p>
+          <p className="help">{base.decorations.length}/16 · {labelOf(tool)} {tool !== "erase" && footprint(tool).join(" × ")}</p>
           <p className="help">{t("base_gen4_replicas")}</p>
         </>}
         {!editing && <><p>{base.message}</p><TrainerSelect label={t("base_choose_guest")} value={guest} onChange={setGuest} />
@@ -119,7 +119,7 @@ export default function Bases() {
     <section className="space-y-2"><h2>{t("base_import")}</h2><Field label={t("base_json")}><textarea className="field" rows={4} value={shared} onChange={(e) => setShared(e.target.value)} /></Field>
       <div className="flex gap-2"><Busy busy={busy.import} className="btn" disabled={!shared.trim()} onClick={importBase}>{t("base_import")}</Busy>{shared && <CopyButton text={shared} />}</div></section>
     <section className="space-y-2"><div className="flex gap-2"><h2 className="flex-1">{t("nav_bases")}</h2><label className="flex gap-2"><input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} />{t("base_archived")}</label></div>
-      <div className="panel divide-list p-0">{list.data?.bases.map((b) => <button type="button" className="row-item w-full" key={b.id} onClick={() => open(b)}><Icon d={ICONS.home} /><b>{b.name}</b><span className="help">{b.owner_name}, {t(`base_${b.style}`)}, {b.decorations.length}/16</span></button>)}</div>
+      <div className="panel divide-list p-0">{list.data?.bases.map((b) => <button type="button" className="row-item w-full" key={b.id} onClick={() => open(b)}><Icon d={ICONS.home} /><b>{b.name}</b><span className="help">{b.owner_name} · {t(`base_${b.style}`)} · {b.decorations.length}/16</span></button>)}</div>
     </section>
   </div>;
 }

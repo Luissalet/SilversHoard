@@ -38,7 +38,7 @@ function Usage({ u, fmt }) {
   const { lang } = useApp();
   const s = useS();
   if (!u) return null;
-  const list = (rows, kind) => rows.slice(0, 6).map(([n, v]) => `${kind ? nameOf(kind, n, lang) : kind === null ? typeName(n, lang) : n} ${pct(v)}`).join(", ");
+  const list = (rows, kind) => rows.slice(0, 6).map(([n, v]) => `${kind ? nameOf(kind, n, lang) : kind === null ? typeName(n, lang) : n} ${pct(v)}`).join(" · ");
   return (
     <div className="panel space-y-1 text-[12.5px]">
       <b>{s("usage", { fmt, pct: pct(u.usage) })}</b>
@@ -46,7 +46,7 @@ function Usage({ u, fmt }) {
       {u.abilities?.length > 0 && <div><span className="help">{s("abilities")}:</span> {list(u.abilities, "ability")}</div>}
       {u.moves?.length > 0 && <div><span className="help">{s("moves")}:</span> {list(u.moves, "move")}</div>}
       {u.teraTypes?.length > 0 && <div><span className="help">{s("tera")}:</span> {list(u.teraTypes, null)}</div>}
-      {u.teammates?.length > 0 && <div><span className="help">{s("teammates")}:</span> {u.teammates.slice(0, 6).map(([n]) => n).join(", ")}</div>}
+      {u.teammates?.length > 0 && <div><span className="help">{s("teammates")}:</span> {u.teammates.slice(0, 6).map(([n]) => n).join(" · ")}</div>}
     </div>
   );
 }
@@ -82,7 +82,7 @@ export default function SmogonSets({ species, format, onApply }) {
                         </div>
                         <div className="help">
                           {[x.item && nameOf("item", x.item, lang), x.ability && nameOf("ability", x.ability, lang), x.nature && nameOf("nature", x.nature, lang),
-                            x.teraType && `Tera ${typeName(x.teraType, lang)}`].filter(Boolean).join(", ")}
+                            x.teraType && `Tera ${typeName(x.teraType, lang)}`].filter(Boolean).join(" · ")}
                         </div>
                         <ul className="smogon-moves">
                           {x.move_options.map((opts, i) => <li key={i}>{opts.map((m) => nameOf("move", m, lang)).join(" / ")}</li>)}

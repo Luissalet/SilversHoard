@@ -52,7 +52,7 @@ function Room({ room, onClosed }) {
       <p className="help">{links.public ? t("pvp_public_set") : t("pvp_lan_only", { port: links.port })}</p>
       {r.watch_links && (
         <details>
-          <summary className="help cursor-pointer">{t("pvp_watch_link")}{r.spectators ? `, ${t("pvp_spectators", { n: r.spectators })}` : ""}</summary>
+          <summary className="help cursor-pointer">{t("pvp_watch_link")}{r.spectators ? ` · ${t("pvp_spectators", { n: r.spectators })}` : ""}</summary>
           <div className="space-y-2 mt-2">
             {(r.watch_links.lan || []).map((u) => <CopyLink key={u} url={u} t={t} />)}
             {r.watch_links.public && <CopyLink url={r.watch_links.public} t={t} />}

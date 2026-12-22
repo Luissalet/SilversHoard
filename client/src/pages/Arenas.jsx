@@ -34,8 +34,8 @@ function ArenaCard({ a }) {
     <a className="panel arena-card" href={`#/arena/${a.id}`}>
       <ArenaField floor={a.floor} weather={a.weather} rocks={a.rocks} small />
       <b className="trunc">{a.name}</b>
-      <span className="help">{t(`floor_${a.floor}`)}, {t("arena_rocks_n", { n: a.rocks.length })}</span>
-      {a.weather && <span className="help">{t(`arena_weather_${a.weather}`)}, {t(a.weather_rules ? "arena_weather_rules_short" : "arena_weather_visual")}</span>}
+      <span className="help">{t(`floor_${a.floor}`)} · {t("arena_rocks_n", { n: a.rocks.length })}</span>
+      {a.weather && <span className="help">{t(`arena_weather_${a.weather}`)} · {t(a.weather_rules ? "arena_weather_rules_short" : "arena_weather_visual")}</span>}
       {a.used_by?.length > 0 && <span className="help trunc">{t("arena_used_by", { list: a.used_by.join(", ") })}</span>}
     </a>
   );
@@ -47,7 +47,7 @@ export default function Arenas() {
   return (
     <div className="space-y-4">
       <div className="page-head">
-        <div className="min-w-0"><h1>{t("nav_arenas")}</h1></div>
+        <div className="min-w-0"><h1>{t("nav_arenas")}</h1><p className="help">{t("arenas_help")}</p></div>
         <a className="btn btn-primary" href="#/arena/nueva"><Icon d={ICONS.plus} size={15} /> {t("arena_new")}</a>
       </div>
       {error && <ErrorBox error={error} onRetry={reload} />}
@@ -158,7 +158,7 @@ function EditorBody({ arena, isNew, t, go, notify, confirm, changed }) {
   return (
     <div className="space-y-4">
       <div className="page-head">
-        <div className="min-w-0"><h1 className="trunc">{name || t("arena_new")}</h1></div>
+        <div className="min-w-0"><h1 className="trunc">{name || t("arena_new")}</h1><p className="help">{t("arena_canvas_help")}</p></div>
         <div className="flex flex-wrap gap-2">
           {!isNew && <Busy busy={busy.del} className="btn" onClick={del}>{t("arena_delete")}</Busy>}
           <a className="btn" href="#/arenas">{t("nav_arenas")}</a>
@@ -198,7 +198,7 @@ function EditorBody({ arena, isNew, t, go, notify, confirm, changed }) {
             <div className="space-y-2">
               <Field label={t("arena_radius")}>
                 <input type="range" min={0.4} max={3} step={0.1} value={current.r} onChange={(e) => setR(e.target.value)} aria-label={t("arena_radius")} />
-                <span className="help num"> {current.r.toFixed(1)} m, ({current.x.toFixed(1)}, {current.y.toFixed(1)})</span>
+                <span className="help num"> {current.r.toFixed(1)} m · ({current.x.toFixed(1)}, {current.y.toFixed(1)})</span>
               </Field>
               <button type="button" className="btn btn-sm" onClick={remove}>{t("arena_delete_rock")}</button>
             </div>

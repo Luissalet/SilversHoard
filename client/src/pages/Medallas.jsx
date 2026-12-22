@@ -90,7 +90,7 @@ export default function Medallas() {
   const abandon = (r) => run(`a${r.id}`, async () => { await api.call("challenge_abandon", { id: r.id }); runs.reload(); });
   return (
     <div className="space-y-5">
-      <div className="page-head"><div className="min-w-0"><h1>{t("nav_badges")}</h1></div></div>
+      <div className="page-head"><div className="min-w-0"><h1>{t("nav_badges")}</h1><p className="help">{t("badges_help")} {t("palmares_help_extra")}</p></div></div>
       <div className="max-w-md">
         <TrainerSelect value={personId} onChange={setPersonId} label={t("palmares_person")} allowNone />
         <p className="help mt-1">{personId ? t("palmares_person_help_trainer") : t("palmares_person_help_guest")}</p>
@@ -103,7 +103,7 @@ export default function Medallas() {
               <div key={name} className="badge-case">
                 <b>{name}</b>
                 <div className="flex flex-wrap gap-2">
-                  {list.map((b) => <a key={b.id} href={`#/gimnasio/${b.gym_id}`} className="badge-slot" title={`${loc(b, lang, "gym_name")}, ${b.source === "friend" ? t("from_friend") : t("here")}${b.proof?.verified ? `, ${t("badge_verified")}` : ""}`}><GymBadge image={b.badge_image} color={b.badge_color} size={40} label={b.badge} /><span className="help trunc">{b.badge || b.gym_name}</span></a>)}
+                  {list.map((b) => <a key={b.id} href={`#/gimnasio/${b.gym_id}`} className="badge-slot" title={`${loc(b, lang, "gym_name")} · ${b.source === "friend" ? t("from_friend") : t("here")}${b.proof?.verified ? ` · ${t("badge_verified")}` : ""}`}><GymBadge image={b.badge_image} color={b.badge_color} size={40} label={b.badge} /><span className="help trunc">{b.badge || b.gym_name}</span></a>)}
                 </div>
               </div>
             ))}
@@ -129,7 +129,7 @@ export default function Medallas() {
         {!hall.data ? <Spinner /> : (hall.data.hall || []).length === 0 ? <p className="help">{t("hall_empty")}</p> : (
           <div className="hall-list">
             {hall.data.hall.map((h) => (
-              <div key={h.id} className="hall-card"><b>{h.champion_name}</b><span className="help">{h.league_name}, {new Date(h.earned_at * 1000).toLocaleDateString()}</span>
+              <div key={h.id} className="hall-card"><b>{h.champion_name}</b><span className="help">{h.league_name} · {new Date(h.earned_at * 1000).toLocaleDateString()}</span>
                 <div className="flex flex-wrap gap-1">{(h.team || []).map((m, i) => <MonIcon key={i} species={m.species} size={40} />)}</div></div>
             ))}
           </div>
@@ -168,7 +168,7 @@ export default function Medallas() {
               </span>
                 <span className="min-w-0 flex-1 trunc">
                   <b>{e.name || e.character || e.facility}</b>
-                  <span className="help">, {e.facility} #{e.number}{e.challenger_name ? `, ${e.challenger_name}` : ""}</span>
+                  <span className="help"> · {e.facility} #{e.number}{e.challenger_name ? ` · ${e.challenger_name}` : ""}</span>
                 </span>
                 {e.battle_id && <a className="btn btn-sm" href={`#/combate/${e.battle_id}`}>{t("palmares_battle")}</a>}
               </div>

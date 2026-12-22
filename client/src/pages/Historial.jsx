@@ -2,11 +2,9 @@
 import React, { useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
-import { Busy, Empty, ErrorBox, Icon, ICONS, Rel, Spinner, Tabs, useBusy, useLoad, useNarrow } from "../components/ui.jsx";
-import { Avatar, MonIcon } from "../components/silver.jsx";
-import { rowProps } from "../components/table.js";
-import { thing } from "../gestures.js";
-import { battleTitle, loc, winnerName } from "../loc.js";
+import { Busy, Empty, ErrorBox, Icon, ICONS, Rel, Spinner, Tabs, useBusy, useLoad } from "../components/ui.jsx";
+import { Avatar } from "../components/silver.jsx";
+import { loc, winnerName } from "../loc.js";
 import BattleSearch from "../components/BattleSearch.jsx";
 import ReplayStatistics from "../components/ReplayStatistics.jsx";
 import Notebook from "../components/ReplayMarks.jsx";
@@ -40,67 +38,6 @@ export function BattleRow({ b, onDelete }) {
   );
 }
 
-function TableSide({ seat, won, over, lang }) {
-  return (
-    <span className={`bt-side ${over && !won ? "is-lost" : ""}`}>
-      <Avatar url={seat.avatar_url} name={loc(seat, lang)} size={28} />
-      <span className="trunc bt-name">{loc(seat, lang)}</span>
-      <span className="bt-team">{(seat.team || []).map((m, i) => <span key={i} className={m.fainted ? "is-out" : ""}><MonIcon species={m.species} size={24} /></span>)}</span>
-    </span>
-  );
-}
-
-/** The battles as a table: both teams as they ended, how long it took and when. */
-export function BattleTable({ battles, selected = "", onSelect, onDelete }) {
-  const { t, lang, go } = useApp();
-  const narrow = useNarrow(760);
-  const open = (id) => go(`#/combate/${id}`);
-  return (
-    <table className="h-tabla bt">
-      <thead><tr><th>{t("side_a")}</th><th>{t("side_b")}</th><th className="hide-sm">{t("kind")}</th><th className="hide-sm h-num">{t("col_length")}</th><th className="h-num">{t("col_when")}</th>{onDelete && <th className="hide-sm" aria-label={t("delete")} />}</tr></thead>
-      <tbody>{battles.map((b) => {
-        const over = b.status === "ended";
-        return (
-          <tr key={b.id} {...thing("battle", b.id, battleTitle(b, lang), "game")} {...rowProps(b.id, { selected, onSelect: onSelect || open, onOpen: open, narrow: narrow || !onSelect })}>
-            <td><TableSide seat={b.p1} won={b.winner_side === "p1"} over={over && !!b.winner_side} lang={lang} /></td>
-            <td><TableSide seat={b.p2} won={b.winner_side === "p2"} over={over && !!b.winner_side} lang={lang} /></td>
-            <td className="hide-sm">{over ? t(`kind_${b.kind}`) : <span className={`h-ins ${b.status === "failed" ? "h-ins-x" : "h-ins-on"}`}>{t(`status_${b.status}`)}</span>}</td>
-            <td className="hide-sm h-num">{b.turns ? t("turns_n", { n: b.turns }) : b.mode === "realtime" && b.summary?.seconds ? t("rt_seconds_n", { n: Math.round(b.summary.seconds) }) : ""}</td>
-            <td className="h-num bt-when"><Rel ts={b.updated_at} /></td>
-            {onDelete && <td className="hide-sm bt-del">{b.status !== "live" && <button type="button" className="btn btn-sm btn-icon btn-ghost" onClick={() => onDelete(b)} aria-label={t("delete")} title={t("delete")}><Icon d={ICONS.trash} size={14} /></button>}</td>}
-          </tr>
-        );
-      })}</tbody>
-    </table>
-  );
-}
-
-/** The chosen battle beside the list: how it ended, told in prose. */
-function BattleDetail({ b }) {
-  const { t, lang, go, changed } = useApp();
-  const [busy, run] = useBusy();
-  const told = useLoad(() => (b.status === "ended" ? api.call("battle_tell", { id: b.id, lang }) : Promise.resolve(null)), [b.id, b.status, lang]);
-  const lines = (told.data?.markdown || "").split("\n").filter((x) => x.trim() && !/^[#|]/.test(x));
-  const again = () => run("again", async () => {
-    const x = await api.call("battle_start", { p1: { trainer_id: b.p1.trainer_id, human: false }, p2: { trainer_id: b.p2.trainer_id, human: false } });
-    changed();
-    go(`#/combate/${x.id}`);
-  });
-  const copy = async () => { await navigator.clipboard.writeText(told.data.markdown); };
-  return (
-    <aside className="silver-side" aria-label={battleTitle(b, lang)}>
-      <div className="silver-side-pic"><img src={`/api/scenes/battle/${b.id}?v=${b.updated_at}`} alt="" width="960" height="540" /></div>
-      <h2>{battleTitle(b, lang)}</h2>
-      <div className="silver-side-acts">
-        <a className="btn btn-primary" href={`#/combate/${b.id}`}>{b.status === "ended" ? t("replay_open") : t("open")}</a>
-        {b.p1.trainer_id && b.p2.trainer_id && <Busy busy={busy.again} className="btn" onClick={again}>{t("ring_rematch")}</Busy>}
-        {lines.length > 0 && <button type="button" className="btn btn-ghost" onClick={() => run("copy", copy)}>{t("told_copy")}</button>}
-      </div>
-      <div className="silver-told h-lee" data-look="content">{told.loading && !told.data ? <Spinner /> : lines.map((x, i) => <p key={i}>{x.replace(/\*+/g, "")}</p>)}</div>
-    </aside>
-  );
-}
-
 const KINDS = ["", "play", "watch", "gym", "league", "series", "tournament", "cup", "friend"];
 const VIEWS = ["battles", "search", "notebook", "stats"];
 
@@ -124,13 +61,10 @@ export default function Historial({ query }) {
     run("del", async () => { await api.call("battles_delete", { ids: [b.id] }); notify(t("deleted")); reload(); changed(); });
   };
   const list = data?.battles || [];
-  const [picked, setPicked] = useState("");
-  const narrow = useNarrow(1100);
-  const chosen = list.find((b) => b.id === picked) || list[0];
   return (
     <div className="space-y-4">
       <div className="page-head">
-        <div className="min-w-0"><h1>{t("nav_history")}</h1></div>
+        <div className="min-w-0"><h1>{t("nav_history")}</h1><p className="help hide-sm">{t("history_help")}</p></div>
         {view !== "notebook" && <select className="field max-w-[220px]" value={kind} onChange={(e) => open({ kind: e.target.value, offset: "" })} aria-label={t("kind")}>
           {KINDS.map((k) => <option key={k} value={k}>{k ? t(`kind_${k}`) : t("all_kinds")}</option>)}
         </select>}
@@ -142,14 +76,9 @@ export default function Historial({ query }) {
       {view === "battles" && <>
         {error ? <ErrorBox error={{ ...error, message: t("history_load_failed") }} onRetry={reload} />
           : loading && !data ? <Spinner /> : list.length === 0 ? <Empty icon={ICONS.list} title={t("no_battles")}>{t("no_battles_help")}</Empty> : (
-            <div className={narrow ? "" : "silver-split"}>
-              <div className="min-w-0">
-                <BattleTable battles={list} selected={narrow ? "" : chosen?.id} onSelect={narrow ? undefined : setPicked} onDelete={del} />
-                {list.length >= limit && <button type="button" className="btn mt-3" onClick={() => setLimit((l) => l + 60)}>{t("load_more")}</button>}
-              </div>
-              {!narrow && chosen && <BattleDetail b={chosen} />}
-            </div>
+            <div className="panel divide-list p-0">{list.map((b) => <BattleRow key={b.id} b={b} onDelete={del} />)}</div>
           )}
+        {list.length >= limit && <button type="button" className="btn" onClick={() => setLimit((l) => l + 60)}>{t("load_more")}</button>}
       </>}
     </div>
   );

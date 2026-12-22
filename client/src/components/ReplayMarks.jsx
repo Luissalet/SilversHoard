@@ -21,7 +21,7 @@ function MarkRow({ mark, onChange, withBattle }) {
     <div className="row-item">
       <a href={mark.path} className="min-w-0 flex-1">
         <b className="trunc block">{mark.title || where(mark, t)}</b>
-        <span className="help">{[mark.title && where(mark, t), withBattle && mark.battle && battleTitle(mark.battle, lang), mark.note].filter(Boolean).join(", ")}</span>
+        <span className="help">{[mark.title && where(mark, t), withBattle && mark.battle && battleTitle(mark.battle, lang), mark.note].filter(Boolean).join(" · ")}</span>
       </a>
       <button type="button" className="btn btn-sm" onClick={() => copyTurn(`${mark.source}#${encodeURIComponent(mark.locator)}`, t, notify)}>{t("rm_copy")}</button>
       <Busy busy={busy.x} className="btn btn-sm btn-icon btn-ghost" onClick={remove} aria-label={t("rm_remove")} title={t("rm_remove")}><Icon d={ICONS.trash} size={14} /></Busy>

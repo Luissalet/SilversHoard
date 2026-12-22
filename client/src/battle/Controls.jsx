@@ -2,7 +2,6 @@
 // and the generation's gimmick: Terastal, Mega, Z, Dynamax), switches, and forced switches after a faint. Sends a Showdown choice string.
 // In a multi battle (request.partner_slots) the AI partner plays its slot: the person chooses for theirs and the partner's Pokémon
 // are shown but cannot be sent out.
-import Glyph from "./Glyph.jsx";
 import React, { useEffect, useMemo, useState } from "react";
 import { TYPE_COLORS, nameOf, typeName } from "./dex.js";
 import { battleT } from "./strings.js";
@@ -228,9 +227,9 @@ export function ReplayBar({ player, lang = "es", speedMs, onSpeed }) {
   const speeds = [[1800, "0,5×"], [900, "1×"], [450, "2×"], [200, "4×"]];
   return (
     <div className="b-replay" onClickCapture={clickSound}>
-      <button type="button" className="btn btn-sm" onClick={() => player.seek(0, { play: true })} title={t("restart")} aria-label={t("restart")}><Glyph d="M7 5v14M19 5L9 12l10 7z" /></button>
-      <button type="button" className="btn btn-sm" onClick={() => player.toggle()} aria-label={player.playing ? t("pause") : t("play")}><Glyph d={player.playing ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M7 4l13 8-13 8z"} /></button>
-      <button type="button" className="btn btn-sm" onClick={() => player.stepOne()} title={t("step")} aria-label={t("step")}><Glyph d="M17 5v14M5 5l10 7-10 7z" /></button>
+      <button type="button" className="btn btn-sm" onClick={() => player.seek(0, { play: true })} title={t("restart")} aria-label={t("restart")}>⏮</button>
+      <button type="button" className="btn btn-sm" onClick={() => player.toggle()} aria-label={player.playing ? t("pause") : t("play")}>{player.playing ? "⏸" : "▶"}</button>
+      <button type="button" className="btn btn-sm" onClick={() => player.stepOne()} title={t("step")} aria-label={t("step")}>⏭</button>
       <button type="button" className="btn btn-sm" onClick={() => player.skip()}>{t("to_end")}</button>
       {marks.length > 1 && (
         <input type="range" min={0} max={marks.length} value={current} className="b-scrub" aria-label={t("turn_n", { n: current })}

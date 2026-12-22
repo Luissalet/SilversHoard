@@ -157,7 +157,7 @@ export function AttachSession({ battle, setData }) {
       {rows && !rows.length && <p className="help">{t("gs_attach_empty")}</p>}
       {rows && <div className="divide-list">{rows.map((s) => (
         <div key={s.uri} className="row-item">
-          <span className="min-w-0 flex-1"><b className="trunc block">{s.game}</b><span className="help">{whenText(s.played_at, lang)}, {s.minutes} min{s.notes ? `, ${s.notes}` : ""}</span></span>
+          <span className="min-w-0 flex-1"><b className="trunc block">{s.game}</b><span className="help">{whenText(s.played_at, lang)} · {s.minutes} min{s.notes ? ` · ${s.notes}` : ""}</span></span>
           <Busy busy={busy[s.uri]} className="btn btn-sm" onClick={() => attach(s)}>{t("gs_attach").split(" ")[0]}</Busy>
         </div>))}</div>}
     </section>
@@ -169,7 +169,7 @@ export function PreparedList({ sessions }) {
   const { t, lang } = useApp();
   return <div className="panel divide-list p-0">{sessions.map((s) => (
     <a key={s.id} className="row-item" href={`#/combate/${s.battles[0]}`}>
-      <span className="min-w-0 flex-1"><b className="trunc block">{s.title || t("gs_title")}</b><span className="help">{[whenText(s.start, lang), s.format].filter(Boolean).join(", ")}</span></span>
+      <span className="min-w-0 flex-1"><b className="trunc block">{s.title || t("gs_title")}</b><span className="help">{[whenText(s.start, lang), s.format].filter(Boolean).join(" · ")}</span></span>
       <span className="chip chip-accent">{t("status_prepared")}</span>
     </a>))}</div>;
 }
