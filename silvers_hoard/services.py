@@ -85,6 +85,7 @@ PHASE_WHEN = ("half", "last")
 # always locked on, no Mega Evolution; 2 = free aim, the Mega Power gauge, Plus moves and Mega Evolution; 3 = doubles formats
 # field two Pokémon per trainer, singles play as in 2; 4 = no Plus moves, the gauge only for Mega Evolution; 5 = the ultimate
 # gauge) and the arenas.
+IDLE_BATTLE_S = 45 * 60   # after this long without a turn, a battle no longer keeps the app open
 RT_RULES_VERSION = 14
 RT_ARENAS = ("open", "rocks")
 
@@ -211,8 +212,10 @@ class Services:
     def busy(self) -> bool:
         """Somebody is playing or a job is under way: the app must not be closed for lack of use. The battle engine by itself does
         not count: it starts again with the app."""
+        # a battle left half way stays "live" for good: it only counts while somebody has touched it lately
+        since = time.time() - IDLE_BATTLE_S
         return bool(self.store.jobs(status="running", limit=1) or self.store.jobs(status="queued", limit=1)
-                    or self.store.battles(status="running", limit=1) or self.store.battles(status="live", limit=1)
+                    or any(float(b.get("updated_at") or 0) > since for status in ("running", "live") for b in self.store.battles(status=status, limit=1))
                     or self.pvp.serving() or bool(self.cups._running) or self.neural.running())
 
     AI_LEVEL_TEXT = {

@@ -1,4 +1,5 @@
 """A finished cup is no longer busy while its worker finishes publishing the result."""
+import time
 import threading
 from types import SimpleNamespace
 
@@ -11,6 +12,14 @@ def _cup(status="done", state="done", human=""):
             "human_id": human, "entrants": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}],
             "rounds": [[{"a": "a", "b": "b", "state": state, "winner": "a" if state == "done" else "",
                          "wins": [1, 0], "games": [], "bye": False}]]}
+
+
+def test_a_battle_left_half_way_does_not_keep_the_app_open_for_good(services, monkeypatch):
+    left = {"updated_at": time.time()}
+    monkeypatch.setattr(services.store, "battles", lambda status="", **_: [left] if status == "live" else [])
+    assert services.busy() is True
+    left["updated_at"] -= 86400
+    assert services.busy() is False
 
 
 def test_finished_cup_is_not_busy_during_worker_cleanup():
