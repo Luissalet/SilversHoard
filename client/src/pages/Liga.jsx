@@ -9,6 +9,7 @@ import { Avatar, ExportDialog, FormatSelect, GymBadge, MonIcon, TeamStrip, Train
 import { ChallengeDialog } from "./Gimnasio.jsx";
 import { GymCard } from "./Gimnasios.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 
 function LeagueEditor({ lg, onSaved, onCancel }) {
   const { t, lang, notify, changed } = useApp();
@@ -79,7 +80,7 @@ export default function Liga({ param }) {
   };
   return (
     <div className="space-y-5">
-      <div className="page-head">
+      <div className="page-head" {...thing("league", lg?.id, lg && loc(lg, lang), "game")}>
         <div className="min-w-0"><h1>{loc(lg, lang)}</h1><p className="help family-text"><FamilyText>{loc(lg, lang, "description")}</FamilyText></p>
           <div className="mt-1 flex flex-wrap gap-1.5"><span className="chip">{lg.format}</span><span className="chip">{t("badges_needed", { n: lg.badges_required })}</span></div></div>
         <div className="flex flex-wrap gap-2">
@@ -94,7 +95,7 @@ export default function Liga({ param }) {
       <Section title={t("elite_and_champion")}>
         <div className="stage-list">
           {[...lg.elite_list, ...(lg.champion ? [{ ...lg.champion, is_leader: true }] : [])].map((tr, i) => (
-            <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`}>
+            <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`} {...thing("trainer", tr.id, loc(tr, lang), "character")}>
               <span className="stage-n">{i + 1}</span><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={64} />
               <div className="min-w-0 flex-1"><b className="trunc block">{loc(tr, lang)}</b><span className="help">{tr.is_leader ? t("champion") : t("elite_member")}</span><TeamStrip species={tr.species} size={28} /></div>
             </a>

@@ -13,6 +13,7 @@ import { Busy, Empty, ErrorBox, Field, Icon, ICONS, Spinner, useBusy, useLoad, u
 import { useContextProvider, usePoll } from "../components/hooks.js";
 import { Avatar, GymBadge, useSeats } from "../components/silver.jsx";
 import { battleTitle, loc, seatNames, winnerName } from "../loc.js";
+import { thing } from "../marks.js";
 import { lazyChunk } from "../lazy.js";
 import AiNotes from "../components/AiNotes.jsx";
 import Chronicle from "../components/Chronicle.jsx";
@@ -247,7 +248,7 @@ export default function Combate({ param, query }) {
 
   return (
     <BattleSoundContext.Provider value={battleSound}><div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("battle", battle.id, title, "game")}>
         <div className="min-w-0">
           <h1 className="trunc">{title}</h1>
           <div className="help flex flex-wrap items-center gap-2">

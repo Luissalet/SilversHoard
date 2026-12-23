@@ -9,6 +9,7 @@ import { Busy, ErrorBox, Icon, ICONS, Spinner, useBusy, useLoad } from "../compo
 import { usePoll } from "../components/hooks.js";
 import { Avatar } from "../components/silver.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 
 const TROPHY = "M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3";
 const CARD_W = 214;
@@ -183,7 +184,7 @@ export default function Copa({ param }) {
   const champ = cup.champion ? names[cup.champion] : null;
   return (
     <div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("cup", cup.id, loc(cup, lang, "title"), "game")}>
         <div className="min-w-0">
           <h1 className="trunc">{loc(cup, lang, "title")}</h1>
           <div className="help flex flex-wrap items-center gap-2">

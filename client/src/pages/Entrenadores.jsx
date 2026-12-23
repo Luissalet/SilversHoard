@@ -5,6 +5,7 @@ import { useApp } from "../context.js";
 import { Busy, Empty, ErrorBox, Field, Icon, ICONS, Modal, Spinner, useBusy, useLoad, useStored } from "../components/ui.jsx";
 import { useCopilotRefresh } from "../components/hooks.js";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 import { Avatar, FormatSelect, RecordChip, TeamStrip, TrainerFilters, useCharacterCatalog, originLabel } from "../components/silver.jsx";
 
 function NewTrainer({ onClose }) {
@@ -81,7 +82,7 @@ export default function Entrenadores() {
       ) : (
         <div className="trainer-grid">
           {list.map((tr) => (
-            <a key={tr.id} href={`#/entrenador/${tr.id}`} className="trainer-card">
+            <a key={tr.id} href={`#/entrenador/${tr.id}`} className="trainer-card" {...thing("trainer", tr.id, loc(tr, lang), "character")}>
               <Avatar url={tr.avatar_url} name={loc(tr, lang)} size={72} />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center gap-1.5"><b className="trunc">{loc(tr, lang)}</b>{tr.favorite ? <Icon d={ICONS.star} size={13} /> : null}</div>

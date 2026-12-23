@@ -7,6 +7,7 @@ import { Busy, ErrorBox, Field, Icon, ICONS, Modal, Section, Spinner, Switch, us
 import { useContextProvider, useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, ExportDialog, FormatSelect, GymBadge, JobProgress, RulesFields, TeamStrip, TrainerSelect, TypeChip, useJob, useTrainers } from "../components/silver.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 import { BADGE_SHAPES, TYPE_SHAPE } from "../components/badges.jsx";
 import { TYPE_COLORS, typeName } from "../battle/dex.js";
 import ModeFields from "../battle/rt/ModeFields.jsx";
@@ -221,7 +222,7 @@ export default function Gimnasio({ param, query }) {
   const stages = [...(g.gym_trainers || []), ...(g.leader ? [{ ...g.leader, is_leader: true }] : [])];
   return (
     <div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("gym", g?.id, g && loc(g, lang), "game")}>
         <GymBadge image={g.badge_image} color={g.badge_color || "#c0c0c0"} size={72} label={loc(g, lang, "badge")} />
         <div className="min-w-0">
           <h1 className="trunc">{loc(g, lang)}</h1>
@@ -244,7 +245,7 @@ export default function Gimnasio({ param, query }) {
         <Section title={t("gym_order")} count={stages.length}>
           <div className="stage-list">
             {stages.map((tr, i) => (
-              <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`}>
+              <a key={tr.id} href={`#/entrenador/${tr.id}`} className={`stage-card ${tr.is_leader ? "is-leader" : ""}`} {...thing("trainer", tr.id, loc(tr, lang), "character")}>
                 <span className="stage-n">{i + 1}</span>
                 <Avatar url={tr.avatar_url} name={loc(tr, lang)} size={64} />
                 <div className="min-w-0 flex-1"><b className="trunc block">{loc(tr, lang)}</b><span className="help">{tr.is_leader ? t("leader") : loc(tr, lang, "title") || t("gym_trainer")}</span><TeamStrip species={tr.species} size={28} /></div>

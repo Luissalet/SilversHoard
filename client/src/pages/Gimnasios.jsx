@@ -7,11 +7,12 @@ import { Empty, ErrorBox, Icon, ICONS, Spinner, useLoad, useStored } from "../co
 import { useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, GymBadge, TypeChip, originLabel } from "../components/silver.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 
 export function GymCard({ g }) {
   const { t, lang } = useApp();
   return (
-    <a href={`#/gimnasio/${g.id}`} className="gym-card" style={{ "--badge": g.badge_color || "#c0c0c0" }}>
+    <a href={`#/gimnasio/${g.id}`} className="gym-card" {...thing("gym", g.id, loc(g, lang), "game")} style={{ "--badge": g.badge_color || "#c0c0c0" }}>
       <GymBadge image={g.badge_image} color={g.badge_color || "#c0c0c0"} size={44} label={loc(g, lang, "badge")} />
       <div className="min-w-0 flex-1 space-y-1">
         <b className="trunc block">{loc(g, lang)}</b>

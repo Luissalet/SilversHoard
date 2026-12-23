@@ -8,6 +8,7 @@ import { Empty, ErrorBox, Icon, ICONS, Spinner, useBusy, useLoad, useStored } fr
 import { useCopilotRefresh } from "../components/hooks.js";
 import { Avatar, GymBadge } from "../components/silver.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 import PlaceFilters, { matchesPlace } from "../components/PlaceFilters.jsx";
 
 const TABS = ["games", "own", "friend"];
@@ -15,7 +16,7 @@ const TABS = ["games", "own", "friend"];
 function LeagueCard({ lg, busy, onOpen }) {
   const { t, lang } = useApp();
   return (
-    <a href={lg.id ? `#/liga/${lg.id}` : "#/ligas"} className="league-card" aria-busy={busy || undefined}
+    <a href={lg.id ? `#/liga/${lg.id}` : "#/ligas"} className="league-card" {...(lg.id ? thing("league", lg.id, loc(lg, lang), "game") : {})} aria-busy={busy || undefined}
       onClick={(e) => { if (!lg.id) { e.preventDefault(); if (!busy) onOpen(lg); } }}>
       <div className="min-w-0 flex-1 space-y-2">
         <div><b className="text-[16px]">{loc(lg, lang)}</b><div className="help">{loc(lg, lang, "description")}</div></div>

@@ -9,6 +9,7 @@ import { useContextProvider, useCopilotRefresh } from "../components/hooks.js";
 import { AiFields, Avatar, AvatarDialog, ExportDialog, FormatSelect, GymBadge, RecordChip, TeamCards, TrainerPictureViewer, TrainerSelect, creditLabel, originLabel } from "../components/silver.jsx";
 import { BattleRow } from "./Historial.jsx";
 import { loc } from "../loc.js";
+import { thing } from "../marks.js";
 import { mergeDraftFields } from "../copilot-context.js";
 import TeamBuilder from "../components/TeamBuilder.jsx";
 import TrainerPoster from "../components/TrainerPoster.jsx";
@@ -204,7 +205,7 @@ export default function Entrenador({ param, query }) {
   };
   return (
     <div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("trainer", tr.id, loc(tr, lang), "character")}>
         <div className="avatar-wrap">
           <button type="button" className="avatar-button" onClick={() => setDialog(tr.avatar_url ? "view" : "avatar")} title={tr.avatar_url ? t("avatar_view") : t("change_avatar")}
             aria-label={tr.avatar_url ? t("avatar_view") : t("change_avatar")}><Avatar url={tr.avatar_url} name={loc(tr, lang)} size={96} /></button>

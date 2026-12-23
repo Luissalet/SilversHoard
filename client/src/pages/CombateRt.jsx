@@ -7,6 +7,7 @@ import RtScreen from "../battle/rt/RtScreen.jsx";
 import { usePoll } from "../components/hooks.js";
 import { useSeats } from "../components/silver.jsx";
 import { battleTitle, loc, winnerName } from "../loc.js";
+import { thing } from "../marks.js";
 import { RunStrip } from "./Combate.jsx";
 import Chronicle from "../components/Chronicle.jsx";
 import VideoExport from "../components/VideoExport.jsx";
@@ -76,7 +77,7 @@ export default function CombateRt({ battle, setData, query }) {
 
   return (
     <div className="space-y-4">
-      <div className="page-head">
+      <div className="page-head" {...thing("battle", battle.id, title, "game")}>
         <div className="min-w-0">
           <h1 className="trunc">{title}</h1>
           <div className="help flex flex-wrap items-center gap-2">

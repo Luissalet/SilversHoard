@@ -5,6 +5,7 @@ import { useApp } from "../context.js";
 import { Busy, Empty, ErrorBox, Icon, ICONS, Rel, Spinner, Tabs, useBusy, useLoad } from "../components/ui.jsx";
 import { Avatar } from "../components/silver.jsx";
 import { loc, winnerName } from "../loc.js";
+import { thing } from "../marks.js";
 import BattleSearch from "../components/BattleSearch.jsx";
 import ReplayStatistics from "../components/ReplayStatistics.jsx";
 import Notebook from "../components/ReplayMarks.jsx";
@@ -19,7 +20,7 @@ export function BattleRow({ b, onDelete }) {
   const won = (side) => b.winner_side === side;
   const winner = winnerName(b, lang);
   return (
-    <div className="row-item battle-row">
+    <div className="row-item battle-row" {...thing("battle", b.id, `${loc(b.p1, lang)} vs ${loc(b.p2, lang)}`, "game")}>
       <a href={`#/combate/${b.id}`} className="flex min-w-0 flex-1 items-center gap-3">
         <span className={`vs-side ${won("p1") ? "is-winner" : ""}`}><Avatar url={b.p1.avatar_url} name={loc(b.p1, lang)} size={34} /><span className="trunc">{loc(b.p1, lang)}</span></span>
         <span className="help">vs</span>

@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import { api } from "../api.js";
 import { useApp } from "../context.js";
+import { thing } from "../marks.js";
 import { Busy, ErrorBox, Section, Spinner, Tabs, useBusy, useLoad, useStored } from "../components/ui.jsx";
 import { Avatar, GymBadge, TeamStrip } from "../components/silver.jsx";
 import { TYPE_COLORS } from "../battle/dex.js";
@@ -28,7 +29,7 @@ export const CATEGORY_KEYS = ["leaders", "elite", "champions", "trials", "rivals
 function CharacterCard({ c, href }) {
   const { t, lang } = useApp();
   return (
-    <a className="char-card" href={href}>
+    <a className="char-card" href={href} {...thing("character", c.key, lang === "en" ? c.name : c.name_es, "character")}>
       <Avatar url={c.avatar_url} name={c.name} size={72} />
       <div className="min-w-0 flex-1 space-y-1">
         <b className="trunc block">{lang === "en" ? c.name : c.name_es}</b>
