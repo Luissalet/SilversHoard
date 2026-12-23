@@ -529,6 +529,10 @@ const D = {
   turns_n: ["{n} turnos", "{n} turns"],
 
   // history
+  told_title: ["Crónica", "Story"],
+  told_read: ["Leer la crónica", "Read the story"],
+  told_copy: ["Copiar la crónica", "Copy the story"],
+  told_copied: ["Crónica copiada", "Story copied"],
   history_help: ["Todos los combates con su registro completo: ábrelos para verlos otra vez.", "Every battle with its full log: open one to watch it again."],
   no_battles: ["Aún no hay combates", "No battles yet"],
   no_battles_help: ["Empieza uno en Combatir.", "Start one in Battle."],

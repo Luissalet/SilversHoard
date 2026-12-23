@@ -15,6 +15,7 @@ import { Avatar, GymBadge, useSeats } from "../components/silver.jsx";
 import { battleTitle, loc, seatNames, winnerName } from "../loc.js";
 import { lazyChunk } from "../lazy.js";
 import AiNotes from "../components/AiNotes.jsx";
+import Chronicle from "../components/Chronicle.jsx";
 import VideoExport from "../components/VideoExport.jsx";
 import BattlePresentation from "../battle/portrait.jsx";
 import BattleJournal from "../components/BattleJournal.jsx";
@@ -318,6 +319,7 @@ export default function Combate({ param, query }) {
           {live && !request && player.caughtUp && <div className="b-controls"><div className="b-wait">{remote ? t("pvp_waiting_friend", { name: who(remote) }) : t("waiting_ai")}</div></div>}
         </Arena></BattlePresentation>
       )}
+      {battle.status === "ended" && battle.log_length > 0 && <Chronicle key={`told:${battle.id}`} tool="battle_tell" id={battle.id} />}
       {battle.status === "ended" && battle.log_length > 0 && <BattleMarks key={`marks:${battle.id}`} battle={battle} turn={player.state.turn || 0} />}
       {battle.status === "ended" && player.state.ended && player.caughtUp && ["p2", "p1"].some((s) => seats[s]?.dialogue?.after) && (
         <div className="panel space-y-2">

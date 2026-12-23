@@ -65,7 +65,7 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 - Un personaje que guarda otra app de la familia (el reparto de una novela) se convierte en entrenador: las palabras de su ficha eligen los tipos del equipo y el estilo de la IA, y vienen con él su retrato, sus frases y su descripción. El mismo personaje tiene siempre el mismo equipo.
 - **Reparto** enseña los personajes de las demás apps, marca los que ya combaten aquí y empieza una copa con los que elijas.
 - Si el personaje cambia, solo se propone en el entrenador lo que ha cambiado; lo que editaste tú se queda. Una voz nueva no deja viejo el retrato.
-- Los combates y las copas se cuentan en prosa, en español o en inglés y sin modelo de lenguaje: las salidas, los derribos, el momento en que cambia, las frases de los entrenadores y una tabla. El texto va a cualquier app que acepte texto.
+- Los combates y las copas se cuentan en prosa, en español o en inglés y sin modelo de lenguaje: las salidas, los derribos, el momento en que cambia, las frases de los entrenadores y una tabla. El texto va a cualquier app que acepte texto. En la página de un combate terminado o de una copa jugada, la crónica se lee ahí mismo y se copia.
 
 ### Cambios de los agentes
 - Lo que un agente cambia en un entrenador, un gimnasio, una liga o una arena espera aparte, cosa a cosa: un movimiento, un objeto, una frase, el orden del gimnasio. Cada cambio se marca en su sitio, con Conservar y Descartar, y se puede deshacer.

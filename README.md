@@ -65,7 +65,7 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 - A character kept by another app of the family (a novel's cast) becomes a trainer: the words of its sheet choose the types of the team and the AI's style, and its portrait, quotes and description come with it. The same character always gets the same team.
 - **Cast** lists the characters of the other apps, marks the ones that already fight here and starts a cup with those you choose.
 - When the character changes, only what changed is proposed on the trainer; what you edited stays. A new voice does not make the portrait old.
-- Battles and cups are told in prose, in Spanish or English and without a language model: openings, knock-outs, the turning point, the trainers' lines and a table. The text goes to any app that takes text.
+- Battles and cups are told in prose, in Spanish or English and without a language model: openings, knock-outs, the turning point, the trainers' lines and a table. The text goes to any app that takes text. On the page of a finished battle or a played cup, you read the story there and copy it.
 
 ### Changes by agents
 - An agent's changes to a trainer, a gym, a league or an arena wait apart, one by one: a move, an item, a line, the order of the gym. Each is marked where it goes, with Keep and Discard, and can be undone.

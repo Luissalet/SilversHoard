@@ -1,3 +1,4 @@
+import Chronicle from "../components/Chronicle.jsx";
 import { FamilyLoadError } from "../components/family.jsx";
 // A cup's bracket, drawn as a tree that fills in while the matches are played: the AI's in the background one after another, yours
 // when you play them (or send them to the simulator). Every game links to its battle; finished ones replay.
@@ -232,6 +233,8 @@ export default function Copa({ param }) {
             : cup.pending_ai > 0 && <span className="flex items-center gap-2"><span className="help">{t("cup_continue_help")}</span><Busy busy={busy.go} className="btn btn-sm" onClick={() => act("go", "cup_continue")}>{t("cup_continue")}</Busy></span>}
         </div>
       )}
+
+      {cup.played > 0 && <Chronicle key={`told:${cup.id}:${cup.played}`} tool="cup_tell" id={cup.id} />}
 
       <div className="panel p-0">
         <Bracket cup={cup} fresh={fresh} busy={!!busy.w || !!busy.s}

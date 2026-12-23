@@ -8,6 +8,7 @@ import { usePoll } from "../components/hooks.js";
 import { useSeats } from "../components/silver.jsx";
 import { battleTitle, loc, winnerName } from "../loc.js";
 import { RunStrip } from "./Combate.jsx";
+import Chronicle from "../components/Chronicle.jsx";
 import VideoExport from "../components/VideoExport.jsx";
 import BattlePresentation from "../battle/portrait.jsx";
 import BattleJournal from "../components/BattleJournal.jsx";
@@ -114,6 +115,7 @@ export default function CombateRt({ battle, setData, query }) {
           net={net?.url ? net : null}
           onAgain={!battle.run && !battle.cup && battle.kind !== "friend" && battle.kind !== "pvp" ? again : null} /></BattlePresentation>
       )}
+      {battle.status === "ended" && battle.log_length > 0 && <Chronicle key={`told:${battle.id}`} tool="battle_tell" id={battle.id} />}
       {battle.status === "ended" && battle.log_length > 0 && <BattleMarks key={`marks:${battle.id}`} battle={battle} />}
     </div>
   );
