@@ -12,7 +12,7 @@ Silver's Hoard ejecuta combates Pokémon de las generaciones 1 a 9, con formatos
 
 En tiempo real, los entrenadores combaten con los mismos equipos en una arena 2D vista desde arriba, con tiempos de recarga en lugar de turnos. Puedes exportar un entrenador o un gimnasio en una sola página HTML jugable con el motor y la IA incluidos.
 
-Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece herramientas mediante un servidor MCP. La interfaz está disponible en inglés y castellano, con el inglés seleccionado por defecto.
+Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece herramientas mediante un servidor MCP. La interfaz está disponible en inglés y castellano, y la primera vez se abre en el idioma del navegador.
 
 ## Qué hace
 
@@ -63,7 +63,7 @@ Funciona en local (puerto 5230 por defecto), guarda sus datos en SQLite y ofrece
 
 ### Personajes de tus historias
 - Un personaje que guarda otra app de la familia (el reparto de una novela) se convierte en entrenador: las palabras de su ficha eligen los tipos del equipo y el estilo de la IA, y vienen con él su retrato, sus frases y su descripción. El mismo personaje tiene siempre el mismo equipo.
-- **Reparto** enseña los personajes de las demás apps, marca los que ya combaten aquí y empieza una copa con los que elijas.
+- **Reparto**, que se abre desde Entrenadores con «De tus historias», enseña los personajes de las demás apps, marca los que ya combaten aquí y empieza una copa con los que elijas.
 - Si el personaje cambia, solo se propone en el entrenador lo que ha cambiado; lo que editaste tú se queda. Una voz nueva no deja viejo el retrato.
 - Los combates y las copas se cuentan en prosa, en español o en inglés y sin modelo de lenguaje: las salidas, los derribos, el momento en que cambia, las frases de los entrenadores y una tabla. El texto va a cualquier app que acepte texto. En la página de un combate terminado o de una copa jugada, la crónica se lee ahí mismo y se copia.
 

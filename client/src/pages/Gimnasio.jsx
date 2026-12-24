@@ -1,4 +1,5 @@
 import { FamilyLoadError, FamilyRelated, FamilyText } from "../components/family.jsx";
+import Proposals from "../components/Proposals.jsx";
 // One gym: who you face (gym trainers, then the leader), its rules and who has its badge. Challenge it, edit it, send it.
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
@@ -268,6 +269,7 @@ export default function Gimnasio({ param, query }) {
           </div>
         )}
       </Section>
+      <Proposals uri={`hoard://silver/gym/${g.id}`} onApplied={() => { reload(); changed(); }} />
       <FamilyRelated kind="gym" id={g.id} editing={edit} />
       {dialog === "challenge" && <ChallengeDialog kind="gym" target={g} onClose={() => setDialog("")} />}
       {dialog === "export" && <ExportDialog kind="gym" id={g.id} name={g.name} onClose={() => setDialog("")} />}

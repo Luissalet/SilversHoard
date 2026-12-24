@@ -403,3 +403,4 @@ body.video-mode .b-fx-toggle, body.video-mode .snd-btn { display: none !importan
 .family-text { overflow-wrap: anywhere; }
 .family-related:not([hidden]) { display: block; min-width: 0; padding-bottom: 72px; }
 .family-related hoard-related { display: block; min-width: min(320px, 100%); }
+@media (max-width: 760px) { .cast-more { display: none; } }

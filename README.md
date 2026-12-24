@@ -12,7 +12,7 @@ Silver's Hoard runs Pokémon battles from generations 1–9 on the `@pkmn` simul
 
 In real time, trainers fight with the same teams in a top-down 2D arena, with move cooldowns instead of turns. You can export a trainer or gym as a single playable HTML page with the engine and AI inside.
 
-It runs locally (default port 5230), stores its data in SQLite and exposes tools through an MCP server. The interface is available in English and Spanish, with English selected by default.
+It runs locally (default port 5230), stores its data in SQLite and exposes tools through an MCP server. The interface is available in English and Spanish, and opens the first time in the language of the browser.
 
 ## What it does
 
@@ -63,7 +63,7 @@ It runs locally (default port 5230), stores its data in SQLite and exposes tools
 
 ### Characters of your stories
 - A character kept by another app of the family (a novel's cast) becomes a trainer: the words of its sheet choose the types of the team and the AI's style, and its portrait, quotes and description come with it. The same character always gets the same team.
-- **Cast** lists the characters of the other apps, marks the ones that already fight here and starts a cup with those you choose.
+- **Cast**, opened from Trainers with "From your stories", lists the characters of the other apps, marks the ones that already fight here and starts a cup with those you choose.
 - When the character changes, only what changed is proposed on the trainer; what you edited stays. A new voice does not make the portrait old.
 - Battles and cups are told in prose, in Spanish or English and without a language model: openings, knock-outs, the turning point, the trainers' lines and a table. The text goes to any app that takes text. On the page of a finished battle or a played cup, you read the story there and copy it.
 

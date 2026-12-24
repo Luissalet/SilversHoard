@@ -259,6 +259,29 @@ const D = {
   // shell
   nav_home: ["Inicio", "Home"],
   nav_battle: ["Combatir", "Battle"],
+  nav_cast: ["Reparto", "Cast"],
+  col_when: ["Cuándo", "When"],
+  cast_empty: ["Ninguna app tiene personajes todavía", "No app has characters yet"],
+  cast_empty_help: ["Los que crees en Writer saldrán aquí.", "Those you create in Writer will show up here."],
+  cast_no_hub: ["El Hub está apagado: no se pueden leer los personajes de las demás apps.", "The Hub is off: the characters of the other apps cannot be read."],
+  cast_bring: ["Traer a Silver", "Bring to Silver"],
+  cast_bring_n: ["Traer {n}", "Bring {n}"],
+  cast_cup: ["Copa entre ellos", "Cup between them"],
+  cast_brought_1: ["{name} ya puede combatir", "{name} can battle now"],
+  cast_brought: ["{n} personajes ya combaten", "{n} characters can battle now"],
+  cast_failed: ["No se han podido leer {n}: {why}", "{n} could not be read: {why}"],
+  cast_here: ["Aquí", "Here"],
+  cast_changed: ["Ha cambiado su ficha", "The sheet has changed"],
+  cast_refresh: ["Poner al día", "Bring up to date"],
+  cast_same: ["Ya está al día", "Already up to date"],
+  cast_proposed: ["{n} cambios por decidir", "{n} changes to decide"],
+  cast_from: ["Personaje de {app}", "Character from {app}"],
+  cast_at: ["en {when}", "at {when}"],
+  cast_why: ["Equipo de tipo {types} por: {why}", "{types} team because of: {why}"],
+  cast_search: ["Buscar personaje", "Find a character"],
+  cast_col_story: ["Historia", "Story"],
+  cast_help: ["Personajes de tus historias, para que combatan aquí.", "Characters of your own stories, to battle here."],
+  from_stories: ["De tus historias", "From your stories"],
   nav_trainers: ["Entrenadores", "Trainers"],
   nav_gyms: ["Gimnasios", "Gyms"],
   nav_leagues: ["Ligas", "Leagues"],
@@ -1103,9 +1126,9 @@ export function initialLang() {
     const stored = localStorage.getItem("silver-lang");
     if (stored === "es" || stored === "en") return stored;
   } catch {
-    // storage may be blocked; English is the default
+    // storage may be blocked: the browser's language decides
   }
-  return "en";
+  return typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
 }
 
 // the real-time mode keeps its words next to its screen

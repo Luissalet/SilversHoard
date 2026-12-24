@@ -18,6 +18,7 @@ export { useApp } from "./context.js";
 const Combatir = lazyChunk(() => import("./pages/Combatir.jsx"));
 const Combate = lazyChunk(() => import("./pages/Combate.jsx"));
 const Entrenadores = lazyChunk(() => import("./pages/Entrenadores.jsx"));
+const Reparto = lazyChunk(() => import("./pages/Reparto.jsx"));
 const Entrenador = lazyChunk(() => import("./pages/Entrenador.jsx"));
 const Gimnasios = lazyChunk(() => import("./pages/Gimnasios.jsx"));
 const Gimnasio = lazyChunk(() => import("./pages/Gimnasio.jsx"));
@@ -79,6 +80,7 @@ const PAGES = [
   { path: "campal", key: "nav_mass", icon: I.mass, component: Campal },
   { path: "entrenadores", key: "nav_trainers", icon: I.people, component: Entrenadores },
   { path: "entrenador", key: "nav_trainers", component: Entrenador, hidden: true, parent: "entrenadores" },
+  { path: "reparto", key: "nav_cast", component: Reparto, hidden: true, parent: "entrenadores" },
   { path: "gimnasios", key: "nav_gyms", icon: I.gym, component: Gimnasios },
   { path: "gimnasio", key: "nav_gyms", component: Gimnasio, hidden: true, parent: "gimnasios" },
   { path: "arenas", key: "nav_arenas", icon: I.arena, component: Arenas },

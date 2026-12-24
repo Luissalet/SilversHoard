@@ -1,4 +1,5 @@
 import { FamilyLoadError, FamilyRelated, FamilyText } from "../components/family.jsx";
+import Proposals from "../components/Proposals.jsx";
 // One league: its gyms, the Elite Four and the champion, the hall of fame. Challenge it with a trainer that has the badges.
 import React, { useState } from "react";
 import { api } from "../api.js";
@@ -112,6 +113,7 @@ export default function Liga({ param }) {
           </div>
         )}
       </Section>
+      <Proposals uri={`hoard://silver/league/${lg.id}`} onApplied={() => { reload(); changed(); }} />
       <FamilyRelated kind="league" id={lg.id} editing={edit} />
       {dialog === "challenge" && <ChallengeDialog kind="league" target={lg} onClose={() => setDialog("")} />}
       {dialog === "export" && <ExportDialog kind="league" id={lg.id} name={lg.name} onClose={() => setDialog("")} />}

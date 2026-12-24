@@ -66,6 +66,7 @@ export default function Entrenadores() {
           <button type="button" className="btn btn-primary" onClick={() => setShowNew(true)}><Icon d={ICONS.plus} size={14} /> {t("new_trainer")}</button>
           <Busy busy={busy.rnd} className="btn" onClick={random}>{t("random_trainer")}</Busy>
           <a className="btn" href="#/personajes">{t("from_games")}</a>
+          <a className="btn" href="#/reparto">{t("from_stories")}</a>
           <a className="btn" href="#/compartir">{t("import")}</a>
         </div>
       </div>
