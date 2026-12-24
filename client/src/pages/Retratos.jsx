@@ -18,6 +18,7 @@ const S = {
   no_review: ["La comparación de expresiones no está hecha para esta biblioteca.", "The expressions of this library have not been compared."],
   have: ["{n} de 16", "{n} of 16"],
   pair: ["{a} y {b}", "{a} and {b}"],
+  no_library: ["La biblioteca de retratos no está instalada.", "The portrait library is not installed."],
   none: ["Ninguna forma coincide.", "No form matches."],
   none_missing: ["No falta ningún retrato.", "No portrait is missing."],
   more: ["Ver más ({n})", "Show more ({n})"],
@@ -70,7 +71,7 @@ export default function Retratos() {
   const [limit, setLimit] = useState(PAGE);
   useEffect(() => { const t = setTimeout(() => { setQuery(text.trim()); setLimit(PAGE); }, 250); return () => clearTimeout(t); }, [text]);
   const { data, error, reload } = useLoad(() => api.call("portrait_coverage", { query, show, colour: shiny ? "shiny" : "normal", limit }), [query, show, shiny, limit]);
-  if (error) return <ErrorBox error={error} onRetry={reload} />;
+  if (error) return <ErrorBox error={error.code === "not_found" ? { message: s("no_library") } : error} onRetry={reload} />;
   const t = data?.totals;
   return (
     <div className="space-y-5">

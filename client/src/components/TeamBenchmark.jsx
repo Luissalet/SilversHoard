@@ -78,7 +78,7 @@ export default function TeamBenchmark() {
         </select>
       </Field>
       <p className="help">{t(meta ? "meta_help" : "benchmark_help")}</p>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <IdPicks label={t("benchmark_variants")} picked={variants} onChange={(v) => { setVariants(v); if (reference && !v.includes(reference)) setReference(""); }} exclude={meta ? [] : rivals} />
         {meta ? <div className="panel space-y-2">
           <Field label={t("meta_ai")}>
